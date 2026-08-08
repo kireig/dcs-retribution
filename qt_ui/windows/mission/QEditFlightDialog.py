@@ -8,6 +8,7 @@ from PySide6.QtWidgets import (
 from game.ato.flight import Flight
 from game.server import EventStream
 from game.sim import GameUpdateEvents
+from qt_ui.localization import t
 from qt_ui.models import GameModel, PackageModel
 from qt_ui.uiconstants import EVENT_ICONS
 from qt_ui.windows.mission.flight.QFlightPlanner import QFlightPlanner
@@ -30,7 +31,7 @@ class QEditFlightDialog(QDialog):
         self.package_model = package_model
         self.events = GameUpdateEvents()
 
-        self.setWindowTitle("Edit flight")
+        self.setWindowTitle(t("Edit flight"))
         self.setWindowIcon(EVENT_ICONS["strike"])
         self.setModal(True)
 

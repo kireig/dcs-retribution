@@ -18,12 +18,12 @@ from dcs.unittype import FlyingType
 from game import Game
 from game.ato.flight import Flight
 from game.ato.flightroster import FlightRoster
-from game.ato.flightmember import apply_default_player_laser_code
 from game.ato.loadouts import Loadout
 from game.ato.package import Package
 from game.ato.starttype import StartType
 from game.squadrons.squadron import Squadron
 from game.theater import ControlPoint, OffMapSpawn
+from qt_ui.localization import t, translate_html
 from qt_ui.uiconstants import EVENT_ICONS
 from qt_ui.widgets.QFlightSizeSpinner import QFlightSizeSpinner
 from qt_ui.widgets.QLabeledWidget import QLabeledWidget
@@ -50,7 +50,7 @@ class QFlightCreator(QDialog):
         # Make dialog modal to prevent background windows to close unexpectedly.
         self.setModal(True)
 
-        self.setWindowTitle("Create flight")
+        self.setWindowTitle(t("Create flight"))
         self.setWindowIcon(EVENT_ICONS["strike"])
 
         layout = QVBoxLayout()
@@ -60,7 +60,7 @@ class QFlightCreator(QDialog):
         )
         self.task_selector.setCurrentIndex(0)
         self.task_selector.currentIndexChanged.connect(self.on_task_changed)
-        layout.addLayout(QLabeledWidget("Task:", self.task_selector))
+        layout.addLayout(QLabeledWidget(t("Task:"), self.task_selector))
 
         self.air_wing = self.game.blue.air_wing if is_ownfor else self.game.red.air_wing
         self.aircraft_selector = QAircraftTypeSelector(
@@ -68,7 +68,7 @@ class QFlightCreator(QDialog):
         )
         self.aircraft_selector.setCurrentIndex(0)
         self.aircraft_selector.currentIndexChanged.connect(self.on_aircraft_changed)
-        layout.addLayout(QLabeledWidget("Aircraft:", self.aircraft_selector))
+        layout.addLayout(QLabeledWidget(t("Aircraft:"), self.aircraft_selector))
 
         self.squadron_selector = SquadronSelector(
             self.air_wing,
@@ -76,7 +76,7 @@ class QFlightCreator(QDialog):
             self.aircraft_selector.currentData(),
         )
         self.squadron_selector.setCurrentIndex(0)
-        layout.addLayout(QLabeledWidget("Squadron:", self.squadron_selector))
+        layout.addLayout(QLabeledWidget(t("Squadron:"), self.squadron_selector))
 
         self.divert = QArrivalAirfieldSelector(
             [
@@ -85,20 +85,20 @@ class QFlightCreator(QDialog):
                 if cp.captured.is_blue == is_ownfor and not cp.captured.is_neutral
             ],
             self.aircraft_selector.currentData(),
-            "None",
+            "No divert airfield",
         )
-        layout.addLayout(QLabeledWidget("Divert:", self.divert))
+        layout.addLayout(QLabeledWidget(t("Divert:"), self.divert))
 
         self.flight_size_spinner = QFlightSizeSpinner()
         self.update_max_size(self.squadron_selector.aircraft_available)
-        layout.addLayout(QLabeledWidget("Size:", self.flight_size_spinner))
+        layout.addLayout(QLabeledWidget(t("Size:"), self.flight_size_spinner))
 
         hbox = QHBoxLayout()
         self.loadout_selector = QComboBox()
         self.loadout_selector.setMaximumWidth(250)
         self.loadout_selector.setItemDelegate(LoadoutDelegate(self.loadout_selector))
         self._init_loadout_selector()
-        hbox.addWidget(QLabel("Loadout:"))
+        hbox.addWidget(QLabel(t("Loadout:")))
         hbox.addWidget(self.loadout_selector)
         layout.addLayout(hbox)
 
@@ -116,7 +116,7 @@ class QFlightCreator(QDialog):
         self.squadron_selector.currentIndexChanged.connect(self.on_squadron_changed)
         roster_layout = QHBoxLayout()
         layout.addLayout(roster_layout)
-        roster_layout.addWidget(QLabel("Assigned pilots:"))
+        roster_layout.addWidget(QLabel(t("Assigned pilots:")))
         roster_layout.addLayout(self.roster_editor)
 
         self.roster_editor.pilots_changed.connect(self.on_pilot_selected)
@@ -124,37 +124,39 @@ class QFlightCreator(QDialog):
         # When an off-map spawn overrides the start type to in-flight, we save
         # the selected type into this value. If a non-off-map spawn is selected
         # we restore the previous choice.
-        self.restore_start_type: Optional[str] = None
+        self.restore_start_type: Optional[StartType] = None
         self.start_type = QComboBox()
         for start_type in StartType:
-            self.start_type.addItem(start_type.value, userData=start_type)
-        self.start_type.setCurrentText(self.game.settings.default_start_type.value)
+            self.start_type.addItem(t(start_type.value), userData=start_type)
+        self._set_start_type(self.game.settings.default_start_type)
         layout.addLayout(
             QLabeledWidget(
-                "Start type:",
+                t("Start type:"),
                 self.start_type,
-                tooltip="Selects the start type for this flight.",
+                tooltip=t("Selects the start type for this flight."),
             )
         )
         if squadron is not None and required_start_type:
             self.start_type.setEnabled(False)
         layout.addWidget(
             QLabel(
-                "Any option other than Cold will make this flight "
+                t(
+                    "Any option other than Cold will make this flight "
                 + "non-targetable<br />by OCA/Aircraft missions. This will affect "
                 + "game balance."
+                )
             )
         )
 
         self.custom_name = QLineEdit()
         self.custom_name.textChanged.connect(self.set_custom_name_text)
         layout.addLayout(
-            QLabeledWidget("Custom Flight Name (Optional)", self.custom_name)
+            QLabeledWidget(t("Custom Flight Name (Optional)"), self.custom_name)
         )
 
         layout.addStretch()
 
-        self.create_button = QPushButton("Create")
+        self.create_button = QPushButton(t("Create"))
         self.create_button.clicked.connect(self.create_flight)
         layout.addWidget(self.create_button, alignment=Qt.AlignmentFlag.AlignRight)
 
@@ -167,6 +169,11 @@ class QFlightCreator(QDialog):
         # Clear the roster to return pilots to the pool.
         self.roster_editor.replace(None, None)
 
+    def _set_start_type(self, start_type: StartType) -> None:
+        index = self.start_type.findData(start_type)
+        if index >= 0:
+            self.start_type.setCurrentIndex(index)
+
     def set_custom_name_text(self, text: str):
         self.custom_name_text = text
 
@@ -176,27 +183,30 @@ class QFlightCreator(QDialog):
         divert: Optional[ControlPoint] = self.divert.currentData()
         size: int = self.flight_size_spinner.value()
         if aircraft is None:
-            return "You must select an aircraft type."
+            return t("You must select an aircraft type.")
         if squadron is None:
-            return "You must select a squadron."
+            return t("You must select a squadron.")
         if divert is not None and divert.captured != squadron.player:
-            return f"{divert.name} is not owned by your coalition."
+            return translate_html(f"{divert.name} is not owned by your coalition.")
         available = squadron.untasked_aircraft
         if not available:
-            return f"{squadron} has no aircraft available."
+            return translate_html(f"{squadron} has no aircraft available.")
         if size > available:
-            return f"{squadron} has only {available} aircraft available."
+            return translate_html(f"{squadron} has only {available} aircraft available.")
         if size <= 0:
-            return f"Flight must have at least one aircraft."
+            return t("Flight must have at least one aircraft.")
         if self.custom_name_text and "|" in self.custom_name_text:
-            return f"Cannot include | in flight name"
+            return t("Cannot include | in flight name")
         return None
 
     def create_flight(self) -> None:
         error = self.verify_form()
         if error is not None:
             QMessageBox.critical(
-                self, "Could not create flight", error, QMessageBox.StandardButton.Ok
+                self,
+                t("Could not create flight"),
+                translate_html(error),
+                QMessageBox.StandardButton.Ok,
             )
             return
 
@@ -219,9 +229,10 @@ class QFlightCreator(QDialog):
         )
 
         for member in flight.iter_members():
-            apply_default_player_laser_code(
-                member, self.game.settings, self.game.laser_code_registry
-            )
+            if member.is_player:
+                member.assign_tgp_laser_code(
+                    self.game.laser_code_registry.alloc_laser_code()
+                )
             member.loadout = self.current_loadout()
 
         # noinspection PyUnresolvedReferences
@@ -243,12 +254,12 @@ class QFlightCreator(QDialog):
             previous_type = self.start_type.currentData()
             if previous_type != StartType.IN_FLIGHT:
                 self.restore_start_type = previous_type
-            self.start_type.setCurrentText(StartType.IN_FLIGHT.value)
+            self._set_start_type(StartType.IN_FLIGHT)
             self.start_type.setEnabled(False)
         else:
             self.start_type.setEnabled(True)
             if self.restore_start_type is not None:
-                self.start_type.setCurrentText(self.restore_start_type.value)
+                self._set_start_type(self.restore_start_type)
                 self.restore_start_type = None
 
     def on_task_changed(self, index: int) -> None:
@@ -307,7 +318,7 @@ class QFlightCreator(QDialog):
         else:
             start_type = self.game.settings.default_start_type
 
-        self.start_type.setCurrentText(start_type.value)
+        self._set_start_type(start_type)
 
     def current_loadout(self) -> Loadout:
         loadout = self.loadout_selector.currentData()
@@ -319,7 +330,7 @@ class QFlightCreator(QDialog):
         self.loadout_selector.clear()
         ac_type = self.aircraft_selector.currentData()
         if ac_type is None or not any(list(Loadout.iter_for_aircraft(ac_type))):
-            self.loadout_selector.addItem("No loadouts available", None)
+            self.loadout_selector.addItem(t("No loadouts available"), None)
             self.loadout_selector.setDisabled(True)
             return
         else:

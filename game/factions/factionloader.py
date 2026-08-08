@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import logging
+from functools import lru_cache
 from pathlib import Path
 from typing import Dict, Iterator, List, Optional, Type
 
@@ -11,6 +12,23 @@ from game import persistency
 from game.factions.faction import Faction
 
 FACTION_DIRECTORY = Path("./resources/factions/")
+FACTION_DESCRIPTION_TRANSLATIONS = (
+    Path(__file__).resolve().parents[2] / "resources/locales/faction_descriptions_zh.yaml"
+)
+
+
+@lru_cache(maxsize=1)
+def faction_description_translations() -> Dict[str, str]:
+    """Load Chinese descriptions for bundled factions by source filename."""
+    if not FACTION_DESCRIPTION_TRANSLATIONS.exists():
+        return {}
+    with FACTION_DESCRIPTION_TRANSLATIONS.open(encoding="utf-8") as translation_file:
+        data = yaml.safe_load(translation_file) or {}
+    return {
+        str(filename): str(description)
+        for filename, description in data.items()
+        if description
+    }
 
 
 class FactionLoader:
@@ -50,6 +68,11 @@ class FactionLoader:
                         data = yaml.safe_load(fdata)
                     else:
                         data = json.load(fdata)
+                    localized_description = faction_description_translations().get(
+                        f.name
+                    )
+                    if localized_description is not None:
+                        data["description"] = localized_description
                     factions[data["name"]] = Faction.from_dict(data)
                     logging.info("Loaded faction : " + str(f))
             except Exception:

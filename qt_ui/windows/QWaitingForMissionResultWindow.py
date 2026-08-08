@@ -8,14 +8,12 @@ from PySide6 import QtCore
 from PySide6.QtCore import QObject, Signal
 from PySide6.QtGui import QIcon, QMovie, QPixmap
 from PySide6.QtWidgets import (
-    QApplication,
     QDialog,
     QFileDialog,
     QGridLayout,
     QGroupBox,
     QHBoxLayout,
     QLabel,
-    QProgressDialog,
     QPushButton,
     QTextBrowser,
     QWidget,
@@ -25,10 +23,10 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from game import Game
 from game.ato.flightstate import Uninitialized
 from game.debriefing import Debriefing
-from game.theater import Player
 from game.profiling import logged_duration
 from game.server import EventStream
 from game.sim import GameUpdateEvents
+from qt_ui.localization import t
 from qt_ui.simcontroller import SimController
 from qt_ui.windows.GameUpdateSignal import GameUpdateSignal
 
@@ -98,7 +96,7 @@ class QWaitingForMissionResultWindow(QDialog):
         )
         self.instructions_text = QTextBrowser()
         self.instructions_text.setHtml(
-            jinja.get_template("mission_start_EN.j2").render()
+            jinja.get_template("mission_start_CN.j2").render()
         )
         self.instructions_text.setOpenExternalLinks(True)
         self.gridLayout.addWidget(self.instructions_text, 1, 0)
@@ -139,44 +137,51 @@ class QWaitingForMissionResultWindow(QDialog):
         self.setLayout(self.layout)
 
     @staticmethod
-    def add_update_row(
-        description: str, blue: int, red: int, layout: QGridLayout
-    ) -> None:
+    def add_update_row(description: str, count: int, layout: QGridLayout) -> None:
         row = layout.rowCount()
-        layout.addWidget(QLabel(f"<b>{description}</b>"), row, 0)
-        layout.addWidget(QLabel(f"{blue}"), row, 1)
-        layout.addWidget(QLabel(f"{red}"), row, 2)
+        layout.addWidget(QLabel(f"<b>{t(description)}</b>"), row, 0)
+        layout.addWidget(QLabel(f"{count}"), row, 1)
 
     def updateLayout(self, debriefing: Debriefing) -> None:
-        updateBox = QGroupBox("Mission status")
+        updateBox = QGroupBox(t("Mission status"))
         update_layout = QGridLayout()
         updateBox.setLayout(update_layout)
         self.debriefing = debriefing
 
-        blue = debriefing.loss_counts(Player.BLUE)
-        red = debriefing.loss_counts(Player.RED)
-
-        update_layout.addWidget(
-            QLabel(f"<b>{debriefing.player_country} (OwnFor)</b>"), 0, 1
+        self.add_update_row(
+            "Aircraft destroyed", len(list(debriefing.air_losses.losses)), update_layout
         )
-        update_layout.addWidget(
-            QLabel(f"<b>{debriefing.enemy_country} (OpFor)</b>"), 0, 2
+        self.add_update_row(
+            "Front line units destroyed",
+            len(list(debriefing.front_line_losses)),
+            update_layout,
         )
-
-        rows = [
-            ("Aircraft lost", blue.aircraft, red.aircraft),
-            ("Front line units lost", blue.front_line, red.front_line),
-            ("Motorpool units lost", blue.motorpool, red.motorpool),
-            ("Convoy units lost", blue.convoy, red.convoy),
-            ("Shipping cargo lost", blue.cargo_ships, red.cargo_ships),
-            ("Airlift cargo lost", blue.airlift_cargo, red.airlift_cargo),
-            ("Ground Objects lost", blue.ground_objects, red.ground_objects),
-            ("Scenery Objects lost", blue.scenery, red.scenery),
-            ("Bases lost", blue.bases_lost, red.bases_lost),
-            ("Runways destroyed", blue.runways_destroyed, red.runways_destroyed),
-        ]
-        for label, blue_count, red_count in rows:
-            self.add_update_row(label, blue_count, red_count, update_layout)
+        self.add_update_row(
+            "Convoy units destroyed", len(list(debriefing.convoy_losses)), update_layout
+        )
+        self.add_update_row(
+            "Shipping cargo destroyed",
+            len(list(debriefing.cargo_ship_losses)),
+            update_layout,
+        )
+        self.add_update_row(
+            "Airlift cargo destroyed",
+            sum(len(loss.cargo) for loss in debriefing.airlift_losses),
+            update_layout,
+        )
+        self.add_update_row(
+            "Ground Objects destroyed",
+            len(list(debriefing.ground_object_losses)),
+            update_layout,
+        )
+        self.add_update_row(
+            "Scenery Objects destroyed",
+            len(list(debriefing.scenery_object_losses)),
+            update_layout,
+        )
+        self.add_update_row(
+            "Base capture events", len(debriefing.base_captures), update_layout
+        )
 
         # Clear previous content of the window
         for i in reversed(range(self.gridLayout.count())):
@@ -189,10 +194,14 @@ class QWaitingForMissionResultWindow(QDialog):
         self.gridLayout.addWidget(updateBox, 0, 0)
 
         if not debriefing.state_data.mission_ended:
-            self.gridLayout.addWidget(QLabel("<b>Mission is being played</b>"), 1, 0)
+            self.gridLayout.addWidget(
+                QLabel(f"<b>{t('Mission is being played')}</b>"), 1, 0
+            )
             self.gridLayout.addWidget(self.actions, 2, 0)
         else:
-            self.gridLayout.addWidget(QLabel("<b>Mission is over</b>"), 1, 0)
+            self.gridLayout.addWidget(
+                QLabel(f"<b>{t('Mission is over')}</b>"), 1, 0
+            )
             self.gridLayout.addWidget(self.actions2, 2, 0)
 
     def on_debriefing_update(self, debriefing: Debriefing) -> None:
@@ -202,35 +211,19 @@ class QWaitingForMissionResultWindow(QDialog):
             DebriefingFileWrittenSignal.get_instance().sendDebriefing(debriefing)
         except Exception:
             logging.exception("Got an error while sending debriefing")
+        if not debriefing.state_data.mission_ended:
+            # Wait for more changes
+            self.wait_thread = self.sim_controller.wait_for_debriefing(
+                lambda d: self.on_debriefing_update(d)
+            )
 
     def process_debriefing(self):
-        # Turn processing blocks the UI for a while; without feedback the user
-        # can't tell whether the mission end was missed or is just being
-        # processed. Show an indeterminate busy dialog meanwhile.
-        progress = QProgressDialog(
-            "End of Mission Detected, processing Mission Data",
-            "",
-            0,
-            0,
-            self,
-        )
-        progress.setWindowTitle("Processing")
-        progress.setWindowModality(QtCore.Qt.WindowModality.ApplicationModal)
-        progress.setCancelButton(None)
-        progress.setMinimumDuration(0)
-        progress.setAutoClose(False)
-        progress.setAutoReset(False)
-        progress.show()
-        QApplication.processEvents()
-        try:
-            with logged_duration("Turn processing"):
-                self.sim_controller.process_results(self.debriefing)
-                self.game.pass_turn()
+        with logged_duration("Turn processing"):
+            self.sim_controller.process_results(self.debriefing)
+            self.game.pass_turn()
 
-                GameUpdateSignal.get_instance().sendDebriefing(self.debriefing)
-                GameUpdateSignal.get_instance().updateGame(self.game)
-        finally:
-            progress.close()
+            GameUpdateSignal.get_instance().sendDebriefing(self.debriefing)
+            GameUpdateSignal.get_instance().updateGame(self.game)
         self.close()
 
     def closeEvent(self, evt):

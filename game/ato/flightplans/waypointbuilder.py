@@ -100,8 +100,8 @@ class WaypointBuilder:
                 FlightWaypointType.NAV,
                 position,
                 self.get_cruise_altitude,
-                description="Enter theater",
-                pretty_name="Enter theater",
+                description="进入战区（Enter theater）",
+                pretty_name="进入战区（Enter theater）",
             )
 
         return FlightWaypoint(
@@ -110,8 +110,8 @@ class WaypointBuilder:
             position,
             meters(0),
             alt_type="RADIO",
-            description="Takeoff",
-            pretty_name="Takeoff",
+            description="起飞（Takeoff）",
+            pretty_name="起飞（Takeoff）",
         )
 
     def land(self, arrival: ControlPoint) -> FlightWaypoint:
@@ -127,8 +127,8 @@ class WaypointBuilder:
                 FlightWaypointType.NAV,
                 position,
                 self.get_cruise_altitude,
-                description="Exit theater",
-                pretty_name="Exit theater",
+                description="离开战区（Exit theater）",
+                pretty_name="离开战区（Exit theater）",
             )
 
         return FlightWaypoint(
@@ -137,8 +137,8 @@ class WaypointBuilder:
             position,
             meters(0),
             alt_type="RADIO",
-            description="Land",
-            pretty_name="Land",
+            description="着陆（Land）",
+            pretty_name="着陆（Land）",
             control_point=arrival,
         )
 
@@ -166,8 +166,8 @@ class WaypointBuilder:
             position,
             altitude,
             alt_type=altitude_type,
-            description="Divert",
-            pretty_name="Divert",
+            description="备降（Divert）",
+            pretty_name="备降（Divert）",
             only_for_player=True,
             control_point=divert,
         )
@@ -178,8 +178,8 @@ class WaypointBuilder:
             FlightWaypointType.BULLSEYE,
             self._bullseye.position,
             meters(0),
-            description="Bullseye",
-            pretty_name="Bullseye",
+            description="航线基准点（Bullseye）",
+            pretty_name="航线基准点（Bullseye）",
             only_for_player=True,
         )
 
@@ -195,8 +195,8 @@ class WaypointBuilder:
             # TODO: dedicated altitude setting for holding
             self.get_cruise_altitude if self.is_helo else self.get_combat_altitude,
             alt_type,
-            description="Wait until push time",
-            pretty_name="Hold",
+            description="等待推送时间（Wait until push time）",
+            pretty_name="等待（Hold）",
         )
 
     def join(self, position: Point) -> FlightWaypoint:
@@ -210,8 +210,8 @@ class WaypointBuilder:
             position,
             self.get_cruise_altitude,
             alt_type,
-            description="Rendezvous with package",
-            pretty_name="Join",
+            description="与编队会合（Rendezvous with package）",
+            pretty_name="会合（Join）",
         )
 
     def refuel(self, position: Point) -> FlightWaypoint:
@@ -225,8 +225,8 @@ class WaypointBuilder:
             position,
             self.get_cruise_altitude,
             alt_type,
-            description="Refuel from tanker",
-            pretty_name="Refuel",
+            description="从加油机受油（Refuel from tanker）",
+            pretty_name="受油（Refuel）",
         )
 
     def split(self, position: Point) -> FlightWaypoint:
@@ -240,8 +240,8 @@ class WaypointBuilder:
             position,
             self.get_combat_altitude,
             alt_type,
-            description="Depart from package",
-            pretty_name="Split",
+            description="脱离编队（Depart from package）",
+            pretty_name="脱离（Split）",
         )
 
     def ingress(
@@ -277,12 +277,12 @@ class WaypointBuilder:
             (
                 objective.position.point_from_heading(heading, nautical_miles(5).meters)
                 if self.is_helo
-                else position
+            else position
             ),
             alt,
             alt_type,
-            description=f"INGRESS on {objective.name}",
-            pretty_name=f"INGRESS on {objective.name}",
+            description=self._target_label("进入目标区", "INGRESS on", objective.name),
+            pretty_name=self._target_label("进入目标区", "INGRESS on", objective.name),
             targets=objective.strike_targets,
         )
 
@@ -310,21 +310,34 @@ class WaypointBuilder:
             position,
             self.get_combat_altitude,
             alt_type,
-            description=f"EGRESS from {target.name}",
-            pretty_name=f"EGRESS from {target.name}",
+            description=self._target_label("离开目标区", "EGRESS from", target.name),
+            pretty_name=self._target_label("离开目标区", "EGRESS from", target.name),
         )
 
     def bai_group(self, target: StrikeTarget) -> FlightWaypoint:
-        return self._target_point(target, f"ATTACK {target.name}")
+        return self._target_point(
+            target, self._target_label("攻击", "ATTACK", target.name)
+        )
 
     def dead_point(self, target: StrikeTarget) -> FlightWaypoint:
-        return self._target_point(target, f"STRIKE {target.name}")
+        return self._target_point(
+            target, self._target_label("打击", "STRIKE", target.name)
+        )
 
     def sead_point(self, target: StrikeTarget) -> FlightWaypoint:
-        return self._target_point(target, f"STRIKE {target.name}")
+        return self._target_point(
+            target, self._target_label("打击", "STRIKE", target.name)
+        )
 
     def strike_point(self, target: StrikeTarget) -> FlightWaypoint:
-        return self._target_point(target, f"STRIKE {target.name}")
+        return self._target_point(
+            target, self._target_label("打击", "STRIKE", target.name)
+        )
+
+    @staticmethod
+    def _target_label(chinese_action: str, english_action: str, target_name: str) -> str:
+        """Return a player-facing bilingual label for a mission target."""
+        return f"{chinese_action}：{target_name}（{english_action} {target_name}）"
 
     @staticmethod
     def _target_point(target: StrikeTarget, description: str) -> FlightWaypoint:
@@ -347,7 +360,11 @@ class WaypointBuilder:
         )
 
     def strike_area(self, target: MissionTarget) -> FlightWaypoint:
-        return self._target_area(f"STRIKE {target.name}", target)
+        return self._target_area(
+            self._target_label("打击目标区", "STRIKE", target.name),
+            target,
+            internal_name=f"STRIKE {target.name}",
+        )
 
     def sead_area(self, target: MissionTarget) -> FlightWaypoint:
         alt_type: AltitudeReference = "BARO"
@@ -355,14 +372,19 @@ class WaypointBuilder:
             alt_type = "RADIO"
 
         return self._target_area(
-            f"SEAD on {target.name}",
+            self._target_label("压制敌防空", "SEAD on", target.name),
             target,
             altitude=self.get_combat_altitude,
             alt_type=alt_type,
+            internal_name=f"SEAD on {target.name}",
         )
 
     def dead_area(self, target: MissionTarget) -> FlightWaypoint:
-        return self._target_area(f"DEAD on {target.name}", target)
+        return self._target_area(
+            self._target_label("摧毁敌防空", "DEAD on", target.name),
+            target,
+            internal_name=f"DEAD on {target.name}",
+        )
 
     def armed_recon_area(self, target: MissionTarget) -> FlightWaypoint:
         # Force AI aircraft to fly towards target area
@@ -372,15 +394,21 @@ class WaypointBuilder:
         if self.is_helo or alt.feet <= AGL_TRANSITION_ALT:
             alt_type = "RADIO"
         return self._target_area(
-            f"ARMED RECON {target.name}",
+            self._target_label("武装侦察", "ARMED RECON", target.name),
             target,
             altitude=alt,
             alt_type=alt_type,
             flyover=True,
+            internal_name=f"ARMED RECON {target.name}",
         )
 
     def oca_strike_area(self, target: MissionTarget) -> FlightWaypoint:
-        return self._target_area(f"ATTACK {target.name}", target, flyover=True)
+        return self._target_area(
+            self._target_label("攻击", "ATTACK", target.name),
+            target,
+            flyover=True,
+            internal_name=f"ATTACK {target.name}",
+        )
 
     def assault_area(self, target: MissionTarget) -> FlightWaypoint:
         """A destination waypoint used by air-assault ground troops.
@@ -390,7 +418,11 @@ class WaypointBuilder:
         """
         # TODO: Add a property that can hide this waypoint from the player's flight
         # plan.
-        return self._target_area(f"ASSAULT {target.name}", target)
+        return self._target_area(
+            self._target_label("空中突击", "ASSAULT", target.name),
+            target,
+            internal_name=f"ASSAULT {target.name}",
+        )
 
     def _target_area(
         self,
@@ -399,9 +431,10 @@ class WaypointBuilder:
         flyover: bool = False,
         altitude: Distance = meters(0),
         alt_type: AltitudeReference = "RADIO",
+        internal_name: str | None = None,
     ) -> FlightWaypoint:
         waypoint = FlightWaypoint(
-            name,
+            internal_name or name,
             FlightWaypointType.TARGET_GROUP_LOC,
             location.position,
             altitude,
@@ -443,8 +476,8 @@ class WaypointBuilder:
                 else max(meters(1000), altitude)
             ),
             "RADIO",
-            description="Provide CAS",
-            pretty_name="CAS",
+            description="执行近距空中支援（Provide CAS）",
+            pretty_name="近距空中支援（CAS）",
         )
 
     @staticmethod
@@ -462,8 +495,8 @@ class WaypointBuilder:
             position,
             altitude,
             "RADIO" if altitude.feet <= AGL_TRANSITION_ALT else baro,
-            description="Orbit between this point and the next point",
-            pretty_name="Race-track start",
+            description="在本点与下一点之间进行盘旋（Orbit between this point and the next point）",
+            pretty_name="盘旋航线起点（Race-track start）",
         )
 
     @staticmethod
@@ -481,8 +514,8 @@ class WaypointBuilder:
             position,
             altitude,
             "RADIO" if altitude.feet <= AGL_TRANSITION_ALT else baro,
-            description="Orbit between this point and the previous point",
-            pretty_name="Race-track end",
+            description="在本点与上一点之间进行盘旋（Orbit between this point and the previous point）",
+            pretty_name="盘旋航线终点（Race-track end）",
         )
 
     def race_track(
@@ -515,8 +548,8 @@ class WaypointBuilder:
             start,
             altitude,
             "RADIO" if altitude.feet <= AGL_TRANSITION_ALT else baro,
-            description="Anchor and hold at this point",
-            pretty_name="Orbit",
+            description="以本点为锚点保持盘旋（Anchor and hold at this point）",
+            pretty_name="盘旋（Orbit）",
         )
 
     def sead_search(self, target: MissionTarget) -> FlightWaypoint:
@@ -528,8 +561,8 @@ class WaypointBuilder:
             hold,
             self.get_combat_altitude,
             "RADIO" if self.get_combat_altitude.feet <= AGL_TRANSITION_ALT else baro,
-            description="Anchor and search from this point",
-            pretty_name="SEAD Search",
+            description="以本点为锚点搜索敌防空目标（Anchor and search from this point）",
+            pretty_name="敌防空搜索（SEAD Search）",
         )
 
     def sead_sweep(self, target: MissionTarget) -> FlightWaypoint:
@@ -541,8 +574,8 @@ class WaypointBuilder:
             hold,
             self.get_combat_altitude,
             "RADIO" if self.get_combat_altitude.feet <= AGL_TRANSITION_ALT else baro,
-            description="Anchor and search from this point",
-            pretty_name="SEAD Sweep",
+            description="以本点为锚点搜索敌防空目标（Anchor and search from this point）",
+            pretty_name="敌防空扫荡（SEAD Sweep）",
         )
 
     def _sead_search_point(self, target: MissionTarget) -> Point:
@@ -591,8 +624,8 @@ class WaypointBuilder:
             start,
             altitude,
             alt_type=alt_type,
-            description="Anchor and hold at this point",
-            pretty_name="Escort Hold",
+            description="以本点为锚点保持待机（Anchor and hold at this point）",
+            pretty_name="护航待机（Escort Hold）",
         )
 
     @staticmethod
@@ -610,8 +643,8 @@ class WaypointBuilder:
             position,
             altitude,
             "RADIO" if altitude.feet <= AGL_TRANSITION_ALT else baro,
-            description="Proceed to the target and engage enemy aircraft",
-            pretty_name="Sweep start",
+            description="前往目标并与敌机交战（Proceed to the target and engage enemy aircraft）",
+            pretty_name="扫荡起点（Sweep start）",
         )
 
     @staticmethod
@@ -629,8 +662,8 @@ class WaypointBuilder:
             position,
             altitude,
             "RADIO" if altitude.feet <= AGL_TRANSITION_ALT else baro,
-            description="End of sweep",
-            pretty_name="Sweep end",
+            description="扫荡结束（End of sweep）",
+            pretty_name="扫荡终点（Sweep end）",
         )
 
     def sweep(
@@ -673,8 +706,8 @@ class WaypointBuilder:
             target.position,
             self.get_combat_altitude,
             alt_type,
-            description="Escort the package",
-            pretty_name="Target area",
+            description=f"护航编队（Escort the package）：{target.name}",
+            pretty_name=f"护航目标区：{target.name}（Target area）",
         )
 
     @staticmethod
@@ -689,8 +722,8 @@ class WaypointBuilder:
             pick_up.position,
             meters(0),
             "RADIO",
-            description=f"Pick up cargo from {pick_up.name}",
-            pretty_name="Pick-up zone",
+            description=f"从 {pick_up.name} 接收货物（Pick up cargo from {pick_up.name}）",
+            pretty_name=f"接货区：{pick_up.name}（Pick-up zone）",
         )
 
     def dropoff_zone(self, drop_off: MissionTarget) -> FlightWaypoint:
@@ -706,8 +739,8 @@ class WaypointBuilder:
             drop_off.position,
             alt,
             "RADIO",
-            description=f"Drop off cargo at {drop_off.name}",
-            pretty_name="Drop-off zone",
+            description=f"在 {drop_off.name} 投放货物（Drop off cargo at {drop_off.name}）",
+            pretty_name=f"投放区：{drop_off.name}（Drop-off zone）",
         )
 
     @staticmethod
@@ -721,8 +754,8 @@ class WaypointBuilder:
             control_point.position,
             meters(0),
             "RADIO",
-            description=f"Stop for cargo at {control_point.name}",
-            pretty_name="Cargo stop",
+            description=f"在 {control_point.name} 停留装卸货物（Stop for cargo at {control_point.name}）",
+            pretty_name=f"货运停靠点：{control_point.name}（Cargo stop）",
             control_point=control_point,
         )
 
@@ -747,8 +780,8 @@ class WaypointBuilder:
             position,
             altitude,
             alt_type,
-            description="NAV",
-            pretty_name="Nav",
+            description="导航点（NAV）",
+            pretty_name="导航（Nav）",
         )
 
     def nav_path(
@@ -817,7 +850,7 @@ class WaypointBuilder:
             position,
             feet(6000),
             alt_type,
-            description="Recovery tanker for aircraft carriers",
-            pretty_name="Recovery",
+            description="供航母回收使用的加油机（Recovery tanker for aircraft carriers）",
+            pretty_name="回收加油机（Recovery）",
             only_for_player=True,  # for visual purposes in Retribution only
         )

@@ -18,6 +18,7 @@ from game.commander.missionproposals import ProposedFlight, ProposedMission
 from game.commander.packagefulfiller import PackageFulfiller
 from game.profiling import MultiEventTracer
 from game.theater.player import Player
+from qt_ui.localization import t
 from qt_ui.models import PackageModel
 from qt_ui.uiconstants import EVENT_ICONS
 
@@ -43,7 +44,7 @@ class QAutoCreateDialog(QDialog):
 
         self.setMinimumSize(300, 400)
         self.setWindowTitle(
-            f"Auto-Create Package: {self.package_model.mission_target.name}"
+            f"{t('Auto-Create Package')}: {self.package_model.mission_target.name}"
         )
         self.setWindowIcon(EVENT_ICONS["strike"])
 
@@ -175,7 +176,7 @@ class QAutoCreateDialog(QDialog):
             self.recovery_type,
         )
 
-        self.create_button = QPushButton("Create")
+        self.create_button = QPushButton(t("Create"))
         self.create_button.setProperty("style", "start-button")
         self.create_button.clicked.connect(self.on_create_clicked)
         self.layout.addWidget(self.create_button)
@@ -198,13 +199,13 @@ class QAutoCreateDialog(QDialog):
             Player.BLUE if self.is_ownfor else Player.RED
         ):
             if mt in primary_tasks:
-                self.primary_combobox.addItem(mt.value, mt)
+                self.primary_combobox.addItem(t(mt.value), mt)
         self.primary_combobox.setCurrentIndex(0)
         self._load_aircraft_types()
 
     @staticmethod
     def _create_checkbox(label: str) -> QCheckBox:
-        cb = QCheckBox(label)
+        cb = QCheckBox(t(label))
         cb.setFixedWidth(100)
         return cb
 
@@ -271,8 +272,10 @@ class QAutoCreateDialog(QDialog):
                 else:
                     QMessageBox.warning(
                         QWidget(),
-                        "Unable to plan package",
-                        "Auto-create package failed due to insufficient aircraft and/or pilots.",
+                        t("Unable to plan package"),
+                        t(
+                            "Auto-create package failed due to insufficient aircraft and/or pilots."
+                        ),
                     )
                     return
         self.accept()

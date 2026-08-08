@@ -8,7 +8,8 @@
   ],
   "aircrafts": [
     "AH-1J SeaCobra",
-    "F-14A Tomcat (Block 95-GR Export)",
+    "F-14A Tomcat (AI)",
+    "F-14A Tomcat (Block 135-GR Late)",
     "F-4C Phantom II",
     "F-4E Phantom II",
     "F-4E-45MC Phantom II",
@@ -60,7 +61,8 @@
     "Frigate 1135M Rezky"
   ],
   "air_defense_units": [
-    "EWR 1L13",
+    "SAM P19 \"Flat Face\" SR (SA-2/3)",
+    "SAM Hawk SR (AN/MPQ-50)",
     "ZSU-57-2 'Sparka'",
     "ZU-23 on Ural-375",
     "AAA ZU-23 Insurgent Closed Emplacement",

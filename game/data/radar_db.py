@@ -28,7 +28,6 @@ from pydcs_extensions import vietnamwarvessels as vwv
 from pydcs_extensions import chinesemilitaryassetspack as cmap
 from pydcs_extensions import russianmilitaryassetspack as rmap
 from pydcs_extensions import swedishmilitaryassetspack as smap
-from pydcs_extensions import ukmilitaryassetspack as ukmap
 from pydcs_extensions import usamilitaryassetspack as usamap
 
 TELARS = {
@@ -44,7 +43,6 @@ TELARS = {
     rmap.CH_BukM3_9A317MA,
     rmap.CH_S350_50P6_9M96D,
     rmap.CH_S350_50P6_9M100,
-    ukmap.CH_SkySabreLN,
 }
 
 TRACK_RADARS = {
@@ -70,13 +68,12 @@ TRACK_RADARS = {
     smap.LvS_103_PM103,
     smap.LvS_103_PM103_HX,
     smap.UndE23,
-    ukmap.CH_SkySabreGiraffe,
-    usamap.CH_MIM104_ANMPQ65,
-    usamap.CH_MIM104_ANMPQ65A,
-    usamap.CH_MIM104_ANMPQ65_HEMTT,
-    usamap.CH_MIM104_ANMPQ65A_HEMTT,
-    usamap.CH_MIM104_LTAMDS,
-    usamap.CH_MIM104_LTAMDS_HEMTT,
+    usamap.MIM104_ANMPQ65,
+    usamap.MIM104_ANMPQ65A,
+    usamap.MIM104_ANMPQ65_HEMTT,
+    usamap.MIM104_ANMPQ65A_HEMTT,
+    usamap.MIM104_LTAMDS,
+    usamap.MIM104_LTAMDS_HEMTT,
     usamap.CH_THAAD_ANTPY2,
 }
 
@@ -135,38 +132,37 @@ LAUNCHER_TRACKER_PAIRS = {
     smap.RBS_70: (smap.UndE23,),
     smap.RBS_90: (smap.UndE23,),
     smap.RBS_98: (smap.UndE23,),
-    ukmap.CH_SkySabreLN: (ukmap.CH_SkySabreGiraffe,),
-    usamap.CH_MIM104_M903_PAC2: (
-        usamap.CH_MIM104_ANMPQ65,
-        usamap.CH_MIM104_ANMPQ65A,
-        usamap.CH_MIM104_LTAMDS,
-        usamap.CH_MIM104_ANMPQ65_HEMTT,
-        usamap.CH_MIM104_ANMPQ65A_HEMTT,
-        usamap.CH_MIM104_LTAMDS_HEMTT,
+    usamap.MIM104_M903_PAC2: (
+        usamap.MIM104_ANMPQ65,
+        usamap.MIM104_ANMPQ65A,
+        usamap.MIM104_LTAMDS,
+        usamap.MIM104_ANMPQ65_HEMTT,
+        usamap.MIM104_ANMPQ65A_HEMTT,
+        usamap.MIM104_LTAMDS_HEMTT,
     ),
-    usamap.CH_MIM104_M903_PAC3: (
-        usamap.CH_MIM104_ANMPQ65,
-        usamap.CH_MIM104_ANMPQ65A,
-        usamap.CH_MIM104_LTAMDS,
-        usamap.CH_MIM104_ANMPQ65_HEMTT,
-        usamap.CH_MIM104_ANMPQ65A_HEMTT,
-        usamap.CH_MIM104_LTAMDS_HEMTT,
+    usamap.MIM104_M903_PAC3: (
+        usamap.MIM104_ANMPQ65,
+        usamap.MIM104_ANMPQ65A,
+        usamap.MIM104_LTAMDS,
+        usamap.MIM104_ANMPQ65_HEMTT,
+        usamap.MIM104_ANMPQ65A_HEMTT,
+        usamap.MIM104_LTAMDS_HEMTT,
     ),
-    usamap.CH_MIM104_M903_PAC2_HEMTT: (
-        usamap.CH_MIM104_ANMPQ65,
-        usamap.CH_MIM104_ANMPQ65A,
-        usamap.CH_MIM104_LTAMDS,
-        usamap.CH_MIM104_ANMPQ65_HEMTT,
-        usamap.CH_MIM104_ANMPQ65A_HEMTT,
-        usamap.CH_MIM104_LTAMDS_HEMTT,
+    usamap.MIM104_M903_PAC2_HEMTT: (
+        usamap.MIM104_ANMPQ65,
+        usamap.MIM104_ANMPQ65A,
+        usamap.MIM104_LTAMDS,
+        usamap.MIM104_ANMPQ65_HEMTT,
+        usamap.MIM104_ANMPQ65A_HEMTT,
+        usamap.MIM104_LTAMDS_HEMTT,
     ),
-    usamap.CH_MIM104_M903_PAC3_HEMTT: (
-        usamap.CH_MIM104_ANMPQ65,
-        usamap.CH_MIM104_ANMPQ65A,
-        usamap.CH_MIM104_LTAMDS,
-        usamap.CH_MIM104_ANMPQ65_HEMTT,
-        usamap.CH_MIM104_ANMPQ65A_HEMTT,
-        usamap.CH_MIM104_LTAMDS_HEMTT,
+    usamap.MIM104_M903_PAC3_HEMTT: (
+        usamap.MIM104_ANMPQ65,
+        usamap.MIM104_ANMPQ65A,
+        usamap.MIM104_LTAMDS,
+        usamap.MIM104_ANMPQ65_HEMTT,
+        usamap.MIM104_ANMPQ65A_HEMTT,
+        usamap.MIM104_LTAMDS_HEMTT,
     ),
     usamap.CH_THAAD_M1120: (usamap.CH_THAAD_ANTPY2,),
 }
@@ -228,16 +224,14 @@ UNITS_WITH_RADAR = {
     smap.LvS_103_PM103,
     smap.LvS_103_PM103_HX,
     smap.UndE23,
-    ukmap.CH_SkySabreGiraffe,
-    ukmap.CH_SkySabreLN,
     usamap.CH_Centurion_C_RAM,
     usamap.CH_NASAMS3_SR,
-    usamap.CH_MIM104_ANMPQ65,
-    usamap.CH_MIM104_ANMPQ65A,
-    usamap.CH_MIM104_LTAMDS,
-    usamap.CH_MIM104_ANMPQ65_HEMTT,
-    usamap.CH_MIM104_ANMPQ65A_HEMTT,
-    usamap.CH_MIM104_LTAMDS_HEMTT,
+    usamap.MIM104_ANMPQ65,
+    usamap.MIM104_ANMPQ65A,
+    usamap.MIM104_LTAMDS,
+    usamap.MIM104_ANMPQ65_HEMTT,
+    usamap.MIM104_ANMPQ65A_HEMTT,
+    usamap.MIM104_LTAMDS_HEMTT,
     usamap.CH_THAAD_ANTPY2,
     # Ships
     ALBATROS,
@@ -285,6 +279,4 @@ UNITS_WITH_RADAR = {
     usamap.CH_Arleigh_Burke_III,
     usamap.CH_Ticonderoga,
     usamap.CH_Ticonderoga_CMP,
-    ukmap.CH_Type26,
-    ukmap.Type45,
 }

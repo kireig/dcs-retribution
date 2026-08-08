@@ -3,6 +3,7 @@ from PySide6.QtWidgets import QComboBox, QWidget
 from game import Game
 from game.ato.flightmember import FlightMember
 from qt_ui.blocksignals import block_signals
+from qt_ui.localization import t
 
 
 class WeaponLaserCodeSelector(QComboBox):
@@ -28,15 +29,15 @@ class WeaponLaserCodeSelector(QComboBox):
             self.clear()
             if not self.flight_member.is_player:
                 self.setDisabled(True)
-                self.addItem("AI does not use laser codes", None)
+                self.addItem(t("AI does not use laser codes"), None)
 
             self.setEnabled(True)
 
-            self.addItem("Default (1688)", None)
+            self.addItem(t("Default (1688)"), None)
             selected_index: int | None = None
             idx = 1
             if (own := self.flight_member.tgp_laser_code) is not None:
-                self.addItem(f"Use own code ({own})", own)
+                self.addItem(f"{t('Use own code')} ({own})", own)
                 if own == self.flight_member.weapon_laser_code:
                     selected_index = idx
                 idx += 1

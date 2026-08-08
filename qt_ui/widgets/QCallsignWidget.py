@@ -8,6 +8,7 @@ from PySide6.QtWidgets import (
 
 from game.radio.CallsignContainer import CallsignContainer, Callsign
 from qt_ui.models import GameModel
+from qt_ui.localization import t
 from qt_ui.windows.QCallsignDialog import QCallsignDialog
 
 
@@ -27,13 +28,13 @@ class QCallsignWidget(QWidget):
         columns.addWidget(self.callsign)
         columns.addStretch()
 
-        self.set_callsign_btn = QPushButton("Set Callsign")
+        self.set_callsign_btn = QPushButton(t("Set Callsign"))
         self.set_callsign_btn.setProperty("class", "comms")
         self.set_callsign_btn.setFixedWidth(100)
         columns.addWidget(self.set_callsign_btn)
         self.set_callsign_btn.clicked.connect(self.open_callsign_dialog)
 
-        self.reset_callsign_btn = QPushButton("Reset Callsign")
+        self.reset_callsign_btn = QPushButton(t("Reset Callsign"))
         self.reset_callsign_btn.setProperty("class", "btn-danger comms")
         self.reset_callsign_btn.setFixedWidth(100)
         columns.addWidget(self.reset_callsign_btn)
@@ -45,7 +46,7 @@ class QCallsignWidget(QWidget):
             if self.ct.callsign is None
             else f"{self.ct.callsign.name} {self.ct.callsign.nr}"
         )
-        return f"<b>Callsign: {cs}</b>"
+        return f"<b>{t('Callsign')}: {cs}</b>"
 
     def open_callsign_dialog(self) -> None:
         self.callsign_dialog = QCallsignDialog(self, self.ct)

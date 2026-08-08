@@ -25,6 +25,7 @@ from game.server import EventStream
 from game.sim import GameUpdateEvents
 from game.theater.missiontarget import MissionTarget
 from qt_ui.models import GameModel, PackageModel
+from qt_ui.localization import t, translate_html
 from qt_ui.uiconstants import EVENT_ICONS
 from qt_ui.widgets.QFrequencyWidget import QFrequencyWidget
 from qt_ui.widgets.ato import QFlightList
@@ -51,7 +52,7 @@ class QPackageDialog(QDialog):
 
         self.setMinimumSize(1000, 440)
         self.setWindowTitle(
-            f"Mission Package: {self.package_model.mission_target.name}"
+            f"{t('Mission Package')}: {self.package_model.mission_target.name}"
         )
         self.setWindowIcon(EVENT_ICONS["strike"])
 
@@ -64,8 +65,8 @@ class QPackageDialog(QDialog):
         self.summary_row.addLayout(self.package_type_column)
 
         package_type_row = QHBoxLayout()
-        self.package_type_label = QLabel("Package Type:")
-        self.package_type_text = QLabel(self.package_model.description)
+        self.package_type_label = QLabel(t("Package Type:"))
+        self.package_type_text = QLabel(t(self.package_model.description))
         # noinspection PyUnresolvedReferences
         self.package_changed.connect(self.on_package_changed)
         package_type_row.addWidget(self.package_type_label)
@@ -76,7 +77,7 @@ class QPackageDialog(QDialog):
 
         self.package_name_column = QHBoxLayout()
         self.summary_row.addLayout(self.package_name_column)
-        self.package_name_label = QLabel("Package Name:")
+        self.package_name_label = QLabel(t("Package Name:"))
         self.package_name_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.package_name_text = QLineEdit(self.package_model.package.custom_name)
         self.package_name_text.textChanged.connect(self.on_change_name)
@@ -88,24 +89,26 @@ class QPackageDialog(QDialog):
         self.tot_column = QHBoxLayout()
         self.summary_row.addLayout(self.tot_column)
 
-        self.tot_label = QLabel("Time Over Target:")
+        self.tot_label = QLabel(t("Time Over Target:"))
         self.tot_column.addWidget(self.tot_label)
 
         self.tot_spinner = QTimeEdit(self.tot_qtime())
         self.tot_spinner.setMinimumTime(QTime(0, 0))
         self.tot_spinner.setDisplayFormat("hh:mm:ss")
         self.tot_spinner.timeChanged.connect(self.save_tot)
-        self.tot_spinner.setToolTip("Package TOT relative to mission TOT")
+        self.tot_spinner.setToolTip(t("Package TOT relative to mission TOT"))
         self.tot_spinner.setEnabled(
             not self.package_model.package.auto_asap
             and self.package_model.package.all_flights_waiting_for_start()
         )
         self.tot_column.addWidget(self.tot_spinner)
 
-        self.auto_asap = QCheckBox("ASAP")
+        self.auto_asap = QCheckBox(t("ASAP"))
         self.auto_asap.setToolTip(
-            "Sets the package TOT to the earliest time that all flights can "
-            "arrive at the target."
+            t(
+                "Sets the package TOT to the earliest time that all flights can "
+                "arrive at the target."
+            )
         )
         self.auto_asap.setChecked(self.package_model.package.auto_asap)
         self.auto_asap.setEnabled(
@@ -115,7 +118,7 @@ class QPackageDialog(QDialog):
         self.tot_column.addWidget(self.auto_asap)
 
         self.tot_help_label = QLabel(
-            '<a href="https://github.com/dcs-retribution/dcs-retribution/wiki/Mission-planning"><span style="color:#FFFFFF;">Help</span></a>'
+            f'<a href="https://github.com/dcs-retribution/dcs-retribution/wiki/Mission-planning"><span style="color:#FFFFFF;">{t("Help")}</span></a>'
         )
         self.tot_help_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.tot_help_label.setOpenExternalLinks(True)
@@ -130,17 +133,17 @@ class QPackageDialog(QDialog):
         self.button_layout = QHBoxLayout()
         self.layout.addLayout(self.button_layout)
 
-        self.add_flight_button = QPushButton("Add Flight")
+        self.add_flight_button = QPushButton(t("Add Flight"))
         self.add_flight_button.clicked.connect(self.on_add_flight)
         self.button_layout.addWidget(self.add_flight_button)
 
-        self.delete_flight_button = QPushButton("Delete Selected")
+        self.delete_flight_button = QPushButton(t("Delete Selected"))
         self.delete_flight_button.setProperty("style", "btn-danger")
         self.delete_flight_button.clicked.connect(self.on_delete_flight)
         self.delete_flight_button.setEnabled(model.rowCount() > 0)
         self.button_layout.addWidget(self.delete_flight_button)
 
-        self.auto_create_button = QPushButton("Auto Create")
+        self.auto_create_button = QPushButton(t("Auto Create"))
         self.auto_create_button.setDisabled(len(list(self.package_model.flights)) > 0)
         self.auto_create_button.clicked.connect(self.on_auto_create)
         self.button_layout.addWidget(self.auto_create_button)
@@ -227,7 +230,10 @@ class QPackageDialog(QDialog):
             self.package_model.delete_flight(flight)
             logging.exception("Could not create flight")
             QMessageBox.critical(
-                self, "Could not create flight", str(ex), QMessageBox.StandardButton.Ok
+                self,
+                t("Could not create flight"),
+                translate_html(str(ex)),
+                QMessageBox.StandardButton.Ok,
             )
         self.auto_create_button.setDisabled(True)
         # noinspection PyUnresolvedReferences
@@ -276,7 +282,7 @@ class QPackageDialog(QDialog):
         self.package_changed.emit()
 
     def on_package_changed(self):
-        self.package_type_text.setText(self.package_model.description)
+        self.package_type_text.setText(t(self.package_model.description))
         self.freq_widget.check_freq()
 
     def on_reset_radio(self):
@@ -302,8 +308,8 @@ class QPackageDialog(QDialog):
                 self.package_model.cancel_or_abort_flight(flight)
             QMessageBox.critical(
                 self,
-                "Invalid Package",
-                "Package cannot contain only escort flights.",
+                t("Invalid Package"),
+                t("Package cannot contain only escort flights."),
                 QMessageBox.StandardButton.Ok,
             )
             return False
@@ -342,7 +348,7 @@ class QNewPackageDialog(QPackageDialog):
         # other UI elements until the new package has either been finalized or canceled.
         self.setModal(True)
 
-        self.save_button = QPushButton("Save")
+        self.save_button = QPushButton(t("Save"))
         self.save_button.setProperty("style", "start-button")
         self.save_button.clicked.connect(self.accept)
         self.button_layout.addWidget(self.save_button)
@@ -374,12 +380,12 @@ class QEditPackageDialog(QPackageDialog):
         super().__init__(gm, package)
         self.ato_model = gm.ato_model if gm.is_ownfor else gm.red_ato_model
 
-        self.delete_button = QPushButton("Delete package")
+        self.delete_button = QPushButton(t("Delete package"))
         self.delete_button.setProperty("style", "btn-danger")
         self.delete_button.clicked.connect(self.on_delete)
         self.button_layout.addWidget(self.delete_button)
 
-        self.done_button = QPushButton("Done")
+        self.done_button = QPushButton(t("Done"))
         self.done_button.setProperty("style", "start-button")
         self.done_button.clicked.connect(self.accept)
         self.button_layout.addWidget(self.done_button)

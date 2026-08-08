@@ -37,6 +37,7 @@ from game.theater.theatergroundobject import (
     CoastalSiteGroundObject,
 )
 from qt_ui.uiconstants import EVENT_ICONS
+from qt_ui.localization import t, translate_html
 
 
 @dataclass
@@ -212,12 +213,16 @@ class QGroundObjectTemplateLayout(QGroupBox):
 
     def group_template_changed(self) -> None:
         price = self.layout_model.price
-        self.buy_button.setText(f"Buy [${price}M][-${self.current_group_value}M]")
+        self.buy_button.setText(
+            f"{t('Buy')} [${price}M][-${self.current_group_value}M]"
+        )
         self.buy_button.setEnabled(self.affordable)
         if self.buy_button.isEnabled():
-            self.buy_button.setToolTip(f"Buy the group for ${self.cost}M")
+            self.buy_button.setToolTip(
+                translate_html(f"Buy the group for ${self.cost}M")
+            )
         else:
-            self.buy_button.setToolTip("Not enough money to buy this group")
+            self.buy_button.setToolTip(t("Not enough money to buy this group"))
 
     def buy_group(self) -> None:
         if not self.affordable:

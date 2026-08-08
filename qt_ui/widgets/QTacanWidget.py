@@ -8,6 +8,7 @@ from PySide6.QtWidgets import (
 from game.radio.TacanContainer import TacanContainer
 from game.radio.tacan import TacanChannel, TacanBand
 from qt_ui.models import GameModel
+from qt_ui.localization import t
 from qt_ui.windows.QTacanDialog import QTacanDialog
 
 
@@ -26,13 +27,13 @@ class QTacanWidget(QWidget):
         columns.addWidget(self.channel)
         columns.addStretch()
 
-        self.set_tacan_btn = QPushButton("Set TACAN")
+        self.set_tacan_btn = QPushButton(t("Set TACAN"))
         self.set_tacan_btn.setProperty("class", "comms")
         self.set_tacan_btn.setFixedWidth(100)
         columns.addWidget(self.set_tacan_btn)
         self.set_tacan_btn.clicked.connect(self.open_tacan_dialog)
 
-        self.reset_tacan_btn = QPushButton("Reset TACAN")
+        self.reset_tacan_btn = QPushButton(t("Reset TACAN"))
         self.reset_tacan_btn.setProperty("class", "btn-danger comms")
         self.reset_tacan_btn.setFixedWidth(100)
         columns.addWidget(self.reset_tacan_btn)
@@ -74,7 +75,7 @@ class QTacanWidget(QWidget):
         if self.gm.allocated_tacan.count(self.ct.tacan) > 1:
             self.channel.setStyleSheet("color: orange")
             self.channel.setToolTip(
-                "Double booked TACAN channel, verify that this was your intention."
+                t("Double booked TACAN channel, verify that this was your intention.")
             )
         elif self.gm.allocated_tacan.count(self.ct.tacan) == 1:
             self._reset_color_and_tooltip()

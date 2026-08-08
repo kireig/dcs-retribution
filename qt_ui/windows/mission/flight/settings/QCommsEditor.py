@@ -5,11 +5,12 @@ from qt_ui.models import GameModel
 from qt_ui.widgets.QCallsignWidget import QCallsignWidget
 from qt_ui.widgets.QFrequencyWidget import QFrequencyWidget
 from qt_ui.widgets.QTacanWidget import QTacanWidget
+from qt_ui.localization import t
 
 
 class QCommsEditor(QGroupBox):
     def __init__(self, flight: Flight, game: GameModel):
-        title = "COMMs"
+        title = t("COMMs")
 
         layout = QVBoxLayout()
 

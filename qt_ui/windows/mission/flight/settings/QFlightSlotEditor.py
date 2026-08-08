@@ -27,6 +27,7 @@ from game.squadrons import Squadron
 from game.squadrons.pilot import Pilot
 from game.theater import ControlPoint, OffMapSpawn
 from game.utils import nautical_miles
+from qt_ui.localization import t
 from qt_ui.models import PackageModel
 
 
@@ -49,7 +50,7 @@ class PilotSelector(QComboBox):
     def _do_rebuild(self) -> None:
         self.clear()
         if self.roster is None or self.pilot_index >= self.roster.max_size:
-            self.addItem("No aircraft", None)
+            self.addItem(t("No aircraft"), None)
             self.setDisabled(True)
             return
 
@@ -57,7 +58,7 @@ class PilotSelector(QComboBox):
             raise RuntimeError("squadron cannot be None if roster is set")
 
         self.setEnabled(True)
-        self.addItem("Unassigned", None)
+        self.addItem(t("Unassigned"), None)
         choices = list(self.squadron.available_pilots)
         current_pilot = self.roster.pilot_at(self.pilot_index)
         if current_pilot is not None:
@@ -66,7 +67,7 @@ class PilotSelector(QComboBox):
         for pilot in sorted(choices, key=lambda p: (not p.player, p.name)):
             self.addItem(self.text_for(pilot), pilot)
         if current_pilot is None:
-            self.setCurrentText("Unassigned")
+            self.setCurrentText(t("Unassigned"))
         else:
             self.setCurrentText(self.text_for(current_pilot))
         self.currentIndexChanged.connect(self.replace_pilot)
@@ -83,7 +84,7 @@ class PilotSelector(QComboBox):
             self.blockSignals(False)
 
     def replace_pilot(self, index: QModelIndex) -> None:
-        if self.itemText(index) == "No aircraft":
+        if self.roster is None or self.pilot_index >= self.roster.max_size:
             # The roster resize is handled separately, so we have no pilots to remove.
             return
         pilot = self.itemData(index)
@@ -122,8 +123,8 @@ class PilotControls(QHBoxLayout):
         self.selector.currentIndexChanged.connect(self.on_pilot_changed)
         self.addWidget(self.selector)
 
-        self.player_checkbox = QCheckBox(text="Player")
-        self.player_checkbox.setToolTip("Checked if this pilot is a player.")
+        self.player_checkbox = QCheckBox(text=t("Player"))
+        self.player_checkbox.setToolTip(t("Checked if this pilot is a player."))
         self.on_pilot_changed(self.selector.currentIndex())
         enabled = False
         if self.roster is not None and squadron is not None:
@@ -278,10 +279,10 @@ class QSquadronSelector(QDialog):
         vbox.addWidget(self.selector)
 
         hbox = QHBoxLayout()
-        accept = QPushButton("Accept")
+        accept = QPushButton(t("Accept"))
         accept.clicked.connect(self.accept)
         hbox.addWidget(accept)
-        cancel = QPushButton("Cancel")
+        cancel = QPushButton(t("Cancel"))
         cancel.clicked.connect(self.reject)
         hbox.addWidget(cancel)
 
@@ -298,7 +299,7 @@ class QFlightSlotEditor(QGroupBox):
         flight: Flight,
         game: Game,
     ):
-        super().__init__("Slots")
+        super().__init__(t("Slots"))
         self.package_model = package_model
         self.flight = flight
         self.game = game
@@ -313,7 +314,7 @@ class QFlightSlotEditor(QGroupBox):
 
         layout = QGridLayout()
 
-        self.aircraft_count = QLabel("Aircraft count:")
+        self.aircraft_count = QLabel(t("Aircraft count:"))
         self.aircraft_count_spinner = QSpinBox()
         self.aircraft_count_spinner.setMinimum(1)
         self.aircraft_count_spinner.setMaximum(max_count)
@@ -323,15 +324,15 @@ class QFlightSlotEditor(QGroupBox):
         layout.addWidget(self.aircraft_count, 0, 0)
         layout.addWidget(self.aircraft_count_spinner, 0, 1)
 
-        layout.addWidget(QLabel("Squadron:"), 1, 0)
+        layout.addWidget(QLabel(t("Squadron:")), 1, 0)
         hbox = QHBoxLayout()
         hbox.addWidget(QLabel(str(self.flight.squadron)))
-        squadron_btn = QPushButton("Change Squadron")
+        squadron_btn = QPushButton(t("Change Squadron"))
         squadron_btn.clicked.connect(self._change_squadron)
         hbox.addWidget(squadron_btn)
         layout.addLayout(hbox, 1, 1)
 
-        layout.addWidget(QLabel("Assigned pilots:"), 2, 0)
+        layout.addWidget(QLabel(t("Assigned pilots:")), 2, 0)
         self.roster_editor = FlightRosterEditor(flight.squadron, flight.roster)
         layout.addLayout(self.roster_editor, 2, 1)
 

@@ -5,6 +5,7 @@ from game import Game
 from game.income import Income
 from game.theater.player import Player
 from qt_ui.windows.finances.QFinancesMenu import QFinancesMenu
+from qt_ui.localization import t
 
 
 class QBudgetBox(QGroupBox):
@@ -13,7 +14,7 @@ class QBudgetBox(QGroupBox):
     """
 
     def __init__(self, game: Game):
-        super(QBudgetBox, self).__init__("Budget")
+        super(QBudgetBox, self).__init__(t("Budget"))
 
         self.game = game
 

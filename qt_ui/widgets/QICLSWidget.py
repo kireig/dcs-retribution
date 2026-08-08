@@ -7,6 +7,7 @@ from PySide6.QtWidgets import (
 
 from game.radio.ICLSContainer import ICLSContainer
 from qt_ui.models import GameModel
+from qt_ui.localization import t
 from qt_ui.windows.QICLSDialog import QICLSDialog
 
 
@@ -25,13 +26,13 @@ class QICLSWidget(QWidget):
         columns.addWidget(self.channel)
         columns.addStretch()
 
-        self.set_icls_btn = QPushButton("Set ICLS")
+        self.set_icls_btn = QPushButton(t("Set ICLS"))
         self.set_icls_btn.setProperty("class", "comms")
         self.set_icls_btn.setFixedWidth(100)
         columns.addWidget(self.set_icls_btn)
         self.set_icls_btn.clicked.connect(self.open_icls_dialog)
 
-        self.reset_icls_btn = QPushButton("Reset ICLS")
+        self.reset_icls_btn = QPushButton(t("Reset ICLS"))
         self.reset_icls_btn.setProperty("class", "btn-danger comms")
         self.reset_icls_btn.setFixedWidth(100)
         columns.addWidget(self.reset_icls_btn)
@@ -70,7 +71,7 @@ class QICLSWidget(QWidget):
         if self.gm.allocated_icls.count(self.ct.icls_channel) > 1:
             self.channel.setStyleSheet("color: orange")
             self.channel.setToolTip(
-                "Double booked ICLS channel, verify that this was your intention."
+                t("Double booked ICLS channel, verify that this was your intention.")
             )
         elif self.gm.allocated_icls.count(self.ct.icls_channel) == 1:
             self._reset_color_and_tooltip()

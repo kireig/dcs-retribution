@@ -2,7 +2,7 @@ import logging
 from typing import List
 
 from dcs.point import MovingPoint
-from dcs.task import AttackGroup, Expend, OptFormation, WeaponType
+from dcs.task import AttackGroup, OptFormation, WeaponType
 
 from game.theater import NavalControlPoint, TheaterGroundObject
 from .pydcswaypointbuilder import PydcsWaypointBuilder
@@ -16,10 +16,7 @@ class AntiShipIngressBuilder(PydcsWaypointBuilder):
 
         target = self.package.target
         if isinstance(target, NavalControlPoint):
-            # Use find_main_tgo() like the flight plan does: ground_objects[0]
-            # isn't necessarily the carrier (it may be a sunk, never-spawned
-            # group), which would leave the flight with no AttackGroup target.
-            carrier_tgo = target.find_main_tgo()
+            carrier_tgo = target.ground_objects[0]
             for g in carrier_tgo.groups:
                 group_names.append(g.group_name)
         elif isinstance(target, TheaterGroundObject):
@@ -32,36 +29,22 @@ class AntiShipIngressBuilder(PydcsWaypointBuilder):
             )
             return
 
-        added = 0
-        for ordnance in (
-            WeaponType.Antiship,
-            WeaponType.Guided,
-            WeaponType.Unguided,
-        ):
-            added += self.add_attack_group_tasks_for_ordnance(
-                waypoint, group_names, ordnance
-            )
-
-        if not added:
-            # No AttackGroup task could be attached, so the AI would fly to the
-            # ingress point and turn back without engaging. Make this loud: it
-            # almost always means the target group(s) were never spawned (e.g.
-            # already destroyed) or the resolved name does not match a mission
-            # group.
-            logging.warning(
-                "Anti-Ship flight %s has no attackable target group "
-                "(resolved %s); it will not engage anything.",
-                self.flight,
-                group_names or "no groups",
-            )
+        self.add_attack_group_tasks_for_ordnance(
+            waypoint, group_names, WeaponType.Antiship
+        )
+        self.add_attack_group_tasks_for_ordnance(
+            waypoint, group_names, WeaponType.Guided
+        )
+        self.add_attack_group_tasks_for_ordnance(
+            waypoint, group_names, WeaponType.Unguided
+        )
 
     def add_attack_group_tasks_for_ordnance(
         self,
         waypoint: MovingPoint,
         group_names: List[str],
         ordnance: WeaponType,
-    ) -> int:
-        added = 0
+    ) -> None:
         for group_name in group_names:
             miz_group = self.mission.find_group(group_name)
             if miz_group is None:
@@ -70,15 +53,5 @@ class AntiShipIngressBuilder(PydcsWaypointBuilder):
                 )
                 continue
 
-            # expend=All so the AI empties its anti-ship load on the target instead of
-            # DCS's default Auto salvo (which fires ~2 and RTBs with the rest). Matches
-            # what DEAD does. weapon_type scopes it to the anti-ship ordnance only.
-            task = AttackGroup(
-                miz_group.id,
-                group_attack=True,
-                weapon_type=ordnance,
-                expend=Expend.All,
-            )
+            task = AttackGroup(miz_group.id, group_attack=True, weapon_type=ordnance)
             waypoint.tasks.append(task)
-            added += 1
-        return added

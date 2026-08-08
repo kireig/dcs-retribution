@@ -405,9 +405,9 @@ squadrons:
         - IL-78MD
       size: 2
     - primary: BARCAP
-      secondary: air-to-air
+      secondary: any
       aircraft:
-        - F-14A Tomcat (Block 95-GR Export)
+        - F-14A Tomcat (Block 135-GR Late)
       size: 12
     - primary: TARCAP
       secondary: air-to-air

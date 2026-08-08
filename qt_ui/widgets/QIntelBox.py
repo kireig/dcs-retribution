@@ -12,11 +12,12 @@ from game import Game
 from game.income import Income
 from game.theater import Player
 from qt_ui.windows.intel import IntelWindow
+from qt_ui.localization import t
 
 
 class QIntelBox(QGroupBox):
     def __init__(self, game: Game) -> None:
-        super().__init__("Intel")
+        super().__init__(t("Intel"))
         self.setProperty("style", "IntelSummary")
 
         self.game = game
@@ -27,17 +28,17 @@ class QIntelBox(QGroupBox):
         summary = QGridLayout()
         summary.setContentsMargins(5, 5, 5, 5)
 
-        air_superiority = QLabel("Air superiority:")
+        air_superiority = QLabel(t("Air superiority:"))
         summary.addWidget(air_superiority, 0, 0)
         self.air_strength = QLabel()
         summary.addWidget(self.air_strength, 0, 1)
 
-        front_line = QLabel("Front line:")
+        front_line = QLabel(t("Front line:"))
         summary.addWidget(front_line, 1, 0)
         self.ground_strength = QLabel()
         summary.addWidget(self.ground_strength, 1, 1)
 
-        economy = QLabel("Economic strength:")
+        economy = QLabel(t("Economic strength:"))
         summary.addWidget(economy, 2, 0)
         self.economic_strength = QLabel()
         summary.addWidget(self.economic_strength, 2, 1)
@@ -62,18 +63,18 @@ class QIntelBox(QGroupBox):
     @staticmethod
     def forces_strength_text(own: int, enemy: int) -> str:
         if not enemy:
-            return "enemy eliminated"
+            return t("enemy eliminated")
 
         ratio = own / enemy
         if ratio < 0.6:
-            return "outnumbered"
+            return t("outnumbered")
         if ratio < 0.8:
-            return "slightly outnumbered"
+            return t("slightly outnumbered")
         if ratio < 1.2:
-            return "evenly matched"
+            return t("evenly matched")
         if ratio < 1.4:
-            return "slight advantage"
-        return "strong advantage"
+            return t("slight advantage")
+        return t("strong advantage")
 
     def economic_strength_text(self) -> str:
         assert self.game is not None
@@ -81,24 +82,24 @@ class QIntelBox(QGroupBox):
         enemy = Income(self.game, player=Player.RED).total
 
         if not enemy:
-            return "enemy economy ruined"
+            return t("enemy economy ruined")
 
         ratio = own / enemy
         if ratio < 0.6:
-            return "strong disadvantage"
+            return t("strong disadvantage")
         if ratio < 0.8:
-            return "slight disadvantage"
+            return t("slight disadvantage")
         if ratio < 1.2:
-            return "evenly matched"
+            return t("evenly matched")
         if ratio < 1.4:
-            return "slight advantage"
-        return "strong advantage"
+            return t("slight advantage")
+        return t("strong advantage")
 
     def update_summary(self) -> None:
         if self.game is None:
-            self.air_strength.setText("no data")
-            self.ground_strength.setText("no data")
-            self.economic_strength.setText("no data")
+            self.air_strength.setText(t("no data"))
+            self.ground_strength.setText(t("no data"))
+            self.economic_strength.setText(t("no data"))
             return
 
         data = self.game.game_stats.data_per_turn[-1]
@@ -116,8 +117,8 @@ class QIntelBox(QGroupBox):
         self.economic_strength.setText(self.economic_strength_text())
 
         if self.game.turn == 0:
-            self.air_strength.setText("gathering intel")
-            self.ground_strength.setText("gathering intel")
+            self.air_strength.setText(t("gathering intel"))
+            self.ground_strength.setText(t("gathering intel"))
 
     def open_details_window(self) -> None:
         self.details_window = IntelWindow(self.game)

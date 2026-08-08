@@ -7,8 +7,9 @@ from datetime import datetime, timedelta
 
 from typing_extensions import TYPE_CHECKING
 
-from game.ato.flightstate import Uninitialized, Completed, InCombat
-from game.settings.settings import FastForwardStopCondition, CombatResolutionMethod
+from game.ato.flightstate import (
+    Uninitialized,
+)
 from .combat import CombatInitiator, FrozenCombat
 from .simulationresults import SimulationResults
 
@@ -29,17 +30,9 @@ class AircraftSimulation:
         self.set_initial_flight_states()
 
     def on_game_tick(
-        self,
-        events: GameUpdateEvents,
-        time: datetime,
-        duration: timedelta,
-        combat_resolution_method: CombatResolutionMethod,
-        force_continue: bool,
+        self, events: GameUpdateEvents, time: datetime, duration: timedelta
     ) -> None:
-        if (
-            not self._auto_resolve_combat(combat_resolution_method, force_continue)
-            and self.combats
-        ):
+        if not self.game.settings.auto_resolve_combat and self.combats:
             logging.error(
                 "Cannot resume simulation because aircraft are in combat and "
                 "auto-resolve is disabled"
@@ -49,13 +42,7 @@ class AircraftSimulation:
 
         still_active = []
         for combat in self.combats:
-            if combat.on_game_tick(
-                time,
-                duration,
-                self.results,
-                events,
-                combat_resolution_method,
-            ):
+            if combat.on_game_tick(time, duration, self.results, events):
                 events.end_combat(combat)
             else:
                 still_active.append(combat)
@@ -70,22 +57,11 @@ class AircraftSimulation:
 
         # After updating all combat states, check for halts.
         for flight in self.iter_flights():
-            if flight.should_halt_sim() and not force_continue:
+            if flight.should_halt_sim():
                 events.complete_simulation()
                 return
 
-        # Find completed flights, removing them from the ATO and returning aircraft
-        # and pilots back to the squadron.
-        for flight in self.iter_flights():
-            if type(flight.state) == Completed:
-                flight.package.remove_flight(flight)
-                if len(flight.package.flights) == 0:
-                    flight.squadron.coalition.ato.remove_package(flight.package)
-
-        if (
-            not self._auto_resolve_combat(combat_resolution_method, force_continue)
-            and self.combats
-        ):
+        if not self.game.settings.auto_resolve_combat and self.combats:
             events.complete_simulation()
 
     def set_initial_flight_states(self) -> None:
@@ -103,10 +79,3 @@ class AircraftSimulation:
         )
         for package in packages:
             yield from package.flights
-
-    def _auto_resolve_combat(
-        self, combat_resolution_method: CombatResolutionMethod, force_continue: bool
-    ) -> bool:
-        if force_continue:
-            return True
-        return combat_resolution_method != CombatResolutionMethod.PAUSE

@@ -66,10 +66,10 @@ DCS Retribution 第 {{ game.turn }} 回合
 ====================
 {% for flight in flights if flight.client_units %}
 --------------------------------------------------
-{{ flight.flight_type }} {{ flight.units[0].type }} x {{flight.size}}, departing in {{ flight.departure_delay }}, {{ flight.package.target.name}}
-频率 : {{ flight|intra_flight_channel }}
+{{ flight|flight_type_zh }} {{ flight.units[0].type }} × {{flight.size}}，起飞延迟：{{ flight.departure_delay }}，目标：{{ flight.package.target.name}}
+机内频率：{{ flight|intra_flight_channel }}
 {% for waypoint in flight.waypoints %}
-{{ loop.index0 }} {{waypoint|waypoint_timing("Depart ")}}-- {{waypoint.name}} : {{ waypoint.description}}
+{{ loop.index0 }} {{waypoint|waypoint_timing("起飞")}}-- {{waypoint.pretty_name or waypoint.name}}：{{ waypoint.description}}
 {% endfor %}
 --------------------------------------------------{% endfor %}
 
@@ -81,7 +81,7 @@ DCS Retribution 第 {{ game.turn }} 回合
 {{ dep }}
 ---------------------------------------------------
 {% for flight in allied_flights_by_departure[dep] %}
-{{ flight.flight_type }} {{ flight.units[0].type }} x {{flight.size}}, departing in {{ flight.departure_delay }}, {{ flight.package.target.name}}
+{{ flight|flight_type_zh }} {{ flight.units[0].type }} × {{flight.size}}，起飞延迟：{{ flight.departure_delay }}，目标：{{ flight.package.target.name}}，目标时间：{{ flight.package.time_over_target }}
 {% endfor %}
 {% endfor %}
 {% endif %}
@@ -99,16 +99,22 @@ TACAN : {{ runway.tacan }} {{ runway.tacan_callsign }}
 
 {% endfor %}
 {% endif %}
-{%- if awacs|length > 0 %}
-AWACS:
+{%- if tankers|length > 0 %}
+加油机：
 ====================
-{% for i in awacs %}{{ i.callsign }} -- 频率 : {{i.freq.mhz}}
+{% for i in tankers %}{{ i.callsign }} -- 频率：{{i.freq.mhz}}，TACAN：{{ i.tacan }}
+{% endfor %}
+{% endif %}
+{%- if awacs|length > 0 %}
+预警机（AWACS）：
+====================
+{% for i in awacs %}{{ i.callsign }} -- 频率：{{i.freq.mhz}}
 {% endfor %}
 {% endif %}
 
 {%- if jtacs|length > 0 %}
-JTACS [F-10 菜单] :
+JTAC 近距空中支援控制员（F-10 菜单）：
 ====================
-{% for jtac in jtacs %}前线 {{ jtac.region }} -- 激光编码 : {{ jtac.code }}, 频率 : {{ jtac.freq.mhz }}
+{% for jtac in jtacs %}前线 {{ jtac.region }} -- 激光编码：{{ jtac.code }}，频率：{{ jtac.freq.mhz }}
 {% endfor %}
 {% endif %}

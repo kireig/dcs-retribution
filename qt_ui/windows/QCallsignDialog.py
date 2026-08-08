@@ -11,6 +11,7 @@ from PySide6.QtWidgets import (
 )
 
 from game.radio.CallsignContainer import CallsignContainer
+from qt_ui.localization import t
 from qt_ui.uiconstants import EVENT_ICONS
 
 
@@ -25,12 +26,12 @@ class QCallsignDialog(QDialog):
         # Make dialog modal to prevent background windows to close unexpectedly.
         self.setModal(True)
 
-        self.setWindowTitle("Assign Callsign")
+        self.setWindowTitle(t("Assign Callsign"))
         self.setWindowIcon(EVENT_ICONS["strike"])
 
         layout = QHBoxLayout()
 
-        self.callsign_label = QLabel("Callsign:")
+        self.callsign_label = QLabel(t("Callsign:"))
         self.callsign_name_input = QComboBox()
         self.callsign_name_input.addItems(container.available_callsigns)
         self.callsign_nr_input = QSpinBox()
@@ -44,7 +45,7 @@ class QCallsignDialog(QDialog):
         layout.addWidget(self.callsign_nr_input)
         layout.addStretch()
 
-        self.create_button = QPushButton("Save")
+        self.create_button = QPushButton(t("Save"))
         self.create_button.clicked.connect(self.accept)
         layout.addWidget(self.create_button, alignment=Qt.AlignmentFlag.AlignRight)
 

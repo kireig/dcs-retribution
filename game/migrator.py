@@ -13,8 +13,6 @@ from game.ato.flightplans.waypointbuilder import WaypointBuilder
 from game.ato.packagewaypoints import PackageWaypoints
 from game.data.doctrine import MODERN_DOCTRINE, COLDWAR_DOCTRINE, WWII_DOCTRINE
 from game.theater import ParkingType, SeasonalConditions, Airfield
-from game.theater.player import Player
-from game.theater.theatergroundobject import ShipGroundObject
 
 if TYPE_CHECKING:
     from game import Game
@@ -40,13 +38,9 @@ class Migrator:
         self._update_factions()
         self._update_flights()
         self._update_squadrons()
-        self._update_transfers()
         self._release_untasked_flights()
         self._update_weather()
         self._update_tgos()
-        try_set_attr(self.game.settings, "motorpool_enabled", True)
-        try_set_attr(self.game.settings, "motorpool_spawn_cap", 10)
-        self._ensure_motorpool_tgos()
         self._reload_terrain()
         self._update_theater()
         self._update_campaign_name()
@@ -110,7 +104,6 @@ class Migrator:
             try_set_attr(cp, "helipads_quad", [])
             try_set_attr(cp, "helipads_invisible", [])
             try_set_attr(cp, "ground_spawns_large", [])
-            try_set_attr(cp.preset_locations, "motorpools", [])
             if (
                 cp.dcs_airport and is_sinai and cp.dcs_airport.id == 20
             ):  # fix for Hatzor
@@ -203,23 +196,6 @@ class Migrator:
                 for sdef in sdefs:
                     try_set_attr(sdef, "radio_presets", {})
 
-    def _update_transfers(self) -> None:
-        for coalition in self.game.coalitions:
-            transfers = coalition.transfers
-            for transfer in transfers.pending_transfers:
-                self._normalize_transfer_player(transfer)
-            for convoy in transfers.convoys:
-                for transfer in convoy.transfers:
-                    self._normalize_transfer_player(transfer)
-            for cargo_ship in transfers.cargo_ships:
-                for transfer in cargo_ship.transfers:
-                    self._normalize_transfer_player(transfer)
-
-    @staticmethod
-    def _normalize_transfer_player(transfer: Any) -> None:
-        if hasattr(transfer, "player") and isinstance(transfer.player, bool):
-            transfer.player = Player.BLUE if transfer.player else Player.RED
-
     @typing.no_type_check
     def _update_factions(self) -> None:
         for c in self.game.coalitions:
@@ -278,39 +254,6 @@ class Migrator:
         for go in self.game.theater.ground_objects:
             try_set_attr(go, "task", None)
             try_set_attr(go, "hide_on_mfd", False)
-            # Movable-ship state added after some saves were written; pickle
-            # bypasses __init__, so back-fill it or finish_turn's movement pass
-            # raises AttributeError on pre-feature saves.
-            if isinstance(go, ShipGroundObject):
-                try_set_attr(go, "target_position", None)
-
-    def _ensure_motorpool_tgos(self) -> None:
-        from game.data.groups import GroupTask
-        from game.naming import namegen
-        from game.theater.controlpoint import warn_if_motorpool_inside_capture_zone
-        from game.theater.theatergroundobject import MotorpoolGroundObject
-
-        if not self.game.settings.motorpool_enabled:
-            return
-        for cp in self.game.theater.controlpoints:
-            locations = getattr(cp.preset_locations, "motorpools", [])
-            if not locations:
-                continue
-            if any(isinstance(go, MotorpoolGroundObject) for go in cp.ground_objects):
-                continue
-            for location in locations:
-                name = namegen.random_objective_name()
-                warn_if_motorpool_inside_capture_zone(name, location, cp)
-                cp.connected_objectives.append(
-                    MotorpoolGroundObject(
-                        # Codename like every other TGO; the "motorpool" category
-                        # label already says what it is.
-                        name,
-                        location,
-                        cp,
-                        GroupTask.MOTORPOOL,
-                    )
-                )
 
     def _reload_terrain(self) -> None:
         t = self.game.theater.terrain

@@ -3,6 +3,7 @@
 from PySide6.QtWidgets import QComboBox
 
 from game.dcs.aircrafttype import AircraftType
+from qt_ui.localization import t
 
 
 class QAircraftTypeSelector(QComboBox):
@@ -24,4 +25,4 @@ class QAircraftTypeSelector(QComboBox):
         if current_aircraft_index != -1:
             self.setCurrentIndex(current_aircraft_index)
         if self.count() == 0:
-            self.addItem("No capable aircraft available", userData=None)
+            self.addItem(t("No capable aircraft available"), userData=None)

@@ -26,6 +26,7 @@ from game.theater.theatergroundobject import (
 from game.utils import Heading
 from qt_ui.models import GameModel
 from qt_ui.uiconstants import EVENT_ICONS, ICONS
+from qt_ui.localization import t, translate_html
 from qt_ui.widgets.QBudgetBox import QBudgetBox
 from qt_ui.windows.GameUpdateSignal import GameUpdateSignal
 from qt_ui.windows.groundobject.QBuildingInfo import QBuildingInfo
@@ -66,7 +67,7 @@ class QGroundObjectMenu(QDialog):
         self.game_model = gm
         self.game = gm.game
         self.setWindowTitle(
-            f"Location - {self.ground_object.obj_name} ({self.cp.name})"
+            f"{t('Location - ')}{self.ground_object.obj_name} ({self.cp.name})"
         )
         self.setWindowIcon(EVENT_ICONS["capture"])
         self.intelBox = QGroupBox("Units :")
@@ -264,7 +265,9 @@ class QGroundObjectMenu(QDialog):
             return
         self.total_value = self.ground_object.value
         if self.sell_all_button is not None:
-            self.sell_all_button.setText("Disband (+$" + str(self.total_value) + "M)")
+            self.sell_all_button.setText(
+                translate_html("Disband (+$" + str(self.total_value) + "M)")
+            )
 
     def repair_unit(self, unit, price):
         if self.game.blue.budget > price:

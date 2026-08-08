@@ -12,6 +12,7 @@ from PySide6.QtWidgets import (
 )
 
 from game.radio.TacanContainer import TacanContainer
+from qt_ui.localization import t
 from qt_ui.uiconstants import EVENT_ICONS
 
 
@@ -24,12 +25,12 @@ class QTacanDialog(QDialog):
         # Make dialog modal to prevent background windows to close unexpectedly.
         self.setModal(True)
 
-        self.setWindowTitle("Assign TACAN")
+        self.setWindowTitle(t("Assign TACAN"))
         self.setWindowIcon(EVENT_ICONS["strike"])
 
         layout = QHBoxLayout()
 
-        self.tacan_label = QLabel("TACAN:")
+        self.tacan_label = QLabel(t("TACAN:"))
         self.tacan_input = QSpinBox()
         self.tacan_input.setRange(1, 126)
         self.tacan_input.setSingleStep(1)
@@ -45,7 +46,7 @@ class QTacanDialog(QDialog):
         layout.addWidget(self.callsign_input)
         layout.addStretch()
 
-        self.create_button = QPushButton("Save")
+        self.create_button = QPushButton(t("Save"))
         self.create_button.clicked.connect(self.accept)
         layout.addWidget(self.create_button, alignment=Qt.AlignmentFlag.AlignRight)
 

@@ -68,9 +68,7 @@ class KneeboardPageWriter:
             self.background_fill = (10, 5, 5)
         else:
             self.foreground_fill = (15, 15, 15)
-            # Light grey rather than near-white: avoids glare under HDR / Auto-HDR
-            # while staying perfectly readable in daylight.
-            self.background_fill = (210, 210, 210)
+            self.background_fill = (255, 252, 252)
         self.image_size = (960, 1080)
         self.image = Image.new("RGB", self.image_size, self.background_fill)
         # These font sizes create a relatively full page for current sorties. If
@@ -258,7 +256,7 @@ class FlightPlanBuilder:
             [
                 str(waypoint.number),
                 KneeboardPageWriter.wrap_line(
-                    waypoint.waypoint.display_name,
+                    waypoint.waypoint.pretty_name,
                     FlightPlanBuilder.WAYPOINT_DESC_MAX_LEN,
                 ),
                 self._format_alt(waypoint.waypoint.alt),
@@ -578,7 +576,7 @@ class SupportPage(KneeboardPage):
         # Package Section
         package = self.flight.package
         custom = f' "{package.custom_name}"' if package.custom_name else ""
-        writer.heading(f"{package.package_description} Package{custom}")
+        writer.heading(f"{package.package_description} 任务编组{custom}")
         freq = self.format_frequency(package.frequency).replace("\n", " - ")
         writer.text(f"  FREQ: {freq}", font=writer.table_font)
         tot = self._format_time(package.time_over_target)
@@ -772,45 +770,33 @@ class StrikeTaskPage(KneeboardPage):
             custom_name_title = ""
         writer.title(f"{self.flight.callsign} Strike Task Info{custom_name_title}")
 
-        is_f15e = self.flight.units[0].unit_type == F_15ESE
+        if self.flight.units[0].unit_type == F_15ESE:
+            i: int = 0
+            for target in self.targets:
+                if not target.waypoint.pretty_name.__contains__("DTC"):
+                    target.waypoint.pretty_name = (
+                        f"{target.waypoint.pretty_name} (DTC M{(i//8)+1}.{i%9+1})"
+                    )
+                    i = i + 1
+
         writer.table(
-            [
-                [
-                    str(target.number),
-                    writer.wrap_line(
-                        self._target_description(
-                            target.waypoint.display_name, i, is_f15e
-                        ),
-                        self.WAYPOINT_DESC_MAX_LEN,
-                    ),
-                    target.waypoint.position.latlng().format_dms(
-                        include_decimal_seconds=True
-                    ),
-                ]
-                for i, target in enumerate(self.targets)
-            ],
+            [self.target_info_row(t, writer) for t in self.targets],
             headers=["STPT", "Description", "Location"],
         )
 
         writer.write(path)
 
     @staticmethod
-    def _target_description(display_name: str, index: int, is_f15e: bool) -> str:
-        """The Strike Task 'Description' cell for one target.
-
-        Built from the waypoint's display_name so a player's rename shows here too, and
-        NOT written back to the waypoint: the F15E DTC data-cartridge slot reference stays
-        confined to this page. (The previous code mutated pretty_name in place, which both
-        leaked the DTC tag into the list / flight-plan kneeboard and, once renames moved to
-        custom_name, regressed this page to the long auto name.)
-        """
-        if is_f15e:
-            # Slot math must match the CDU data-cartridge programming in
-            # PydcsWaypointBuilder.register_special_strike_points ("M{i//8+1}.{i%8+1}")
-            # so the kneeboard label points at the slot the jet was actually programmed
-            # with -- 8 minor slots per major group.
-            return f"{display_name} (DTC M{(index // 8) + 1}.{index % 8 + 1})"
-        return display_name
+    def target_info_row(
+        target: NumberedWaypoint, writer: KneeboardPageWriter
+    ) -> list[str]:
+        return [
+            str(target.number),
+            writer.wrap_line(
+                target.waypoint.pretty_name, StrikeTaskPage.WAYPOINT_DESC_MAX_LEN
+            ),
+            target.waypoint.position.latlng().format_dms(include_decimal_seconds=True),
+        ]
 
 
 class NotesPage(KneeboardPage):

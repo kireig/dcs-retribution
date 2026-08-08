@@ -16,6 +16,7 @@ from game import Game
 from game.ato.flight import Flight
 from game.ato.flightplans.planningerror import PlanningError
 from qt_ui.models import PackageModel
+from qt_ui.localization import t, translate_html
 from qt_ui.widgets.QLabeledWidget import QLabeledWidget
 from qt_ui.widgets.combos.QArrivalAirfieldSelector import QArrivalAirfieldSelector
 from qt_ui.windows.mission.flight.waypoints.QFlightWaypointList import (
@@ -31,7 +32,7 @@ class FlightPlanPropertiesGroup(QGroupBox):
         flight: Flight,
         flight_wpt_list: QFlightWaypointList,
     ) -> None:
-        super().__init__("Flight plan properties")
+        super().__init__(t("Flight plan properties"))
         self.game = game
         self.package_model = package_model
         self.flight = flight
@@ -42,7 +43,8 @@ class FlightPlanPropertiesGroup(QGroupBox):
         self.departure_time = QLabel()
         layout.addLayout(
             QLabeledWidget(
-                f"Departing from <b>{flight.departure.name}</b>", self.departure_time
+                f"{t('Departing from')} <b>{flight.departure.name}</b>",
+                self.departure_time,
             )
         )
         self.package_model.tot_changed.connect(self.update_departure_time)
@@ -59,9 +61,9 @@ class FlightPlanPropertiesGroup(QGroupBox):
         minutes = delay // 60 % 60
         seconds = delay % 60
 
-        tot_offset_layout.addWidget(QLabel("TOT Offset (minutes:seconds)"))
+        tot_offset_layout.addWidget(QLabel(t("TOT Offset (minutes:seconds)")))
         tot_offset_layout.addStretch()
-        self.negative_offset_checkbox = QCheckBox("Ahead of package")
+        self.negative_offset_checkbox = QCheckBox(t("Ahead of package"))
         self.negative_offset_checkbox.setChecked(negative)
         self.negative_offset_checkbox.toggled.connect(self.toggle_negative_offset)
         tot_offset_layout.addWidget(self.negative_offset_checkbox)
@@ -70,18 +72,20 @@ class FlightPlanPropertiesGroup(QGroupBox):
         self.tot_offset_spinner.setMaximumTime(QTime(59, 0))
         self.tot_offset_spinner.setDisplayFormat("mm:ss")
         self.tot_offset_spinner.timeChanged.connect(self.set_tot_offset)
-        self.tot_offset_spinner.setToolTip("Flight TOT offset from package TOT")
+        self.tot_offset_spinner.setToolTip(t("Flight TOT offset from package TOT"))
         tot_offset_layout.addWidget(self.tot_offset_spinner)
 
         layout.addWidget(
             QLabel(
-                "Determined based on the package TOT. Edit the "
-                "package to adjust the TOT."
+                t(
+                    "Determined based on the package TOT. Edit the "
+                    "package to adjust the TOT."
+                )
             )
         )
 
         arrival_label = QLabel(f"<b>{flight.arrival.name}</b>")
-        layout.addLayout(QLabeledWidget("Arrival:", arrival_label))
+        layout.addLayout(QLabeledWidget(t("Arrival:"), arrival_label))
 
         self.divert = QArrivalAirfieldSelector(
             [
@@ -90,12 +94,12 @@ class FlightPlanPropertiesGroup(QGroupBox):
                 if cp.captured == flight.coalition.player
             ],
             flight.unit_type,
-            "None",
+            "No divert airfield",
         )
         self.divert.currentIndexChanged.connect(self.set_divert)
         if flight.divert is not None:
             self.divert.setCurrentText(flight.divert.name)
-        layout.addLayout(QLabeledWidget("Divert:", self.divert))
+        layout.addLayout(QLabeledWidget(t("Divert:"), self.divert))
 
         self.setLayout(layout)
 
@@ -107,7 +111,7 @@ class FlightPlanPropertiesGroup(QGroupBox):
             # is an invalid state for calling anything in TotEstimator.
             return
         self.departure_time.setText(
-            f"At {self.flight.flight_plan.startup_time():%H:%M:%S}"
+            f"{t('At ')}{self.flight.flight_plan.startup_time():%H:%M:%S}"
         )
         self.flight_wpt_list.update_list()
 
@@ -125,8 +129,8 @@ class FlightPlanPropertiesGroup(QGroupBox):
             logging.exception("Could not change divert airfield")
             QMessageBox.critical(
                 self,
-                "Could not update flight plan",
-                str(ex),
+                t("Could not update flight plan"),
+                translate_html(str(ex)),
                 QMessageBox.StandardButton.Ok,
             )
 

@@ -18,6 +18,7 @@ from PySide6.QtWidgets import (
 
 from dcs.weapon_settings import WeaponSettings, WeaponSetting
 from game.data.weapons import Weapon
+from qt_ui.localization import t, translate_html
 
 
 class QWeaponSettingsDialog(QDialog):
@@ -36,8 +37,8 @@ class QWeaponSettingsDialog(QDialog):
         if self.settings_instance is None:
             QMessageBox.warning(
                 self,
-                "No Settings",
-                f"The weapon {weapon.name} has no configurable settings.",
+                t("No Settings"),
+                translate_html(f"The weapon {weapon.name} has no configurable settings."),
             )
             self.reject()
             return
@@ -47,7 +48,7 @@ class QWeaponSettingsDialog(QDialog):
 
     def init_ui(self) -> None:
         """Initialize the UI."""
-        self.setWindowTitle(f"Weapon Settings - {self.weapon.name}")
+        self.setWindowTitle(f"{t('Weapon Settings')} - {self.weapon.name}")
         self.setModal(True)
         self.setMinimumWidth(500)
         self.setMinimumHeight(400)
@@ -55,7 +56,7 @@ class QWeaponSettingsDialog(QDialog):
         layout = QVBoxLayout()
 
         # Title
-        title = QLabel(f"<h3>{self.weapon.name} Settings</h3>")
+        title = QLabel(f"<h3>{self.weapon.name} {t('Settings')}</h3>")
         title.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(title)
 
@@ -73,17 +74,17 @@ class QWeaponSettingsDialog(QDialog):
         # Buttons
         button_layout = QHBoxLayout()
 
-        reset_btn = QPushButton("Reset to Defaults")
+        reset_btn = QPushButton(t("Reset to Defaults"))
         reset_btn.clicked.connect(self.reset_to_defaults)
         button_layout.addWidget(reset_btn)
 
         button_layout.addStretch()
 
-        cancel_btn = QPushButton("Cancel")
+        cancel_btn = QPushButton(t("Cancel"))
         cancel_btn.clicked.connect(self.reject)
         button_layout.addWidget(cancel_btn)
 
-        save_btn = QPushButton("Save")
+        save_btn = QPushButton(t("Save"))
         save_btn.setDefault(True)
         save_btn.clicked.connect(self.accept)
         button_layout.addWidget(save_btn)
@@ -114,7 +115,7 @@ class QWeaponSettingsDialog(QDialog):
             if widget:
                 label = QLabel(setting.label + ":")
                 if setting.read_only:
-                    label.setText(label.text() + " (Read-only)")
+                    label.setText(label.text() + f" ({t('Read-only')})")
                 self.settings_layout.addRow(label, widget)
                 self.setting_widgets[setting.id] = widget
 
@@ -193,16 +194,16 @@ class QWeaponSettingsDialog(QDialog):
         except Exception as e:
             QMessageBox.warning(
                 self,
-                "Invalid Value",
-                f"Could not set {setting_id} to {value}: {e}",
+                t("Invalid Value"),
+                translate_html(f"Could not set {setting_id} to {value}: {e}"),
             )
 
     def reset_to_defaults(self) -> None:
         """Reset all settings to their default values."""
         reply = QMessageBox.question(
             self,
-            "Reset Settings",
-            "Are you sure you want to reset all settings to their default values?",
+            t("Reset Settings"),
+            t("Are you sure you want to reset all settings to their default values?"),
             QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
         )
 

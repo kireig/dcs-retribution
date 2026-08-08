@@ -3,6 +3,7 @@ from typing import Optional
 from PySide6.QtWidgets import QGroupBox, QHBoxLayout, QLineEdit, QLabel, QMessageBox
 
 from game.ato.flight import Flight
+from qt_ui.localization import t
 
 
 class QFlightCustomName(QGroupBox):
@@ -12,7 +13,7 @@ class QFlightCustomName(QGroupBox):
         self.flight = flight
 
         self.layout = QHBoxLayout()
-        self.custom_name_label = QLabel(f"Custom Name:")
+        self.custom_name_label = QLabel(t("Custom Name:"))
         self.custom_name_input = QLineEdit(flight.custom_name)
         self.custom_name_input.textChanged.connect(self.on_change)
         self.layout.addWidget(self.custom_name_label)
@@ -22,7 +23,7 @@ class QFlightCustomName(QGroupBox):
     def on_change(self) -> None:
         error = self.verify_form()
         if error is not None:
-            QMessageBox.critical(self, "Could not edit flight", error)
+            QMessageBox.critical(self, t("Could not edit flight"), t(error))
             return
         self.flight.custom_name = self.custom_name_input.text()
 

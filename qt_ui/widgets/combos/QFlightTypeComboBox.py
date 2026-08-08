@@ -6,6 +6,7 @@ from game.ato.flighttype import FlightType
 from game.settings.settings import Settings
 from game.theater import ConflictTheater, MissionTarget
 from game.theater.player import Player
+from qt_ui.localization import t
 
 
 class QFlightTypeComboBox(QComboBox):
@@ -29,4 +30,5 @@ class QFlightTypeComboBox(QComboBox):
             ):
                 # Only add Air Assault if ctld plugin is enabled
                 continue
-            self.addItem(str(mission_type), userData=mission_type)
+            # Translate only the visible label; keep the enum as user data.
+            self.addItem(t(str(mission_type)), userData=mission_type)

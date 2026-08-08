@@ -2,6 +2,7 @@ from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QDialog, QVBoxLayout, QPushButton, QHBoxLayout
 
 from qt_ui.windows.preferences.QLiberationPreferences import QLiberationPreferences
+from qt_ui.localization import t
 
 
 class QLiberationPreferencesWindow(QDialog):
@@ -9,11 +10,11 @@ class QLiberationPreferencesWindow(QDialog):
         super(QLiberationPreferencesWindow, self).__init__()
 
         self.setModal(True)
-        self.setWindowTitle("Preferences")
+        self.setWindowTitle(t("Preferences"))
         self.setMinimumSize(300, 200)
         self.setWindowIcon(QIcon("./resources/icon.png"))
         self.preferences = QLiberationPreferences()
-        self.apply_button = QPushButton("Apply")
+        self.apply_button = QPushButton(t("Apply"))
         self.apply_button.clicked.connect(lambda: self.apply())
         self.initUI()
 

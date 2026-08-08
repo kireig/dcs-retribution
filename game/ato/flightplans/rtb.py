@@ -77,8 +77,8 @@ class Builder(IBuilder[RtbFlightPlan, RtbLayout]):
             current_position, current_altitude, altitude_reference == "RADIO"
         )
         abort_point.name = "ABORT AND RTB"
-        abort_point.pretty_name = "Abort and RTB"
-        abort_point.description = "Abort mission and return to base"
+        abort_point.pretty_name = "中止并返场（Abort and RTB）"
+        abort_point.description = "中止任务并返回基地（Abort mission and return to base）"
         return RtbLayout(
             departure=builder.takeoff(self.flight.departure),
             abort_location=abort_point,

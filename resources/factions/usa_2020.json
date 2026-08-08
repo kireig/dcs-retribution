@@ -24,7 +24,6 @@
     "CH-53E",
     "F-117A Nighthawk",
     "F-14B Tomcat",
-    "F-14B(U) Tomcat",
     "F-15C Eagle",
     "F-15E Strike Eagle (AI)",
     "F-15E Strike Eagle (Suite 4+)",
@@ -73,7 +72,6 @@
     "[CH] LAV-AD SPAAGM",
     "[CH] M10 LT",
     "[CH] M1A2 SEPv3 MBT",
-    "[CH] Abrams X MBT",
     "[CH] M2A3 IFV",
     "[CH] M551 LT",
     "[CH] Oshkosh L-ATV (M2)",
@@ -141,7 +139,10 @@
     "[CH] Ticonderoga CMP Cruiser"
   ],
   "missiles": [
-    "[CH] M270A1 MLRS (ATACMS)"
+    "[CH] M270A1 MLRS (ATACMS)",
+    "[CH] M142 HIMARS (ATACMS)",
+    "[CH] M142 HIMARS (PrSM)",
+    "[CH] M142 HIMARS (PrSM AShM)"
   ],
   "air_defense_units": [
     "EWR AN/FPS-117 Radar",

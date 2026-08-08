@@ -23,6 +23,7 @@ from game.ato.flightmember import FlightMember
 from game.data.weapons import Pylon
 from game.persistency import payloads_dir
 from qt_ui.blocksignals import block_signals
+from qt_ui.localization import t
 from qt_ui.windows.mission.flight.payload.QPylonEditor import QPylonEditor
 
 
@@ -30,7 +31,7 @@ class QLoadoutEditor(QGroupBox):
     saved = Signal(str)
 
     def __init__(self, flight: Flight, flight_member: FlightMember, game: Game) -> None:
-        super().__init__("Use custom loadout")
+        super().__init__(t("Use custom loadout"))
         self.flight = flight
         self.flight_member = flight_member
         self.game = game
@@ -51,13 +52,13 @@ class QLoadoutEditor(QGroupBox):
         vbox.addLayout(layout)
 
         layout = QGridLayout(self)
-        save_btn = QPushButton("Save Payload")
+        save_btn = QPushButton(t("Save Payload"))
         save_btn.setProperty("style", "btn-danger")
         save_btn.setMaximumWidth(250)
         save_btn.clicked.connect(self._save_payload)
         layout.addWidget(save_btn, 0, 0)
 
-        purge_btn = QPushButton("Create Backup")
+        purge_btn = QPushButton(t("Create Backup"))
         purge_btn.setProperty("style", "btn-success")
         purge_btn.setMaximumWidth(250)
         purge_btn.clicked.connect(self._backup_payloads)
@@ -89,9 +90,13 @@ class QLoadoutEditor(QGroupBox):
         copyfile(payload_file, backup_file)
         QMessageBox.information(
             QWidget(),
-            "Backup Payload",
-            f"Payload file for {self.flight.unit_type.dcs_unit_type.id} was backed up successfully.\n"
-            f"Location: {backup_file}",
+            t("Backup Payload"),
+            t("Payload file for ")
+            + str(self.flight.unit_type.dcs_unit_type.id)
+            + t(" was backed up successfully.")
+            + "\n"
+            + t("Location: ")
+            + str(backup_file),
         )
 
     def _save_payload(self) -> None:
@@ -141,9 +146,13 @@ class QLoadoutEditor(QGroupBox):
         self.saved.emit(payload_name)
         QMessageBox.information(
             QWidget(),
-            "Payload Saved",
-            f"Payload for {self.flight.unit_type.dcs_unit_type.id} was successfully saved.\n"
-            f"Location: {payload_file}",
+            t("Payload Saved"),
+            t("Payload for ")
+            + str(self.flight.unit_type.dcs_unit_type.id)
+            + t(" was successfully saved.")
+            + "\n"
+            + t("Location: ")
+            + str(payload_file),
         )
 
     def _create_backup_if_needed(self, ac_id):
@@ -153,8 +162,8 @@ class QLoadoutEditor(QGroupBox):
 
     def _create_input_dialog(self):
         payload_name_input = QInputDialog()
-        payload_name_input.setWindowTitle("Save payload")
-        payload_name_input.setLabelText("Enter a name for the payload to be saved:")
+        payload_name_input.setWindowTitle(t("Save payload"))
+        payload_name_input.setLabelText(t("Enter a name for the payload to be saved:"))
         payload_name_input.setTextValue(f"Custom {self.flight.flight_type.name}")
         payload_name_input.setFixedWidth(500)
         return payload_name_input

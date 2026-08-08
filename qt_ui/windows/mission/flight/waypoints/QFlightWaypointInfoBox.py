@@ -1,11 +1,12 @@
 from PySide6.QtWidgets import QGroupBox, QHBoxLayout, QLabel, QVBoxLayout
 
 from game.ato.flightwaypoint import FlightWaypoint
+from qt_ui.localization import t, translate_html
 
 
 class QFlightWaypointInfoBox(QGroupBox):
     def __init__(self) -> None:
-        super(QFlightWaypointInfoBox, self).__init__("Waypoint")
+        super(QFlightWaypointInfoBox, self).__init__(t("Waypoint"))
         self.x_position_label = QLabel("0")
         self.y_position_label = QLabel("0")
         self.alt_label = QLabel("0")
@@ -27,17 +28,17 @@ class QFlightWaypointInfoBox(QGroupBox):
         y_pos_layout.addStretch()
 
         alt_layout = QHBoxLayout()
-        alt_layout.addWidget(QLabel("<b>Alt : </b>"))
+        alt_layout.addWidget(QLabel(f"<b>{t('Alt : ')}</b>"))
         alt_layout.addWidget(self.alt_label)
         alt_layout.addStretch()
 
         name_layout = QHBoxLayout()
-        name_layout.addWidget(QLabel("<b>Name : </b>"))
+        name_layout.addWidget(QLabel(f"<b>{t('Name : ')}</b>"))
         name_layout.addWidget(self.name_label)
         name_layout.addStretch()
 
         desc_layout = QHBoxLayout()
-        desc_layout.addWidget(QLabel("<b>Description : </b>"))
+        desc_layout.addWidget(QLabel(f"<b>{t('Description : ')}</b>"))
         desc_layout.addWidget(self.desc_label)
         desc_layout.addStretch()
 
@@ -54,5 +55,5 @@ class QFlightWaypointInfoBox(QGroupBox):
         self.y_position_label.setText(str(flight_wpt.y))
         self.alt_label.setText(str(int(flight_wpt.alt.feet)))
         self.name_label.setText(str(flight_wpt.name))
-        self.desc_label.setText(str(flight_wpt.description))
+        self.desc_label.setText(translate_html(str(flight_wpt.description)))
         self.setTitle(flight_wpt.name)

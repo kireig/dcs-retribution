@@ -1,7 +1,7 @@
 from pathlib import Path
 
 MAJOR_VERSION = 1
-MINOR_VERSION = 6
+MINOR_VERSION = 5
 MICRO_VERSION = 0
 
 
@@ -186,8 +186,5 @@ VERSION = _build_version_string()
 #:
 #: Version 10.8
 #: * Neutral base support, neutral FOB support, invisible FOBs, and control point influence zones
-#:
-#: Version 10.9
-#: * Support for motorpools which spawn reserve frontline units
-#:
-CAMPAIGN_FORMAT_VERSION = (10, 9)
+
+CAMPAIGN_FORMAT_VERSION = (10, 8)

@@ -2,7 +2,6 @@ import { selectMapCenter } from "../../api/mapSlice";
 import { useAppSelector } from "../../app/hooks";
 import AircraftLayer from "../aircraftlayer";
 import AirDefenseRangeLayer from "../airdefenserangelayer";
-import EmitterHighlightToggle from "../airdefenserangelayer/EmitterHighlightToggle";
 import CombatLayer from "../combatlayer";
 import ControlPointsLayer from "../controlpointslayer";
 import CullingExclusionZones from "../cullingexclusionzones/CullingExclusionZones";
@@ -21,6 +20,7 @@ import { Map } from "leaflet";
 import { useEffect, useRef } from "react";
 import { BasemapLayer } from "react-esri-leaflet";
 import { LayersControl, MapContainer, ScaleControl } from "react-leaflet";
+import { t } from "../../locales/zh_CN";
 
 export default function LiberationMap() {
   const map = useRef<Map>(null);
@@ -33,92 +33,89 @@ export default function LiberationMap() {
       <ScaleControl />
       <LeafletRuler />
       <LayersControl collapsed={false}>
-        <LayersControl.BaseLayer name="Imagery Clarity" checked>
+        <LayersControl.BaseLayer name={t("Imagery Clarity")} checked>
           <BasemapLayer name="ImageryClarity" />
         </LayersControl.BaseLayer>
-        <LayersControl.BaseLayer name="Imagery Firefly">
+        <LayersControl.BaseLayer name={t("Imagery Firefly")}>
           <BasemapLayer name="ImageryFirefly" />
         </LayersControl.BaseLayer>
-        <LayersControl.BaseLayer name="Topographic">
+        <LayersControl.BaseLayer name={t("Topographic")}>
           <BasemapLayer name="Topographic" />
         </LayersControl.BaseLayer>
-        <LayersControl.Overlay name="Control points" checked>
+        <LayersControl.Overlay name={t("Control points")} checked>
           <ControlPointsLayer />
         </LayersControl.Overlay>
-        <LayersControl.Overlay name="Aircraft" checked>
+        <LayersControl.Overlay name={t("Aircraft")} checked>
           <AircraftLayer />
         </LayersControl.Overlay>
-        <LayersControl.Overlay name="Active combat" checked>
+        <LayersControl.Overlay name={t("Active combat")} checked>
           <CombatLayer />
         </LayersControl.Overlay>
-        <LayersControl.Overlay name="Air defenses" checked>
+        <LayersControl.Overlay name={t("Air defenses")} checked>
           <TgosLayer categories={["aa"]} />
         </LayersControl.Overlay>
-        <LayersControl.Overlay name="LORAD" >
+        <LayersControl.Overlay name={t("LORAD")}>
           <TgosLayer categories={["aa"]} task={"LORAD"} />
         </LayersControl.Overlay>
-        <LayersControl.Overlay name="MERAD" >
+        <LayersControl.Overlay name={t("MERAD")}>
           <TgosLayer categories={["aa"]} task={"MERAD"} />
         </LayersControl.Overlay>
-        <LayersControl.Overlay name="SHORAD" >
+        <LayersControl.Overlay name={t("SHORAD")}>
           <TgosLayer categories={["aa"]} task={"SHORAD"} />
         </LayersControl.Overlay>
-        <LayersControl.Overlay name="AAA" >
+        <LayersControl.Overlay name={t("AAA")}>
           <TgosLayer categories={["aa"]} task={"AAA"} />
         </LayersControl.Overlay>
-        <LayersControl.Overlay name="Factories" checked>
+        <LayersControl.Overlay name={t("Factories")} checked>
           <TgosLayer categories={["factory"]} />
         </LayersControl.Overlay>
-        <LayersControl.Overlay name="Ships" checked>
+        <LayersControl.Overlay name={t("Ships")} checked>
           <TgosLayer categories={["ship"]} />
         </LayersControl.Overlay>
-        <LayersControl.Overlay name="Other ground objects" checked>
+        <LayersControl.Overlay name={t("Other ground objects")} checked>
           <TgosLayer categories={["aa", "factory", "ship"]} exclude />
         </LayersControl.Overlay>
-        <LayersControl.Overlay name="Supply routes" checked>
+        <LayersControl.Overlay name={t("Supply routes")} checked>
           <SupplyRoutesLayer />
         </LayersControl.Overlay>
-        <LayersControl.Overlay name="Front lines" checked>
+        <LayersControl.Overlay name={t("Front lines")} checked>
           <FrontLinesLayer />
         </LayersControl.Overlay>
-        <LayersControl.Overlay name="Enemy SAM threat range" checked>
+        <LayersControl.Overlay name={t("Enemy SAM threat range")} checked>
           <AirDefenseRangeLayer blue={false} />
         </LayersControl.Overlay>
-        <LayersControl.Overlay name="Enemy SAM detection range">
+        <LayersControl.Overlay name={t("Enemy SAM detection range")}>
           <AirDefenseRangeLayer blue={false} detection />
         </LayersControl.Overlay>
-        <LayersControl.Overlay name="Enemy IADS Network">
+        <LayersControl.Overlay name={t("Enemy IADS Network")}>
           <Iadsnetworklayer blue={false} />
         </LayersControl.Overlay>
-        <LayersControl.Overlay name="Allied SAM threat range">
+        <LayersControl.Overlay name={t("Allied SAM threat range")}>
           <AirDefenseRangeLayer blue={true} />
         </LayersControl.Overlay>
-        <LayersControl.Overlay name="Allied SAM detection range">
+        <LayersControl.Overlay name={t("Allied SAM detection range")}>
           <AirDefenseRangeLayer blue={true} detection />
         </LayersControl.Overlay>
-        <LayersControl.Overlay name="Highlight radar emitter on hover" checked>
-          <EmitterHighlightToggle />
-        </LayersControl.Overlay>
-        <LayersControl.Overlay name="Allied IADS Network">
+        <LayersControl.Overlay name={t("Allied IADS Network")}>
           <Iadsnetworklayer blue={true} />
         </LayersControl.Overlay>
-        <LayersControl.Overlay name="Selected flight plan">
+        <LayersControl.Overlay name={t("Selected flight plan")}>
           <FlightPlansLayer selectedOnly />
         </LayersControl.Overlay>
-        <LayersControl.Overlay name="All blue flight plans" checked>
+        <LayersControl.Overlay name={t("All blue flight plans")} checked>
           <FlightPlansLayer blue={true} />
         </LayersControl.Overlay>
-        <LayersControl.Overlay name="All red flight plans">
+        <LayersControl.Overlay name={t("All red flight plans")}>
           <FlightPlansLayer blue={false} />
         </LayersControl.Overlay>
       </LayersControl>
       <LayersControl position="topleft">
         <CoalitionThreatZones blue={true} />
         <CoalitionThreatZones blue={false} />
-        <LayersControl.Overlay name="Blue navmesh">
+        <LayersControl.Overlay name={t("Blue navmesh")}>
           <NavMeshLayer blue={true} />
         </LayersControl.Overlay>
-        <LayersControl.Overlay name="Red navmesh">
+        <LayersControl.Overlay name={t("Red navmesh")}>
           <NavMeshLayer blue={false} />
         </LayersControl.Overlay>
         <TerrainZonesLayers />
