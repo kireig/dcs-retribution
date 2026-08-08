@@ -34,6 +34,7 @@ from game.dcs.unittype import UnitType
 from game.factions import Faction, FACTIONS
 from qt_ui.uiconstants import EVENT_ICONS
 from qt_ui.windows.newgame.jinja_env import jinja_env
+from qt_ui.localization import translate_html
 
 
 class QFactionUnits(QScrollArea):
@@ -499,8 +500,8 @@ class FactionSelection(QtWidgets.QWizardPage):
 
         template = jinja_env.get_template("factiontemplate_EN.j2")
 
-        blue_faction_txt = template.render({"faction": blue_faction})
-        red_faction_txt = template.render({"faction": red_faction})
+        blue_faction_txt = translate_html(template.render({"faction": blue_faction}))
+        red_faction_txt = translate_html(template.render({"faction": red_faction}))
 
         self.blueFactionDescription.setText(blue_faction_txt)
         self.redFactionDescription.setText(red_faction_txt)

@@ -1,0 +1,263 @@
+# Player-facing Chinese descriptions for the bundled faction definitions.
+"allies_1940.json": |
+  <p>用于1940年法国战役或不列颠战役的通用二战盟军阵营。</p>
+"allies_1944.json": |
+  <p>包含全部二战单位的通用二战盟军阵营。</p>
+"allies_1944_free.json": |
+  <p>不需要付费二战资产包的通用二战盟军阵营。</p>
+"argentina_1982.json": |
+  <p>用于测试 ARA Veinticinco de Mayo 的阿根廷初始阵营，时间背景为 Falklands War。其余阿根廷海军单位使用 Castle 级舰艇作为替代。</p>
+"australia_2005.json": |
+  <p>2005年的 Australian Army。</p><p>部分单位可能与历史不完全一致，但都经过选择，尽量还原该军队。</p>
+"australia_2009.json": |
+  <p>2009年的 Australian Army。</p><p>部分单位可能与历史不完全一致，但都经过选择，尽量还原该军队。</p>
+"bluefor_coldwar.json": |
+  <p>通用 BLUFOR 冷战阵营。（使用 A-4E-C 模组）</p>
+"bluefor_modern.json": |
+  <p>通用现代 BLUFOR 阵营，同时包含许多 REDFOR 单位，适合需要使用大多数现代可驾驶模块的阵营。</p>
+"blufor_current.json": |
+  <p>2020年代的综合 BLUFOR 阵营，设计用于配合 Currenthill 的 USA 和 Sweden 资产包。</p>
+"blufor_late_coldwar.json": |
+  <p>20世纪80年代晚期冷战 BLUFOR 阵营，包含 NATO 及 NATO 盟友国家的单位。</p>
+"canada_2005.json": |
+  <p>2000年代的 Canada 阵营，以 F/A-18C Hornet 为核心。</p>
+"CH_russia_2020.json": |
+  <p>2020年的 Russia 阵营，使用 CurrentHill Russian Assets Pack。</p>
+"china_2010.json": |
+  <p>21世纪初、2000年代末至2010年代初的 China 阵营。</p>
+"china_2020.json": |
+  <p>2010年代末至2020年代初的 China 阵营。</p>
+"china_argentina_2010.json": |
+  <p>用于 Retake the Falklands 的中阿联盟阵营。</p>
+"dprk_1950_fictional.json": |
+  <p>朝鲜战争期间、约1955年的虚构 DPRK（North Korea）陆军阵营；以部分二战飞机替代其战后对应机型。</p>
+"egypt_1973.json": |
+  <p>1973年赎罪日战争时期的 Egypt 阵营。</p>
+"egypt_2000.json": |
+  <p>21世纪的 Egyptian military。</p>
+"egypt_2010s.json": |
+  <p>2010年代初至中期的 Egyptian Army。</p>
+"final_countdown_2.json": |
+  <p>用于 Final Countdown II 的阵营。</p>
+"france_1985.json": |
+  <p>1985年的 France。建议安装 Frenchpack 4.6 及更高版本，以启用该阵营的大多数可用地面单位。</p>
+"france_1995.json": |
+  <p>Rafale 引入前、20世纪90年代末的 France 阵营，以 Mirage-2000 为核心。建议安装 Frenchpack 4.6 及更高版本，以启用该阵营的大多数可用地面单位。</p>
+"france_2005.json": |
+  <p>2005年的 France。建议安装 Frenchpack 4.6 及更高版本，以启用该阵营的大多数可用地面单位。</p>
+"gdr_1985.json": |
+  <p>1985年的 German Democratic Republic。</p>
+"georgia_2008.json": |
+  <p>代表 South Ossetian War 期间 Georgia 的阵营。飞机数量会比历史上更多，但基本没有真正的空对空作战能力。</p>
+"germany_1940.json": |
+  <p>1940年的 Germany，适用于 Battle of France 或 Battle of England 的早期德国阵营。</p>
+"germany_1942.json": |
+  <p>1942年的 Germany，不使用 Tiger 等战争后期德国单位，因此对其执行 CAS 会稍微容易一些。</p>
+"germany_1944.json": |
+  <p>战争后期的 Germany，拥有 Tiger 和 Tiger II 等全部战争后期地面单位。</p>
+"germany_1944_free.json": |
+  <p>不需要二战资产包的二战 Germany 阵营。</p>
+"germany_1990.json": |
+  <p>20世纪90年代统一后的 Germany。</p>
+"greece_2005.json": |
+  <p>2000年代中后期的 Hellenic Army。</p>
+"india_2010.json": |
+  <p>2000年代末的 Indian 阵营。</p>
+"insurgents.json": |
+  <p>叛乱分子阵营。</p>
+"insurgents_hard.json": |
+  <p>叛乱分子阵营。</p>
+"iran_1988.json": |
+  <p>Iran-Iraq War 末期的 Iran。</p>
+"iran_2015.json": |
+  <p>2010年代的 Iranian 阵营。</p>
+"iraq_1991.json": |
+  <p>Desert Storm 期间的 Iraq 部队。</p>
+"israel_1948.json": |
+  <p>1948年阿以战争期间的 Israel。</p>
+"israel_1973.json": |
+  <p>1973年赎罪日战争期间的 Israel。</p>
+"israel_1982.json": |
+  <p>1982年对 Lebanon 作战期间的 Israel。</p>
+"israel_2000.json": |
+  <p>现代 Israeli 阵营。</p>
+"israel_2011_ODS.json": |
+  <p>更加现代化的 Israeli 阵营，加入了用于 Operation Desert Sabre 的虚构进口装备。</p>
+"israel_2012.json": |
+  <p>更加现代化的 Israeli 阵营，加入了虚构进口装备。</p>
+"israel_2017.json": |
+  <p>David's Sling 服役后的 Israel Defence Forces。</p>
+"italy_1990.json": |
+  <p>20世纪90年代的 Italy。</p>
+"japan_1944.json": |
+  <p>不需要二战资产包的二战 Japan 阵营。</p>
+"japan_2005.json": |
+  <p>Japanese Self-Defense Force；使用 F-15C 代表 F-15J，使用 F-16 代表 Mitsubishi F-2。</p><p>地面单位也经过选择，以适配日本现有车辆。</p>
+"Kutaisi_to_Vaziani_red.json": |
+  <p>为 Kutaisi to Vaziani 战役修改的通用 REDFOR 阵营，满足 We Run Liberation Group 的需求。<a style="color: white" href="https://werunliberation.com">werunliberation.com</a>。</p>
+"libya_2011.json": |
+  <p>2011年国际干预期间 Gaddafi 的 Libyan forces。</p>
+"Morocco 2000 onwards.json": |
+  <p>2000年至今的 Morocco 阵营。</p>
+"NATO_Desert_Storm.json": |
+  <p>尽可能还原 Desert Storm 实际参战单位编制的阵营。</p>
+"NATO_OIF.json": |
+  <p>反映 Operation Iraqi Freedom 参战单位的现代 NATO 混合阵营。</p>
+"netherlands_1990.json": |
+  <p>20世纪90年代的 Netherlands 部队。</p>
+"north_korea_2000.json": |
+  <p>2000年代的 North Korean Army。</p>
+"nva_1970.json": |
+  <p>1965年至1975年越南战争期间的 North Vietnamese Army。</p>
+"pakistan_2015.json": |
+  <p>约2015年的 Pakistan，适合 JF-17 和 F-16 爱好者。</p>
+"peru_1995.json": |
+  <p>1995年 Cenepa War 期间的 Peru。</p>
+"pmc_russian.json": |
+  <p>使用俄罗斯单位的私人军事公司。</p>
+"pmc_russian_hard.json": |
+  <p>装备精良、混用新旧俄罗斯装备的私人军事公司。</p>
+"pmc_us.json": |
+  <p>使用西方单位的私人军事公司。</p>
+"poland_2010.json": |
+  <p>2010年代的 Polish Army。</p>
+"redfor_china_2010.json": |
+  <p>2000年代末至2010年代初、由 China 领导的综合 REDFOR 阵营。</p>
+"redfor_china_2020.json": |
+  <p>2020年代、由 China 领导的综合 REDFOR 阵营。</p><p>建议安装 CurrentHill China Asset Pack，但不是强制要求。</p>
+"redfor_current.json": |
+  <p>2020年代的综合 REDFOR 阵营，设计用于配合 Currenthill 的 Russia 和 China 资产包。</p>
+"redfor_russia_2010.json": |
+  <p>2000年代末至2010年代初、由 Russia 领导的综合 REDFOR 阵营。</p>
+"redfor_russia_2020.json": |
+  <p>2020年代、由 Russia 领导的综合 REDFOR 阵营。</p><p>建议安装 CurrentHill Russia Asset Pack，但不是强制要求。</p>
+"russia_1955.json": |
+  <p>朝鲜战争期间、约1955年的 Soviet Army。</p>
+"russia_1965.json": |
+  <p>20世纪60年代的 Soviet Army，适合驾驶 Mig-19 或 Mig-21。</p>
+"russia_1970_limited_air.json": |
+  <p>1970年的 Soviet Russia，空中单位数量有限，设计用于 Viggen 战役。</p>
+"russia_1975 (Mi-24P).json": |
+  <p>20世纪70年代末的 Soviet Army，使用原型 Mig-29A 和 Mi-24P。</p>
+"russia_1975.json": |
+  <p>20世纪70年代末的 Soviet Army，使用原型 Mig-29A。</p>
+"russia_1980.json": |
+  <p>20世纪80年代的 Soviet military。</p>
+"russia_1990.json": |
+  <p>20世纪90年代的 Soviet/Russian Army。</p>
+"russia_2010.json": |
+  <p>2010年代初的 Russian Army。</p>
+"russia_2020.json": |
+  <p>2020年的 Russia，使用 Cubanace 制作的 Su-57 模组。</p>
+"soviet_union_1943.json": |
+  <p>1943年的 Soviet Union。包含 I16，并使用部分盟军单位代表租借车辆或苏联同类车辆；使用 BM-21 代表 BM-13。</p>
+"soviet_union_1965.json": |
+  <p>20世纪60年代的 Soviet Armed Forces，使用 tripod3 制作的 Cold War Assets 模组。</p>
+"Spain 2000 onwards.json": |
+  <p>2000年至今的 Spain 阵营。</p>
+"spain_1990.json": |
+  <p>20世纪90年代的 Spain。</p>
+"spain_2010.json": |
+  <p>约2010年的 Spain。</p>
+"SW_Empire.json": |
+  <p>银河帝国阵营。</p>
+"SW_Rebel_Alliance.json": |
+  <p>反抗军联盟与 EDF 阵营。</p>
+"sweden_1970.json": |
+  <p>1970年的 Sweden。</p><p>由于目前没有 Heatblur 的 AI Draken，本阵营加入 Mirage 2000C，为 Sweden 提供一定的空对空能力。</p>
+"sweden_1980.json": |
+  <p>20世纪80年代的 Sweden。</p><p>注意：空对空能力有限。</p>
+"sweden_1990.json": |
+  <p>20世纪90年代的 Sweden。</p><p>注意：由于缺少 Draken 和 Viggen 的空对空型号，本阵营在空对空场景中会比较吃力。</p>
+"sweden_1997.json": |
+  <p>1997年的 Sweden，当时 Strv 103 和 Strv 122 均已服役。需要 Currenthill 制作的 Swedish Military Assets for DCS；强烈建议安装 JAS39 Gripen 模组。</p>
+"sweden_2002.json": |
+  <p>2002年的 Sweden，已加入 Gripen-C。</p>
+"sweden_2020.json": |
+  <p>2020年的 Sweden。需要 Currenthill 制作的 Swedish Military Assets for DCS；强烈建议安装 JAS39 Gripen 模组。保留 AJS37 Viggen，以便未安装模组时使用。</p>
+"syria_1948.json": |
+  <p>1948年对以色列作战期间的 Syria 和 Arab armies。</p>
+"syria_1967.json": |
+  <p>1967年六日战争期间对以色列作战的 Syria 和 Arab armies。</p>
+"syria_1967_with_ww2_weapons.json": |
+  <p>1967年六日战争期间的 Syria 和 Arab armies。使用二战单位以提高历史还原度（Syria 在这场战争中确实使用过 Panzer IV、Stug III 和 Jagdpanzer IV）。</p>
+"syria_1973.json": |
+  <p>赎罪日战争期间的 Syria 和 Arab armies。</p>
+"syria_1982.json": |
+  <p>1982年入侵 Lebanon 期间的 Syria 和 Arab armies。</p>
+"syria_2011.json": |
+  <p>叙利亚内战开始时的 Syrian Arab Army。</p>
+"syria_2012.json": |
+  <p>装备更多现代进口武器、并得到俄罗斯远征部队支援的 Syrian Army。</p>
+"taliban_2001.json": |
+  <p>“Total Terror Through Toyota Technicals”阵营。</p>
+"turkey_2005.json": |
+  <p>2000年代中后期的 Turkish Army。</p>
+"uae_2005.json": |
+  <p>2000年代的 UAR Army。</p>
+"uae_2015.json": |
+  <p>2010年代的 UAE Army。</p>
+"uk_1944.json": |
+  <p>1944年的 United Kingdom Army。</p>
+"uk_1990.json": |
+  <p>20世纪90年代的 United Kingdom Army。</p>
+"ukraine_2010.json": |
+  <p>2010年代的 Ukrainian Army。</p>
+"ukraine_2020.json": |
+  <p>2020年代 Russo-Ukrainian War 期间的 Ukrainian military。该阵营设计用于配合 Currenthill Ukraine Asset Pack。</p>
+"unc_1950_fictional.json": |
+  <p>朝鲜战争期间、约1955年的虚构 United Nations Command；以部分二战飞机替代其战后对应机型。</p>
+"us_aggressors.json": |
+  <p>USAF aggressors 阵营。</p>
+"US_UK_Falklands.json": |
+  <p>用于 Retake the Falklands 的 United Kingdom/US Navy 特遣队。</p>
+"USA 1970 Vietnam War.json": |
+  <p>越南战争末期、20世纪70年代的 US Army。</p>
+"USA 1971 Vietnam War.json": |
+  <p>1971年在 Vietnam 作战的 US Army。</p>
+"usa_1944.json": |
+  <p>1944年西线的 US Army。</p>
+"usa_1945.json": |
+  <p>1945年 Pacific Theater of Operations 的 US Army。</p>
+"usa_1955.json": |
+  <p>约朝鲜战争时期、20世纪50年代的 US Armed Forces。</p>
+"usa_1960.json": |
+  <p>越南战争前、20世纪60年代的 US Army。</p>
+"usa_1965.json": |
+  <p>20世纪60年代末越南战争期间的 US Forces。</p>
+"usa_1970.json": |
+  <p>1965年至1975年越南战争期间的 US military。</p>
+"usa_1975.json": |
+  <p>越南战争末期、20世纪70年代的 US Army。</p>
+"usa_1990.json": |
+  <p>20世纪90年代 Gulf War/Desert Storm 期间的 US Army。</p>
+"usa_2005.json": |
+  <p>2000年代的 USA。</p>
+"usa_2020.json": |
+  <p>2020年代的 USA，支持 Currenthill USA Asset Pack。</p>
+"usn_1985.json": |
+  <p>“Highway to the Danger Zone”阵营！适合 Tomcat 爱好者。</p>
+"usn_2005.json": |
+  <p>现代 US Navy/Marine Corps 阵营。</p>
+"usn_2009.json": |
+  <p>现代 US Navy/Marine Corps 阵营。</p>
+"USSR 1971 Vietnam War.json": |
+  <p>1971年的 Soviet Army。</p>
+"vietcong_1965.json": |
+  <p>代表1965年 Viet Cong 的轻装游击部队，以极少的重型武器装备进行非对称作战。</p>
+"vietcong_1970.json": |
+  <p>1965年至1975年越南战争期间的 South Vietnam National Liberation Front。包含 PAVN/VPAF 空中单位。需要 TeTeT's Vietnam War Vessels（包含 Vietnam Asset Pack/VAP）。</p>
+"vietnam_1965.json": |
+  <p>1965年至1975年越南战争期间的 People's Army of Vietnam（PAVN），也被美国及盟军称为 North Vietnamese Army（NVA）。</p>
+"vietnam_1970.json": |
+  <p>1970年的 North Vietnamese Armed Forces。</p>
+"wadiya_2010.json": |
+  <p>Operation Desert Aladeen 期间的 Wadiyan Armed Forces。</p>
+"wrl_taskforceblue.json": |
+  <p>用于 WRL 任务的 BLUFOR 阵营，满足 We Run Liberation Group 的需求。<a style="color: white" href="https://werunliberation.com">werunliberation.com</a>。</p>
+"wrl_taskforceinsurgent.json": |
+  <p>用于 WRL 任务的 REDFOR 叛乱分子阵营，满足 We Run Liberation Group 的需求。<a style="color: white" href="https://werunliberation.com">werunliberation.com</a>。</p>
+"wrl_taskforcemixed.json": |
+  <p>用于 WRL 任务、混合 NATO 防空力量的 REDFOR 阵营，主要用于在兵棋场景中混合遭遇的威胁。满足 We Run Liberation Group 的需求。<a style="color: white" href="https://werunliberation.com">werunliberation.com</a>。</p>
+"wrl_taskforcered.json": |
+  <p>用于 WRL 任务、采用苏联风格敌军的 REDFOR 阵营，满足 We Run Liberation Group 的需求。<a style="color: white" href="https://werunliberation.com">werunliberation.com</a>。</p>

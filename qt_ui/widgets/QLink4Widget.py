@@ -9,6 +9,7 @@ from PySide6.QtWidgets import (
 from game.radio.radios import RadioFrequency, RadioRange, MHz, kHz
 from game.theater import NavalControlPoint
 from qt_ui.models import GameModel
+from qt_ui.localization import t
 from qt_ui.windows.QRadioFrequencyDialog import QRadioFrequencyDialog
 
 
@@ -29,13 +30,13 @@ class QLink4Widget(QWidget):
         columns.addWidget(self.freq)
         columns.addStretch()
 
-        self.set_freq_btn = QPushButton("Set LINK4")
+        self.set_freq_btn = QPushButton(t("Set LINK4"))
         self.set_freq_btn.setProperty("class", "comms")
         self.set_freq_btn.setFixedWidth(100)
         columns.addWidget(self.set_freq_btn)
         self.set_freq_btn.clicked.connect(self.open_freq_dialog)
 
-        self.reset_freq_btn = QPushButton("Reset LINK4")
+        self.reset_freq_btn = QPushButton(t("Reset LINK4"))
         self.reset_freq_btn.setProperty("class", "btn-danger comms")
         self.reset_freq_btn.setFixedWidth(100)
         columns.addWidget(self.reset_freq_btn)
@@ -73,14 +74,14 @@ class QLink4Widget(QWidget):
         if self.gm.allocated_freqs.count(self.cp.link4) > 1:
             self.freq.setStyleSheet("color: orange")
             self.freq.setToolTip(
-                "Double booked frequency, verify that this was your intention."
+                t("Double booked frequency, verify that this was your intention.")
             )
         elif self.gm.allocated_freqs.count(self.cp.link4) == 1:
             self._reset_color_and_tooltip()
         if self.cp.link4 == MHz(243) or self.cp.link4 == MHz(121, 500):
             self.freq.setStyleSheet("color: red")
             self.freq.setToolTip(
-                "GUARD Freq. was assigned, verify that this was your intention."
+                t("GUARD Freq. was assigned, verify that this was your intention.")
             )
 
     def _reset_color_and_tooltip(self):

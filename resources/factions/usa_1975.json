@@ -25,7 +25,6 @@
     "F-4E-45MC Phantom II",
     "F-5E Tiger II",
     "F-100 Super Sabre",
-    "F-100D Super Sabre",
     "F-105G Thunderchief",
     "F-106A Delta Dart",
     "F-106B Delta Dart",
@@ -67,7 +66,7 @@
     "CV-59 Forrestal"
   ],
   "air_defense_units": [
-    "EWR AN/FPS-117 Radar",
+    "SAM Hawk SR (AN/MPQ-50)",
     "M163 Vulcan Air Defense System",
     "M48 Chaparral"
   ],

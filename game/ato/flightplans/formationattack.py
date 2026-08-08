@@ -37,14 +37,11 @@ class FormationAttackFlightPlan(FormationFlightPlan, ABC):
         # FlightWaypoint is only comparable by identity, so adding
         # target_area_waypoint to package_speed_waypoints is useless.
         if b.waypoint_type == FlightWaypointType.TARGET_GROUP_LOC:
-            # The package only has a formation speed while it contains a
-            # formation flight. While the package is being edited (e.g. a flight
-            # is mid-deletion) it can transiently have none, so fall back to
-            # this flight's own formation speed rather than crashing.
+            # Should be impossible, as any package with at least one
+            # FormationFlightPlan flight needs a formation speed.
             speed = self.package.formation_speed(self.flight.is_helo)
-            if speed is not None:
-                return speed
-            return self.best_flight_formation_speed
+            assert speed is not None
+            return speed
         return super().speed_between_waypoints(a, b)
 
     @property
@@ -178,7 +175,7 @@ class FormationAttackBuilder(IBuilder[FlightPlanT, LayoutT], ABC):
         builder = WaypointBuilder(self.flight, targets)
 
         target_waypoints: list[FlightWaypoint] = []
-        if targets:
+        if targets is not None:
             for target in targets:
                 target_waypoints.append(
                     self.target_waypoint(self.flight, builder, target)

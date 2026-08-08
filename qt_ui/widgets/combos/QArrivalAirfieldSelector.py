@@ -7,6 +7,7 @@ from dcs.unittype import FlyingType
 
 from game.dcs.aircrafttype import AircraftType
 from game.theater.controlpoint import ControlPoint
+from qt_ui.localization import t
 
 
 class QArrivalAirfieldSelector(QComboBox):
@@ -43,5 +44,5 @@ class QArrivalAirfieldSelector(QComboBox):
             if destination.can_operate(self.aircraft):
                 self.addItem(destination.name, destination)
         self.model().sort(0)
-        self.insertItem(0, self.optional_text, None)
+        self.insertItem(0, t(self.optional_text), None)
         self.setCurrentIndex(0)

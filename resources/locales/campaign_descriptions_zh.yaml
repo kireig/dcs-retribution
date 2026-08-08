@@ -1,0 +1,137 @@
+# Player-facing Chinese campaign descriptions.
+# The campaign YAML format and all gameplay fields remain unchanged; these entries
+# only replace the prose shown in the new-campaign screen.
+"1968_Yankee_Station.yaml": |
+  <p>1968年越南战争的虚构再现。</p><p>美国海军航母驻扎在海湾的“Yankee Station”区域，将支援抵御越共、阻止其向西贡推进的地面部队。</p><p>敌方补给从老挝和柬埔寨的前进基地出发，经著名的“胡志明小道”运送。</p><p>如果条件允许，来自泰国和关岛的 B-52 将执行饱和轰炸。你可以驾驶森林峡谷中的 Bronco 攻击敌方车队，也可以使用航母上的 Phantom、Intruder 和 Skyhawk 展开全面行动。</p><p><strong>把《Fortunate Son》开大，尽情享受战斗吧。</strong></p>
+"afghanistan_full.yaml": |
+  <p>阿富汗全地图战役。本战役针对开箱即用的 Pretense 生成进行了调整，因此在标准战役模式下可能会出现平衡性问题。</p>
+"battle_for_no_mans_land.yaml": |
+  <p><strong>注意：</strong>本战役为直升机作战设计。</p><p>在崎岖多风的福克兰群岛背景下，这场虚构战役从一次黎明前对 RAF Mount Pleasant 空军基地的突然袭击开始。一家由俄罗斯支持的私人军事公司组织了这场致命进攻，武装直升机和地面部队摧毁了基地跑道并彻底瓦解其防御。突袭造成大量 RAF 人员伤亡。航母 HMS Queen Elizabeth 及其特遣队正赶来撤离幸存者并夺回 Mount Pleasant，但即使全速航行，他们仍需八天才能抵达。</p><p>混乱之中，希望出现在福克兰群岛腹地。Port Stanley 驻有一支规模很小的美国军事分队，包括直升机飞行员和装甲部队。他们原本只是训练后在 Port Stanley 休整，如今却被迫立即投入战斗。任务艰巨却十分明确：阻止 Port Stanley 被攻占，并从 PMC 部队手中解放东福克兰。</p><p>这支小部队必须有计划地摧毁部署在 Wickham Heights 与 Onion Ranges 之间危险山谷中的 PMC 力量，这片区域被称为“无人地带”。计划是突袭 San Carlos FOB，摧毁驻扎于此的敌方武装直升机，然后迫使 PMC 地面部队沿着宽约 1.6 英里的地峡向南撤退，进入 Lafonia。最终在狭窄地峡上的 Goose Green 建立并守住防线，以抵挡数量占优的敌军，直到 Big Lizzie 抵达。</p>
+"battle_of_abu_dhabi.yaml": |
+  <p>你已经在 Ras Al Khaima 附近建立了立足点。继续向南推进。</p>
+"black_sea.yaml": |
+  <p>这是一个沿黑海海岸分布着多个基地的中等规模战区。由于 SAM 防空覆盖很密集，本战役的性能可能明显低于其他许多战役。</p>
+"caen_to_evreux.yaml": |
+  <p>这是 Normandy 地图上的轻量级战役。</p><p>1944年8月，盟军正从 Caen/Carpiquet 向 Lisieux 和 Evreux 推进。Lisieux 是 Wehrmacht 的重要后勤枢纽，而 Evreux 空军基地驻扎着该地区大部分 Luftwaffe 力量。</p>
+"Caucasus_Multi_Full.yaml": |
+  <p>这是 Caucasus 地区所有空军基地的完整地图，所有基地都受到空中、地面和/或海上力量的充分防御。玩家从入侵格鲁吉亚南部开始，逐步向俄罗斯推进。出于性能考虑，打击目标和 SAM 目标数量有所限制。如果本战役对你的电脑负担过重，可以改玩多段式战役；这些战役从本战役复制而来，更适合性能较弱的机器。</p>
+"Caucasus_Multi_Georgia.yaml": |
+  <p>这是 Caucasus 多段式战役的第 2 部分。完成 Multi-Part Georgia 后，继续本战役入侵俄罗斯并结束战区作战。由于战斗已经进入俄罗斯，推荐的敌方阵营也随之改变。为了模拟玩家仍然控制格鲁吉亚，起始基地增加了蓝方打击目标，以补充玩家收入。本战役的难度高于通常水平，Redfor SAM 和打击目标的密度也更高。</p>
+"Caucasus_Multi_Russia.yaml": |
+  <p>这是 Caucasus 多段式战役的第 2 部分。完成 Multi-Part Georgia 后，继续本战役入侵俄罗斯并结束战区作战。由于战斗已经进入俄罗斯，推荐的敌方阵营也随之改变。为了模拟玩家仍然控制格鲁吉亚，起始基地增加了蓝方打击目标，以补充玩家收入。本战役的难度高于通常水平，Redfor SAM 和打击目标的密度也更高。</p>
+"clash_of_the_titans.yaml": |
+  <p><strong>本战役同时使用 Afghanistan East 和 Afghanistan West。建议安装 CurrentHill 的 USA、Russia 和 China 资产包，但不是强制要求。</strong></p><p>在阿富汗崎岖的腹地，力量平衡正在倾斜。“Clash of the Titans”是一场设定于2006年的虚构高风险战役，NATO 领导的 BLUFOR 部队将面对重新崛起且装备精良的 REDFOR 联盟。BLUFOR 控制着东部重要走廊，依托 Bagram 空军基地、战略首都 Kabul 以及 Sharana 前进基地构成防线。最近一次攻势后，REDFOR 已控制 Kandahar、Camp Bastion 和 Tarinkot 等南部与西部据点，并对这些据点进行了重兵设防。制空权争夺十分激烈，双方都在使用旋翼机和固定翼飞机执行遮断、近距空中支援和纵深打击任务。这不是一次边境冲突，而是覆盖整个战区的对抗；每一次出动、每一个决定都可能改变战局。欢迎来到 Clash of the Titans——阿富汗上空从未如此危险。</p>
+"crossing_the_rubicon.yaml": |
+  <p>1988年夏，持续数十年的紧张局势终于引爆。苏联和华约部队借着黎明前的黑暗越过东西德边境，沿 Fulda Gap 发动全面入侵。数月以来，局势转变的迹象已经随处可见：言辞不断升级、部队异常调动、立场日趋强硬。然而，很少有人相信克里姆林宫真的会放弃自二战以来维持的脆弱平衡。直到坦克开始向西推进，人们才终于明白：苏联已经跨过了自己的 Rubicon，欧洲之战开始了。</p><p>NATO 部队准备不足且兵力分散，被迫展开绝望的防御。来自西德各基地的多国空中力量紧急升空，试图遏制攻势。中欧上空的控制权转瞬即逝，失败的代价极其高昂。</p><p><strong>注意：</strong>本战役要求启用 F-111C 模组。</p>
+"exercise_able_archer.yaml": |
+  <p>1983年冷战高峰期，苏联将 NATO 的 Able Archer 83 演习误判为发动突然核打击的真实动员，紧张局势因此濒临失控，并决定先发起常规攻击。11月9日，苏联部队突然入侵挪威，意图在 NATO 组织有效反应前夺取战略地区，打击其北翼。</p><p>与此同时，苏联将攻势扩展到芬兰和瑞典。虽然两国正式保持中立，但苏联认为它们可能成为 NATO 增援部队和补给线的集结地。苏联最高指挥部判断，控制这些地区可以阻止 NATO 利用当地空域和港口发动反击或获得后勤支援。</p><p>苏联部队越过边境后，NATO 及其新盟友必须迅速动员保卫领土。战斗很快扩大为更广泛的冲突，双方都试图控制关键地区。NATO 及其盟友的最终目标十分明确：向东推进至 Kola Peninsula，消除苏联威胁，恢复北欧稳定。</p><p><strong>注意：</strong>本战役要求启用 F-111C 模组。</p>
+"exercise_bright_star.yaml": |
+  <p>四十多年来，美国和埃及一直举行名为 Bright Star 的年度联合军事演习。随着地缘政治环境变化，Exercise Bright Star 的范围和规模也不断扩大，逐渐吸引了众多国际参与者。2025年的 Exercise Bright Star 有八个参与国和十四个观察国。</p><p>在2025年演习中，美国与部分演习联盟成员将扮演一个假想敌国家，称为 Orangeland。本场景模拟对 Cairo 的入侵，为参与国磨炼联合行动能力、提高后勤与战术协同提供了重要机会。</p><p>Exercise Bright Star 2025 的一项历史性变化是 Israel 作为观察国参加演习。这是一个重要里程碑，体现了地区合作与军事外交的进步。Israel 允许演习联盟的攻击方在其空军基地部署，既展示了演习范围的扩大，也突出了建立相互合作与共同安全环境的价值。</p>
+"exercise_quasar.yaml": |
+  <p>这是为 Retribution 修改的“Exercise Bright Star”版本：</p><ul><li>加入车队生成机制</li><li>连接大多数控制点</li><li>增加 CTLD 区域</li><li>将 El Arish 加入红方</li><li>在 Nekhel 为 Melez 增加“空中补给 FOB”</li><li>增加航母及其飞行中队</li><li>增加地中海沿岸防御</li></ul>
+"exercise_vegas_nerve.yaml": |
+  <p><strong>建议安装 CurrentHill 的 China 资产包，但不是强制要求。</strong></p><p>欢迎来到 Vegas Nerve，这是一场非对称 Red Flag 演习。你将从控制两座 Tonopah 机场开始，并从那里向南推进。在演习期间，Creech 空军基地已清空所有固定翼飞机，将作为旋翼机行动的 FARP。OPFOR 拥有显著的资源优势和完整的 IADS。削弱其资源优势并瓦解 IADS，是成功完成演习的关键。祝你好运，指挥官。</p>
+"final_countdown_2.yaml": |
+  <p>USS Theodore Roosevelt 及其航母打击群正在前往波斯湾执行 Operation Desert Shield，途中却被卷入电磁漩涡，穿越时空，于1944年6月6日诺曼底登陆当天早晨抵达英吉利海峡。为了减少即将登陆海滩的盟军伤亡，Roosevelt 舰长决定为登陆行动提供空中支援。</p><p><strong>注意：</strong>本战役包含一个将现代美国海军力量与二战盟军力量结合的自定义阵营。若要按设计游玩，应谨慎使用现代飞机，被击落后不要补充，因为1944年不可能获得新的 Tomcat 和 Hornet。你也可以切换到二战盟军阵营，将本战役完全按二战模式进行。</p>
+"golan_heights_lite.yaml": |
+  <p>在本场景中，你将从 Israel 出发，战斗围绕戈兰高地展开；这里是一片历史上长期存在争议的领土。<br/><br/>本场景对性能友好，也适合直升机作战。</p>
+"grabthars_hammer.yaml": |
+  <p>一个阿根廷极端组织雇佣了 Sons of Warvan（SoW），这是一家与俄罗斯政府关系密切、装备异常精良的私人军事公司。SoW 正在 Ushuaia 的秘密 Omega-13 生产设施建造一枚铍炸弹，准备将其用于持续不断的对智利冲突。美国军队已在 San Julian 建立立足点。当 SoW 的注意力被北方事务分散时，海军陆战队必须从一艘 LHA 出发，突袭 Ushuaia，瘫痪炸弹生产设施。幸运的是，SoW 正在尽量避免引人注意，因此 Ushuaia 的防御并不强。</p>
+"gran_polvorin.yaml": |
+  <p>这是一场海上战役：美国航母编队必须穿过 Argentina 和 Chile，击退中国入侵者。<strong>本战役完全以海上作战为主，因此需要使用运输机执行空中突击任务，夺取第一个 FOB；务必先将其防御削弱到足够程度！</strong></p><p><strong>背景：</strong>太平洋沿岸战火蔓延之际，中国战斗群突破封锁，驶向南美，试图在距离美国南方盟友足够近的地方建立基地。为了防止 PLAN 后续部队突破西线战场，美国海军从本土东海岸派出一支战斗群，清除大陆上的中国力量并摧毁其航母编队。</p>
+"graveyard_of_empires.yaml": |
+  <p><strong>建议安装 CurrentHill 的 Russia 资产包，但不是强制要求。</strong></p><p>9·11 袭击后，美国及其 NATO 盟友全面入侵 Afghanistan，意图瓦解 Taliban 政权并清剿 Al-Qaeda。战争持续后，俄罗斯越来越担心西方国家借反恐战争之名扩张领土，进而在中亚扩大影响。克里姆林宫认为 NATO 在 Afghanistan 的存在直接威胁其势力范围，并可能侵入其南部边境。</p><p>Kandahar 陷落后，标志着 Taliban 有组织控制的终结。俄罗斯及一批与苏联有历史联系的盟友以保护地区稳定和主权为名决定介入。俄罗斯没有公开与叛乱分子结盟，却秘密向 Afghanistan 的多个反 NATO 派系提供后勤、情报和军事援助，试图阻止 NATO 在该地区站稳脚跟。</p><p>冲突迅速升级为多方面且代价高昂的战争。美国及其盟友不仅要对抗叛乱分子，还要在空中和地面面对越来越多的俄罗斯常规部队。战争的惨烈再次说明，在这片历来不屈服于外来者的土地上进行外国干预是何等危险。</p>
+"IntotheHornetsNest.yaml": |
+  <p>本战役的目标是击败一体化防空系统（IADS）。可以打击通信塔或电源，也可以直接攻击 SAM 来摧毁 IADS。敌方拥有大量地面和空中资产，因此战役难度较高，但也提供了许多可供攻击的目标。从第一回合开始就要预期大量红方空中活动（各飞行中队设置为满编出动）。每回合务必摧毁比己方损失更多的敌方资产，因为敌方收入是我方的两倍。</p><p>本战役主要面向使用“鼬鼠”战术的多人小组，但调整部分设置后也可以单人游玩。</p><p>多人小组推荐设置：<br/>- 使用 High Digit SAM 和 Skynet<br/>- 保持默认收入倍率<br/>- 任务规划时关闭防空显示<br/>单人 SEAD/DEAD 任务推荐设置：<br/>- 使用 Skynet，但关闭 High Digit SAM<br/>- 降低敌方收入倍率<br/>单人打击任务（配合 AI SEAD 任务）推荐设置：<br/>- 关闭 Skynet 和 High Digit SAM<br/>- 降低敌方收入倍率</p><p><strong>注意：</strong><br/>- 收入倍率设为 0.7（低于 1.0），以便保留较多可攻击资产，同时维持较低收入，避免前线单位数量增加到触及 CPU 限制<br/>- 飞行中队从满编开始，因此从第一回合就会有很高的红方空中活动<br/>- 任务时长设为30分钟（所有敌方任务会在30分钟前升空），因此总任务时间约为1小时<br/>- 高级 IADS 设置应设为开启</p><p>本战役不代表任何历史时期或事件。它基于 HolyOrangeJuice 的 Assault on Damascus 战役，而后者又基于 Khopa 的 Battle for Golan Heights 战役。</p>
+"Invasion_of_Canary_Islands.yaml": |
+  <p>这是一个虚构战役：在20世纪90年代末至21世纪初，Morocco 通过 Ceuta、Melilla 和 Canary Islands 进攻 Spain。</p><p>战役使用 DCS 的 Syria 地图作为地形，借助 Canary Islands（Cyprus）与 Morocco 本土（Syria、Lebanon）之间相似的距离，尽可能还原 Morocco 及 Spain 南部附近的地形关系。</p><p>Morocco Armed Forces 已在 Tenerife（Akrotiri）登陆，并试图向 Tenerife Norte（Larnaca）、Gando（Paphos）以及最终的 Gran Canaria Norte（FOB）推进。</p><p>为了进一步向 Spanish Government 施压，他们还开始攻击 Ceuta（Iskenderun 的 FOB）和 Melilla（Bassel Al-Assad），试图夺取这些城市。</p><p>你必须支援地面部队，直到增援抵达 Canary Islands，因为当地没有武器生产中心。舰船将从 Rota Naval Base（Mersin）以及 Moron Naval and Air Base（Gazipasa）出发。Morocco 也会尝试通过海上输送增援部队，支援远征力量。</p><p><strong>优先攻击海上目标！</strong></p><p>L-61 “Juan Carlos I” 两栖攻击编队也已被派往该地区支援行动。Torrejon（Incirlik）、Albacete 和 Gando 的 F-18 Hornet 将是你的主要力量。此外还可以使用 Mirage F-1、F-5 或“Juan Carlos I”上的 Harrier。</p><p>双方都拥有非常复杂的 IADS 网络。</p><p>推荐使用的模组/插件：<ul><li>Spain Naval Assets Pack（必须）</li><li>Frenchpack</li><li>High Digit SAM</li><li>UH-60L Black Hawk</li><li>强烈推荐 Skynet IADS 和 CTLD。</li></ul></p>
+"marianas_full.yaml": |
+  <p>Marianas 全地图战役。本战役针对开箱即用的 Pretense 生成进行了调整，因此在标准战役模式下可能会出现平衡性问题。</p>
+"marianas_guam_barrigada.yaml": |
+  <p>本战役的目标是夺取 Guam。蓝方部队已经在 Agat 海滩登陆，控制了 Antonio B. Won Pat 空军基地，并正向敌方 Mount Barrigada 据点推进。</p>
+"marianas_guam_landing_at_agat.yaml": |
+  <p>本战役的目标是夺取 Guam。蓝方部队已经在 Agat 海滩登陆，正在向内陆推进。<strong>注意：</strong>本战役需要能够部署航空兵的航母型（或 LHA 型）BLUFOR 阵营。</p>
+"mozdok_to_maykop.yaml": |
+  <p>这是 Russia 的一个小型战区，目标是从 Mozdok 向 Maykop 推进。</p><p>本场景相当简单，适合进行短时间的 Retribution 体验。如果你的电脑性能不强，这也是负担较小的场景。</p>
+"nevada_full.yaml": |
+  <p>Nevada 全地图战役。本战役针对开箱即用的 Pretense 生成进行了调整，因此在标准战役模式下可能会出现平衡性问题。</p>
+"Northern Guardian.yaml": |
+  <p><strong>北方守护行动（OPERATION NORTHERN GUARDIAN）</strong></p><p>致：NATO 联合作战司令部<br/>来自：NATO 联合特遣部队，德国东北部<br/>日期：2027年7月17日<br/>主题：SITREP 001——德国东北部新出现的叛乱威胁（俄方支持的分离主义分子）</p><p><strong>1. 局势概况</strong></p><p>情报显示，德国东北部的混合型威胁正在迅速升级，主要集中在与 Poland 接壤、历史上局势动荡的地区，尤其是 Mecklenburg-Vorpommern 和 Brandenburg 的部分区域。俄方支持的分离主义势力利用既有的社会经济矛盾与虚假信息行动，正在聚集为有组织的武装团体。他们的目标似乎包括动摇联邦政府、建立“Trans-Oder Republic”，以及最终建立一条通往 Baltic Sea、可让俄罗斯直接施加影响的陆上走廊。</p><p><strong>近期公开行动包括：</strong></p><p>2027年7月15日：对 Stralsund 和 Greifswald 的关键基础设施（电网、地方通信网络）发动协同网络攻击，造成大范围中断。</p><p>2027年7月16日：武装占领 Anklam 一处地方警察局，随后散发宣传材料并夺取轻武器。</p><p>2027年7月16日：有未经证实的报告称，外国“志愿者”和轻型装甲车辆（可能是前苏联库存）越过 Poland 边境，行动得到俄罗斯特种作战部队（SOF）的秘密协助。</p><p>2027年7月17日：在进出 Rostock 和 Neubrandenburg 的主要道路上设置加固检查站。</p><p><strong>2. 敌方部队（OPFOR）</strong></p><p>编制：估计有1500至2500名非正规战斗人员，编成连级规模分队。领导层可能由地方民族主义煽动者和经验丰富的外国人员（可能来自俄罗斯 GRU/Wagner Group）组成。</p><p>能力：装备轻武器、轻机枪、RPG 和不断增加的 MANPADS；反坦克制导导弹（ATGM）数量有限，并可能拥有缴获或获得供应的轻型装甲车辆（MT-LB、老式 BTR 型号）。越来越多的迹象表明，他们还具备由俄罗斯顾问提供的先进电子战（EW）能力。</p><p>意图：孤立关键城市中心，破坏 NATO 增援行动，并建立对领土的事实控制，以寻求国际承认。预计敌方会广泛使用非对称战术，包括 IED、伏击和利用平民充当盾牌。</p>
+"northern_russia.yaml": |
+  <p>这是一个横跨 Caucasus 地图东北部的小型战役。</p><p>Russia 已经从东部山区入侵 Georgia。组织反攻，把他们击退！</p>
+"Operation-Desert-Sabre.yaml": |
+  <p>这是覆盖 Sinai 的端到端完整地图。</p>
+"operation_aegean_aegis.yaml": |
+  <p><strong>注意：</strong>本虚构战役为 Apache 和 Harrier 设计，需要手动规划飞行任务。虽然敌机停放在空军基地，但由于其飞机处于停飞状态，不会生成敌方飞行任务。</p><p>Cyprus 的局势突然急剧升级。北塞浦路斯叛乱组织 Anatolian Order 在夜间大胆袭击 Republic of Cyprus 的三个关键机场：Paphos、Akrotiri 和 Larnaca。叛乱分子使用从 Turkey 偷来的过时军用装备，并在袭击中使用化学武器，迫使三座机场全部撤离。Akrotiri 被占领尤其引发了国际关注，因为这里是拥有 Royal Air Force 基地的英国海外领地。</p><p>EU 强烈谴责这起针对成员国的无端攻击。Turkey 虽然与北塞浦路斯有历史联系，也谴责 Anatolian Order 的行动，并调查储存中的飞机、地面车辆和武器为何会落入叛乱分子手中。</p><p>危机中，一艘部署在 Aegean Sea 的美国海军 LHA 正准备采取行动。任务是先派出 Apache 直升机摧毁被占机场周围仓促建立的防空力量，再由 Harrier 垂直起降战斗机摧毁 Anatolian Order 的飞机。这些飞机主要是因缺乏合适燃油和备件而停飞的老旧 Turkish F-4 和直升机。必须迅速处理它们，以免地面部队被空运进来夺回机场。</p><p>行动的最后阶段是攻击 North Cyprus 唯一的机场 Ercan，轰炸跑道，阻止叛乱分子继续进行空中增援。但由于 Green Line 北缘（由联合国巡逻的非军事区）设有防空力量，除非绝对必要，否则严禁飞越 North Cyprus，以尽量降低损失风险。</p>
+"operation_allied_sword.yaml": |
+  <p>在这个虚构场景中，美以联军必须从以色列边境向北推进，穿过 Syria 和 Lebanon，直达 Aleppo。</p><p><strong>背景：</strong>一支获得俄罗斯物资支援的叙黎联合部队袭击了 Israel，试图越过北部边境。随着美国航母编队抵达，Israel 准备发动反击。美国海军将负责 Beirut 地区的沿海战场，而 IAF 将穿过 Damascus 和内陆山地推进。</p>
+"operation_blackball.yaml": |
+  <p>这是以 Syria 地形展示 Cyprus 的轻量级虚构战役。美国海军部队必须从航母编队出发，穿过整座岛屿。<strong>本战役完全以海上作战为主，因此需要使用运输机执行空中突击任务，夺取第一个 FOB；务必先将其防御削弱到足够程度！</strong></p><p><strong>背景：</strong>世界正陷入战争。在东部盟友 Russia 的帮助下，Russia 夺取了 Suez Canal，并向 Mediterranean 部署大规模海军力量，将一支美国航母编队困在 Turkish-Syrian 边境附近。现在，它们必须夺回 Cyprus，杀出一条路。</p>
+"operation_desert_aladeen.yaml": |
+  <p><strong>建议安装 CurrentHill 的 USA 资产包，但不是强制要求。</strong></p><p>在中东腹地，浮夸而专横的 Wadiya 最高领袖、海军元帅兼大将 Haffaz Aladeen 再次公然违抗国际规范。面对全球对该国核野心的担忧（关于武器级铀精炼的传闻，像燃烧油田的烟雾一样四处飘散），Aladeen 拒绝遵守联合国的透明化要求。数月外交僵局后，联合国投票授权军事干预，以终结 Wadiya 政权带来的威胁。</p><p>一支由美国和英国部队组成、还包括一支“不请自来却还是来了”的澳大利亚分队的联军，奉命瘫痪 Wadiya 的军事基础设施，拆解 Wadiya 战争机器，并终结 Aladeen 的核野心。</p><p>升空执行高风险任务，攻击 Wadiya 那些离奇而战略上可疑的设施，包括 Beard of Doom 火箭试验场、Nuclear Nadal Memorial 弹头设计实验室，以及 Wadiyan Ministry of Sports and Executions。你的任务是为自由世界确保和平、自由，当然还有石油。祝你 Aladeen 运气，指挥官。</p>
+"operation_dynamo.yaml": |
+  <p>敦刻尔克战役（法语：Bataille de Dunkerque）发生在第二次世界大战期间的法国港口 Dunkirk（Dunkerque）及其周边，交战双方为盟军和纳粹德国。1940年5月26日至6月4日，盟军在西线的法国战役中节节败退，敦刻尔克战役成为英军及其他盟军部队防御并撤往 Britain 的行动。</p>
+"operation_frostbite.yaml": |
+  <p>2016年，NATO 向东扩张点燃了与 Russia 的冲突，世界屏息以待。在 President Nikolai Zakharov 的强硬统治下，克里姆林宫将这一扩张视为对国家安全的直接威胁，也视为冷战敌意的延续。</p><p>与 Russia 拥有漫长边境的中立国家 Finland，成为这场地缘政治博弈的焦点。如果 Finland 加入 NATO，联盟在 Russia 家门口的存在将显著增强，这是 Zakharov 无法接受的结果。</p><p>2016年6月，关于 NATO 与 Finland 秘密扩张谈判的传闻传到克里姆林宫。Zakharov 担心即将被包围，于是做出果断而残酷的决定。俄罗斯部队借夜色发动迅猛入侵，令毫无准备的 Finnish 军队措手不及。</p><p>数日之内，俄罗斯装甲师和空降部队控制了 Lapland 的大片区域。这里资源丰富，且毗邻关键 NATO 成员国 Norway。世界为这次公然侵略震惊，曾经中立的 Finland 被推入一场新的全球冲突中心。</p>
+"operation_gazelle.yaml": |
+  <p>这是一个设定在赎罪日战争早期阶段的半历史场景。Egypt 在最初的突然袭击中成功夺取了 Sinai Peninsula 的大片领土。Operation Gazelle 是 Israel 为收复这些地区发动的关键反攻。在装甲旅、伞兵部队和空中掩护支援下，Israeli 部队奉命将 Egyptian Third Army 赶回 Al Salam Bridge。任务还包括包围并切断从 Port Tewfik Pontoon Bridge 向东推进、穿越 Mitla 和 Gidi 山口的 Egyptian 部队。本行动旨在彻底扭转战争势头，重新确立 Israel 对关键 Sinai 地区的控制。</p>
+"operation_noisy_cricket.yaml": |
+  <p>面对不断加码的核计划制裁，Iran 禁止所有船只通过 Strait of Hormuz。三天前，伊朗副总统下令对经由这一战略咽喉进入 Gulf of Oman 的商船发动导弹攻击，击沉一艘集装箱船并损伤两艘油轮。Operation Noisy Cricket 是美国对这一地区稳定威胁的回应。行动目标是使 Iran 的沿岸反舰导弹阵地全部失效，同时瘫痪可用于起飞海上打击飞机的空军基地。</p><p>虽然官方目的只是遏制进一步破坏海上交通、保护全球经济利益的行动，但 USAF 还会利用 Iran 防空能力下降的机会，从 UAE 空军基地发动纵深打击，试图摧毁目前驻扎在 Kerman、仍具战斗力的最后一批 Iran F-14 Tomcat。与此同时，一支以航母为基地的海军陆战队分队将通过直升机进入，临时检查 Bushehr Nuclear Power Plant，以核实 Iran 是否遵守国际核协议，并搜集其是否继续发展核武器的证据。</p>
+"operation_peace_spring.yaml": |
+  <p>这是 Operation Peace Spring 的半虚构假想场景：Turkey 部队越过 Syria 边境进攻 Kurdish 民兵，并因早期胜利而受到鼓舞，继续向南推进。斡旋停火的尝试已经失败。Operation Inherent Resolve 的成员在 Israel 的 Ramat David Airbase 集结，准备发动反攻。</p><p><strong>注意：</strong>默认阵营设为 Iraq 1991，以便为对手提供更丰富的单位类型。Turkey 2005 才是历史上的阵营（并包含预设中队），但可用喷气机只有两种：F-4 和 F-16。</p>
+"operation_shattered_dagger.yaml": |
+  <p>2006年春，叛乱分子在 Afghanistan 南部发动组织严密的攻势，重点攻击具有战略价值的 Helmand 和 Kandahar 省。行动不再局限于小规模冲突，还包括对多个关键前进作战基地（FOB）的重大攻击。若这些基地被夺取或孤立，NATO 部队维持地区控制的能力将受到严重影响，整个地区的稳定与安全也会大幅恶化。</p><p>多个 FOB 被围困并与友军切断联系后，联军部队的处境日益危急。为应对攻击，Apache 和 Kiowa Warrior 直升机奉命提供近距空中支援，攻击叛乱分子阵地并消灭包围 FOB 的敌军。清除敌军后，Blackhawk 和 Chinook 直升机就可以向联军部队运送急需的增援和补给。</p>
+"operation_syrian_shield.yaml": |
+  <p>ISIS 部队正急于夺回 Syria 的领土和油田。美国正在阻止他们。美国部队遭到突然袭击后，正努力重新集结并保卫国家。</p><p>这是一个小型场景。蓝方玩家起始资金为900M，但资源有限，无法承受太多飞机损失。另一方面，敌方拥有大量资源，可以承受一定的飞机损失。那些油田无疑是 ISIS 部队的重要资金来源。</p><p>前线离盟军基地非常近。如果敌人夺取基地，游戏就会结束。</p>
+"operation_vectrons_claw.yaml": |
+  <p>United Nations Observer Mission in Georgia（UNOMIG）一直在监测 Georgia 与其分离地区 Abkhazia 之间的停火协议。然而，近期事态升级，联合国观察员陷入危险局面。在支援 Abkhazia 分离野心的 Russian 部队介入后，他们与一小支国际部队一起被孤立。UNOMIG 位于 Sukhumi 的总部已经落入敌手，Zugdidi Sector Headquarters 的一小队人员不得不在近距空中支援下设法撤往安全地带。</p><p>当前目标是组织联合国部队向海岸线战略撤退，利用海上部署的美国海军航空兵支援，以及刚刚抵达 Tbilisi 的 USAF 中队。指挥官可以选择使用轻型车辆，以突破战术避开与敌军的直接交战；也可以使用较重的地面单位，进行更传统的战斗。</p>
+"operation_velvet_thunder.yaml": |
+  <p>Operation Velvet Thunder 是一场高强度训练演习，旨在让新兵为未来在 Vietnam 面临的挑战做好准备。Mariana Islands 的茂密丛林与崎岖地形将提供逼真的背景，使我军能够磨炼丛林战、非常规战术和反叛乱行动所需的技能。行动区域内分布着多个检查点，必须通过空中突击夺取。</p><p><strong>注意：</strong>本战役要求启用 A-4 Skyhawk、F-111C、OV-10A、C-130J 和 Vietnam War Vessels 模组。如果 Vietnam War Vessels 未启用，C-101CC 将作为 Skyraider 的替代机型，提供武装侦察平台。为优化自动规划器，本战役的空军基地威胁范围设为20。</p>
+"pacific_repartee.yaml": |
+  <p>这是一场海上战役：美国航母编队必须从中国手中夺回 Guam、Saipan 和 Marianas Islands。<strong>本战役完全以海上作战为主，因此需要使用运输机执行空中突击任务，夺取 FOB/空军基地；务必先将其防御削弱到足够程度！</strong></p><p><strong>背景：</strong>南海局势升级后，PLAN 突袭美国并入侵 Guam，在 Marianas 群岛各处建立支援阵地。美国海军其他部队正在 Japan 附近作战，一支航母特遣队必须突破中国部队，支援在 Farallon de Pajaros 苦苦坚持的一小支海军陆战队，并解放 Guam。</p>
+"persian_gulf_full.yaml": |
+  <p>Persian Gulf 全地图战役。本战役针对开箱即用的 Pretense 生成进行了调整，因此在标准战役模式下可能会出现平衡性问题。推荐的战役生成设置：关闭前线烟雾、关闭 CTLD、关闭 Skynet，并将 CVBG 导航网格设为 Redfor。</p>
+"red_sea_rising.yaml": |
+  <p><strong>这是 Afghanistan 战役“Graveyard of Empires”的续篇。建议安装 CurrentHill 的 China 资产包，但不是强制要求。</strong></p><p>Afghanistan 的战争仍在持续，全球舞台上又出现了新的战线。China 试图利用 NATO 陷入中亚的机会，将目光投向 Middle East。目标是摧毁 Egypt 的石油生产，破坏 Israel 的制造业和工业能力，从而削弱 NATO 维持战争的能力。</p><p>China 以保护地区稳定为名，从 Red Sea 发动攻势，试图夺取散布在 Egypt Mediterranean 海岸线附近的重要石油钻井平台和海上平台。同时，大量空中与地面部队也被动员，对 Israel 的能源生产和工业设施发动平行攻势，迫使 NATO 资源在多条战线上分散。</p><p>这场 Sinai 战役不只是争夺资源或领土，更是争夺一个长期成为全球冲突引爆点地区的影响力与权力。对抗结果将产生深远影响，不仅关系 Middle East，也关系全世界，因为力量平衡正悬在刀尖之上。</p>
+"RetakeTheFalklands.yaml": |
+  <p>Argentina 和 China 出其不意地夺取了 Falklands。此时，一艘 Invincible 级航母正在美国东海岸进行训练，正驶向 South Atlantic，准备在 United States Carrier Group 的协助下夺回群岛。USA F 已在 San Julian 的小型空军基地建立滩头阵地，并部署少量 F-15E 和 F-16 提供支援。<p>夺回 Falklands，并向内陆推进，消灭敌人。</p></p><p><b>作者说明</b><br/>本战役可以使用 UK Harrier 和 Apache 涂装，以及 Argentine JF-17 和 Mirage 涂装。原始战役 Gran Polvorin 由 Fuzzle 制作。</p>
+"scenic_inland.yaml": |
+  <p>这是 Scenic Route 的续篇。NATO 联军沿着漫长的推进轴线向内陆推进。本战役按直升机和 FOB 玩法设计。<p><strong>背景：</strong>随着 Iran 沿海防御被平定、其部队被迫向内陆撤退，一支陷入困境的 US Navy 得到 NATO 联军特遣队增援。然而行动并不轻松：Iran 已将装甲和机械化师的全部力量与旋翼机支援结合起来，保卫其腹地。冲突正在升级。</p>
+"scenic_merge.yaml": |
+  <p>这是两场 Scenic Route 战役的合并版本。<p><strong>背景：</strong>Iran 向 Gulf 的所有美国部队宣战，导致当地盟友全部撤回对美军的支援。一支航母编队在南岸 USAF 部队协助下，必须平定 Iran 的沿海防御并向内陆推进。Iran 已调集全部空中和地面力量保卫其腹地。</p>
+"scenic_route.yaml": |
+  <p>这是一场轻量级海上战役：美国海军航母编队沿 Iran 海岸推进。<strong>本战役完全以海上作战为主，因此需要使用运输机执行空中突击任务，夺取第一个 FOB；务必先将其防御削弱到足够程度！</strong></p><p><strong>背景：</strong>Iran 向 Gulf 的所有美国部队宣战，导致当地盟友全部撤回对美军的支援。一支孤立的航母编队必须平定 Iran 南部海岸并坚守到援军抵达，否则美国及其利益将被永久赶出该地区。</p>
+"slava_ukraini.yaml": |
+  <p><strong>本战役要求安装 Currenthill 的 Ukraine 和 Russia 资产包。</strong></p><p>经过多年残酷战斗，Ukraine 实现了看似不可能的目标——解放 Crimea。现在战争潮向已经改变，Kyiv 将目标对准 Southern Russia 的 Iskander 导弹发射车；这些发射车仍在持续威胁其领土。要实现这一目标，必须先拆除 Southern Russia 剩余的防空力量。高优先级次要目标包括用于向前线部队运输弹药、燃料和增援的铁路运输网络，以及驻扎 Russia 战斗机和轰炸机中队的军用机场。</p>
+"syria_full_map.yaml": |
+  <p>这是一场横跨 Syria 地图的长期战役，做好准备。</p>
+"syria_TheLongRoadToH3.yaml": |
+  <p>从 Incirlik 出发，击退 Syria 与 Iraq 的联盟，直达 H-3。</p><p>本战役基于 Syria - Full Map，并设计为后者更轻量的替代方案。</p>
+"Task Force Thunder.yaml": |
+  <p>本战役基于 Combat Mission Shock Force 中的一场战役。US 部队试图从东部 Iraq 方向向 Homs 推进，同时在西部 Tartus 附近发动两栖登陆，将国家一分为二。建议起始资金：REDFOR 3000-4000M，BLUFOR 2000-5000M。本战役不能反转。注意：西部海军陆战队登陆区没有 workshop，无法生产新单位；该区域的第一座敌方空军基地也没有 workshop。投入多少资源由你决定。</p>
+"TblisiGap.yaml": |
+  <p>这是一场设定于1980年的冷战转热战役，战场位于 Tblisi 与 Kutaisi 之间的丘陵地形。战役为 Hind 和 Hip 设计，前线狭窄但目标众多。也可以使用 Blufor Cold War 对抗 GDR 1985，或使用 Blufor Modern 对抗现代 OPFOR 阵营。推荐以直升机为主进行游戏，并积极使用裁撤机制（50-60公里可行，甚至可以更低）。</p>
+"the_anvil_of_war.yaml": |
+  <p><strong>这是由 Afghanistan - Graveyard of Empires 和 Sinai - Red Sea Rising 组成的三部曲最终篇。建议安装 CurrentHill 的 USA、Russia、China 和 Sweden 资产包，但不是强制要求。</strong></p><p>当 NATO 努力应对 Afghanistan 和 Middle East 的同步危机时，全球力量脆弱的平衡进一步向不稳定倾斜。Russia 和 China 因取得进展而受到鼓舞，开始将目光转向北方的 Europe Arctic frontier。</p><p>Kola Peninsula 是俄罗斯军事力量的关键枢纽，如今成为俄中联合攻势前所未有的集结地。他们的目标十分明确：控制 Arctic 航道，确保进入该地区丰富的自然资源，并挑战 NATO 在 Scandinavia 的影响力。</p><p>NATO 部队夹在两个强敌的钳形攻势之间，必须团结起来击退入侵者，维护地区稳定。Europe 的命运悬于一线，这场新攻势可能永久改变地缘政治版图。</p>
+"TheFalconWentOverTheMountain.yaml": |
+  <p>一支特遣队从 Incirlik 攻击 Northern Syria 的战役。建议使用裁撤机制。你喜欢 SEAD 吗？如果你最大的乐趣就是向 SAM 证明谁才是真正的天空主宰，那么这场战役就是为你准备的！</p>
+"TheValleyOfRotary.yaml": |
+  <p>这是 Southern Iran 的直升机反叛乱战役。起始空军基地规模较大，也能轻松支援固定翼飞机。</p>
+"tripoint_hostility.yaml": |
+  <p>一支由 US Army 和 USAF 组成的联军必须将 Iraqi 入侵者沿 Jordan 和 Syria 方向击退至边境，然后平定 Iraq 附近的空军基地。本战役展示了 Syria 地形向东南方向的扩展，并鼓励大量使用来自 FARP 的旋翼机。</p><p><strong>背景：</strong>在另一个版本的2006年，Iraq 发生政变，一个强硬的国家基本教义派运动上台，并在新获得的 Iranian 盟友威胁下将美军驱逐出境。Iraq 信心膨胀，入侵西部的 Jordan 和 Syria 邻国，几乎推进到 Israeli 边境。为了防止地区陷入混乱，US 从 Europe 重新部署一支特遣队，保卫 Jordan 并摧毁 Iraq 面向西方的空中力量。</p>
+"WRL_AleppoInsurgency.yaml": |
+  <p>本任务由 HolyOrangeJuice [OscarJuliet] 为 WRL Group 制作。欢迎参加每周 PVE 活动。<a style="color: white" href="https://werunliberation.com">werunliberation.com</a></p><p>本战役不代表任何历史时期或事件，是一场刺激的直升机战役。敌方没有空中支援，也没有前线。固定翼飞机可以提供精确打击支援。</p><p>使用空中突击任务配合 CTLD 运送部队，夺取各个据点。</p><p>所有 WRL 战役都使用较高预算和较高收入，以专注于消灭敌人的 PVE 目标。降低起始资金和收入可以提高难度。</p>
+"WRL_AssaultonDamascus.yaml": |
+  <p>这是 WRL 战役的标杆之作，始终包含最新的 Retribution 内容。可以将其视为随版本更新而逐渐完善的完整战役。初学者建议先玩 Battle 4 Georgia；本战役适合进阶体验。</p><p>本任务由 HolyOrangeJuice [OscarJuliet] 为 WRL Group 大幅修改。欢迎参加每周 PVE 活动。<a style="color: white" href="https://werunliberation.com">werunliberation.com</a></p><p>原始 Battle for Golan Heights 由 Khopa 制作。</p><p>本修改版战役不代表任何历史时期或事件。从 Ramat-David 发起攻击，消灭 Damascus 周边的敌人。</p><p>所有 WRL 战役都使用较高预算和较高收入，以专注于消灭敌人的 PVE 目标。降低起始资金和收入可以提高难度。</p>
+"WRL_Battle4area51.yaml": |
+  <p>本任务由 HolyOrangeJuice [OscarJuliet] 为 WRL Group 制作。欢迎参加每周 PVE 活动。<a style="color: white" href="https://werunliberation.com">werunliberation.com</a></p><p>本战役不代表任何历史时期或事件，战斗发生在 Creech 和 Groom Lake 周边。</p><p>你的目标是攻击敌方 IADS 网络，削弱敌方 SAM 网络。可以摧毁发电站、通信塔和指挥模块。</p><p>所有 WRL 战役都使用较高预算和较高收入，以专注于消灭敌人的 PVE 目标。降低起始资金和收入可以提高难度。</p>
+"WRL_Battle4Georgia.yaml": |
+  <p>本任务由 HolyOrangeJuice [OscarJuliet] 为 WRL Group 制作。欢迎参加每周 PVE 活动。<a style="color: white" href="https://werunliberation.com">werunliberation.com</a></p><p>本战役不代表任何历史时期或事件，战斗发生在 Georgia 海岸。一路突破敌人防线。</p><p>所有 WRL 战役都使用较高预算和较高收入，以专注于消灭敌人的 PVE 目标。降低起始资金和收入可以提高难度。</p>
+"WRL_Battle4SyriaNorth.yaml": |
+  <p>本任务由 HolyOrangeJuice [OscarJuliet] 为 WRL Group 大幅修改，原始任务由 Sith1144 制作。欢迎参加每周 PVE 活动。<a style="color: white" href="https://werunliberation.com">werunliberation.com</a></p><p>本任务修改版不追求历史准确性，是一场发生在 Syria 地图北部的刺激战斗。</p><p>所有 WRL 战役都使用较高预算和较高收入，以专注于消灭敌人的 PVE 目标。降低起始资金和收入可以提高难度。</p>
+"WRL_Kutaisi2Vaziani.yaml": |
+  <p>本任务由 HolyOrangeJuice [OscarJuliet] 为 WRL Group 制作。欢迎参加每周 PVE 活动。<a style="color: white" href="https://werunliberation.com">werunliberation.com</a></p><p>本战役不代表任何历史时期或事件。</p><p>你的目标是攻击敌方 IADS 网络，削弱敌方 SAM 网络。可以摧毁发电站、通信塔和指挥模块。</p><p>所有 WRL 战役都使用较高预算和较高收入，以专注于消灭敌人的 PVE 目标。降低起始资金和收入可以提高难度。</p>
+"WRL_Operation_Noisy_Cricket_Redux.yaml": |
+  <p>本任务由 Deadhead 为 WRL Group 修改。欢迎参加每周 PVE 活动。<a style="color: white" href="https://werunliberation.com">werunliberation.com</a></p><p>面对不断加码的核计划制裁，Iran 禁止所有船只通过 Strait of Hormuz。三天前，伊朗副总统下令对经由这一战略咽喉进入 Gulf of Oman 的商船发动导弹攻击，击沉一艘集装箱船并损伤两艘油轮。Operation Noisy Cricket 是美国对这一地区稳定威胁的回应。行动目标是使 Iran 的沿岸反舰导弹阵地全部失效，同时瘫痪可用于起飞海上打击飞机的空军基地。</p><p>虽然官方目的只是遏制进一步破坏海上交通、保护全球经济利益的行动，但 USAF 还会利用 Iran 防空能力下降的机会，从 UAE 空军基地发动纵深打击，试图摧毁目前驻扎在 Kerman、仍具战斗力的最后一批 Iran F-14 Tomcat。与此同时，一支以航母为基地的海军陆战队分队将通过直升机进入，临时检查 Bushehr Nuclear Power Plant，以核实 Iran 是否遵守国际核协议，并搜集其是否继续发展核武器的证据。</p><p>所有 WRL 战役都使用较高预算和较高收入，以专注于消灭敌人的 PVE 目标。降低起始资金和收入可以提高难度。</p>
+"WRL_PG_Wargames.yaml": |
+  <p>本任务由 HolyOrangeJuice [OscarJuliet] 为 WRL Group 修改。欢迎参加每周 PVE 活动。<a style="color: white" href="https://werunliberation.com">werunliberation.com</a></p><p>原始任务由 Colonel Panic 制作。</p><p>本修改版不追求历史准确性，是一场包含各种现代单位的模拟兵棋演习。预计行动会充满混乱，也会十分刺激。</p><p>所有 WRL 战役都使用较高预算和较高收入，以专注于消灭敌人的 PVE 目标。降低起始资金和收入可以提高难度。</p>

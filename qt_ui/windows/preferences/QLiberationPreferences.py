@@ -35,9 +35,9 @@ class QLiberationPreferences(QFrame):
         self.edit_dcs_install_dir.setMinimumWidth(300)
         self.edit_saved_game_dir.setMinimumWidth(300)
 
-        self.browse_saved_game = QPushButton("Browse...")
+        self.browse_saved_game = QPushButton("浏览……")
         self.browse_saved_game.clicked.connect(self.on_browse_saved_games)
-        self.browse_install_dir = QPushButton("Browse...")
+        self.browse_install_dir = QPushButton("浏览……")
         self.browse_install_dir.clicked.connect(self.on_browse_installation_dir)
         self.themeSelect = QComboBox()
         [self.themeSelect.addItem(y["themeName"]) for x, y in THEMES.items()]
@@ -63,7 +63,7 @@ class QLiberationPreferences(QFrame):
         main_layout = QVBoxLayout()
         layout = QGridLayout()
         layout.addWidget(
-            QLabel("<strong>DCS saved game directory:</strong>"),
+            QLabel("<strong>DCS 存档目录：</strong>"),
             0,
             0,
             alignment=Qt.AlignmentFlag.AlignLeft,
@@ -75,7 +75,7 @@ class QLiberationPreferences(QFrame):
             self.browse_saved_game, 1, 1, alignment=Qt.AlignmentFlag.AlignRight
         )
         layout.addWidget(
-            QLabel("<strong>DCS installation directory:</strong>"),
+            QLabel("<strong>DCS 安装目录：</strong>"),
             2,
             0,
             alignment=Qt.AlignmentFlag.AlignLeft,
@@ -86,12 +86,12 @@ class QLiberationPreferences(QFrame):
         layout.addWidget(
             self.browse_install_dir, 3, 1, alignment=Qt.AlignmentFlag.AlignRight
         )
-        layout.addWidget(QLabel("<strong>Theme (Requires Restart)</strong>"), 4, 0)
+        layout.addWidget(QLabel("<strong>主题（需要重启）</strong>"), 4, 0)
         layout.addWidget(self.themeSelect, 4, 1, alignment=Qt.AlignmentFlag.AlignRight)
         self.themeSelect.setCurrentIndex(get_theme_index())
 
         layout.addWidget(
-            QLabel("<strong>Prefer custom Liberation payloads:</strong>"),
+            QLabel("<strong>优先使用自定义载荷：</strong>"),
             5,
             0,
             alignment=Qt.AlignmentFlag.AlignLeft,
@@ -99,7 +99,7 @@ class QLiberationPreferences(QFrame):
         layout.addWidget(self.payloads_cb, 5, 1, alignment=Qt.AlignmentFlag.AlignRight)
 
         layout.addWidget(
-            QLabel("<strong>Setup preferences on every start:</strong>"),
+            QLabel("<strong>每次启动时都配置偏好：</strong>"),
             6,
             0,
             alignment=Qt.AlignmentFlag.AlignLeft,
@@ -109,7 +109,7 @@ class QLiberationPreferences(QFrame):
         )
 
         layout.addWidget(
-            QLabel("<strong>Server port (restart required):</strong>"),
+            QLabel("<strong>服务器端口（需要重启）：</strong>"),
             7,
             0,
             alignment=Qt.AlignmentFlag.AlignLeft,

@@ -14,6 +14,7 @@ from PySide6.QtWidgets import (
 from game.radio.Link4Container import Link4Container
 from game.radio.RadioFrequencyContainer import RadioFrequencyContainer
 from game.radio.radios import RadioRange, kHz, MHz
+from qt_ui.localization import t
 from qt_ui.uiconstants import EVENT_ICONS
 
 
@@ -100,12 +101,12 @@ class QRadioFrequencyDialog(QDialog):
         # Make dialog modal to prevent background windows to close unexpectedly.
         self.setModal(True)
 
-        self.setWindowTitle("Assign frequency")
+        self.setWindowTitle(t("Assign frequency"))
         self.setWindowIcon(EVENT_ICONS["strike"])
 
         layout = QHBoxLayout()
 
-        self.frequency_label = QLabel("FREQ (MHz):")
+        self.frequency_label = QLabel(t("FREQ (MHz):"))
         self.frequency_input = QFrequencySpinbox(ranges)
         self.frequency_modulation = QFrequencyModulationBox(
             ranges, self.frequency_input.value()
@@ -119,7 +120,7 @@ class QRadioFrequencyDialog(QDialog):
         layout.addWidget(self.frequency_input)
         layout.addWidget(self.frequency_modulation)
 
-        self.create_button = QPushButton("Save")
+        self.create_button = QPushButton(t("Save"))
         self.create_button.clicked.connect(self.accept)
         layout.addWidget(self.create_button, alignment=Qt.AlignmentFlag.AlignRight)
 

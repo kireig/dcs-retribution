@@ -12,6 +12,7 @@ from game.ato.flightmember import FlightMember
 from game.ato.loadouts import Loadout
 from game.data.weapons import Pylon, Weapon
 from .QWeaponSettingsDialog import QWeaponSettingsDialog
+from qt_ui.localization import t
 
 
 class QPylonEditor(QWidget):
@@ -55,7 +56,7 @@ class QPylonEditor(QWidget):
         self.settings_button.setIcon(QIcon.fromTheme("preferences-system"))
         self.settings_button.setText("⚙")  # Gear emoji as fallback
         self.settings_button.setMaximumWidth(30)
-        self.settings_button.setToolTip("Configure weapon settings")
+        self.settings_button.setToolTip(t("Configure weapon settings"))
         self.settings_button.clicked.connect(self.open_settings_dialog)
         self.settings_button.setVisible(False)
         layout.addWidget(self.settings_button)

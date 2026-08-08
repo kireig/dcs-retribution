@@ -13,7 +13,6 @@ from PySide6.QtCore import (
 from PySide6.QtGui import (
     QContextMenuEvent,
     QAction,
-    QKeyEvent,
 )
 from PySide6.QtWidgets import (
     QAbstractItemView,
@@ -34,6 +33,7 @@ from game.ato.package import Package
 from game.server import EventStream
 from game.sim import GameUpdateEvents
 from .QLabeledWidget import QLabeledWidget
+from qt_ui.localization import t
 from ..delegates import TwoColumnRowDelegate
 from ..models import AtoModel, GameModel, NullListModel, PackageModel
 
@@ -50,20 +50,38 @@ class FlightDelegate(TwoColumnRowDelegate):
     def text_for(self, index: QModelIndex, row: int, column: int) -> str:
         flight = self.flight(index)
         if (row, column) == (0, 0):
-            return f"{flight}"
+            task = t(str(flight.flight_type))
+            start_type = t(flight.start_type.value)
+            flight_text = f"[{task}] {flight.count} x {flight.unit_type} - {start_type}"
+            if flight.custom_name:
+                flight_text = f"{flight.custom_name} - {flight_text}"
+            return flight_text
         elif (row, column) == (0, 1):
             clients = self.num_clients(index)
-            return f"Player Slots: {clients}" if clients else ""
+            return f"{t('Player Slots')}: {clients}" if clients else ""
         elif (row, column) == (1, 0):
             origin = flight.departure.name
             if flight.arrival != flight.departure:
-                return f"From {origin} to {flight.arrival.name}"
-            return f"From {origin}"
+                return f"{t('From')} {origin} {t('to')} {flight.arrival.name}"
+            return f"{t('From')} {origin}"
         elif (row, column) == (1, 1):
             missing_pilots = flight.missing_pilots
-            return f"Missing pilots: {flight.missing_pilots}" if missing_pilots else ""
+            return (
+                f"{t('Missing pilots')}: {flight.missing_pilots}"
+                if missing_pilots
+                else ""
+            )
         elif (row, column) == (2, 0):
-            return flight.state.description.title()
+            status = flight.state.description.title()
+            for source, target in (
+                ("Flying To ", "\u98de\u5f80 "),
+                ("Waiting For ", "\u7b49\u5f85 "),
+                ("Loitering For ", "\u76d8\u65cb "),
+                ("Patrolling For ", "\u5de1\u903b "),
+            ):
+                if status.startswith(source):
+                    return target + status[len(source) :]
+            return t(status)
         return ""
 
     def num_clients(self, index: QModelIndex) -> int:
@@ -141,8 +159,8 @@ class QFlightList(QListView):
         except ValueError as ve:
             QMessageBox.critical(
                 None,
-                "Can't clone flight!",
-                f"Insufficient aircraft to clone flight:\n\n{ve}",
+                t("Can't clone flight!"),
+                f"{t('Insufficient aircraft to clone flight:')}\n\n{ve}",
             )
             return
         self.package_model.add_flight(clone)
@@ -155,13 +173,13 @@ class QFlightList(QListView):
     def contextMenuEvent(self, event: QContextMenuEvent) -> None:
         index = self.indexAt(event.pos())
 
-        menu = QMenu("Menu")
+        menu = QMenu(t("Menu"))
 
-        edit_action = QAction("Edit")
+        edit_action = QAction(t("Edit"))
         edit_action.triggered.connect(lambda: self.edit_flight(index))
         menu.addAction(edit_action)
 
-        delete_action = QAction(f"Delete")
+        delete_action = QAction(t("Delete"))
         delete_action.triggered.connect(lambda: self.cancel_or_abort_flight(index))
         menu.addAction(delete_action)
 
@@ -178,7 +196,7 @@ class QFlightPanel(QGroupBox):
     def __init__(
         self, game_model: GameModel, package_model: Optional[PackageModel] = None
     ) -> None:
-        super().__init__("Flights")
+        super().__init__(t("Flights"))
         self.game_model = game_model
         self.package_model = package_model
 
@@ -186,8 +204,7 @@ class QFlightPanel(QGroupBox):
         self.setLayout(self.vbox)
 
         self.tip = QLabel(
-            "To add flights to a package, edit the package by double clicking "
-            "it or pressing the edit button."
+            "要向任务编组添加飞行队，请双击任务编组，或点击编辑按钮。"
         )
         self.vbox.addWidget(self.tip)
 
@@ -197,16 +214,16 @@ class QFlightPanel(QGroupBox):
         self.button_row = QHBoxLayout()
         self.vbox.addLayout(self.button_row)
 
-        self.edit_button = QPushButton("Edit")
+        self.edit_button = QPushButton(t("Edit"))
         self.edit_button.clicked.connect(self.on_edit)
         self.button_row.addWidget(self.edit_button)
 
-        self.clone_button = QPushButton("Clone")
+        self.clone_button = QPushButton(t("Clone"))
         self.clone_button.setProperty("style", "btn-success")
         self.clone_button.clicked.connect(self.on_clone)
         self.button_row.addWidget(self.clone_button)
 
-        self.delete_button = QPushButton("Cancel")
+        self.delete_button = QPushButton(t("Cancel"))
         self.delete_button.setProperty("style", "btn-danger")
         self.delete_button.clicked.connect(self.on_cancel_flight)
         self.button_row.addWidget(self.delete_button)
@@ -234,10 +251,10 @@ class QFlightPanel(QGroupBox):
         self.clone_button.setEnabled(enabled)
         self.delete_button.setEnabled(enabled)
         self.change_map_flight_selection(index)
-        delete_text = "Cancel"
+        delete_text = t("Cancel")
         if (flight := self.flight_list.selected_item) is not None:
             if not flight.state.cancelable:
-                delete_text = "Abort"
+                delete_text = t("Abort")
         self.delete_button.setText(delete_text)
 
     def change_map_flight_selection(self, index: QModelIndex) -> None:
@@ -284,18 +301,22 @@ class PackageDelegate(TwoColumnRowDelegate):
     def text_for(self, index: QModelIndex, row: int, column: int) -> str:
         package = self.package(index)
         if (row, column) == (0, 0):
-            string = f"{package.package_description} {package.target.name}"
+            string = f"{t(package.package_description)} {package.target.name}"
             if package.custom_name:
                 string = string + f" ({package.custom_name})"
             return string
         elif (row, column) == (0, 1):
             clients = self.num_clients(index)
-            return f"Player Slots: {clients}" if clients else ""
+            return f"{t('Player Slots')}: {clients}" if clients else ""
         elif (row, column) == (1, 0):
-            return f"TOT at {package.time_over_target:%H:%M:%S}"
+            return f"{t('TOT at')} {package.time_over_target:%H:%M:%S}"
         elif (row, column) == (1, 1):
             unassigned_pilots = self.missing_pilots(index)
-            return f"Missing pilots: {unassigned_pilots}" if unassigned_pilots else ""
+            return (
+                f"{t('Missing pilots')}: {unassigned_pilots}"
+                if unassigned_pilots
+                else ""
+            )
         return ""
 
     def num_clients(self, index: QModelIndex) -> int:
@@ -340,8 +361,8 @@ class QPackageList(QListView):
         except ValueError as ve:
             QMessageBox.critical(
                 None,
-                "Can't clone package!",
-                f"Insufficient aircraft to clone package:\n\n{ve}",
+                t("Can't clone package!"),
+                f"{t('Insufficient aircraft to clone package:')}\n\n{ve}",
             )
             return
         self.ato_model.add_package(clone)
@@ -369,36 +390,17 @@ class QPackageList(QListView):
     def contextMenuEvent(self, event: QContextMenuEvent) -> None:
         index = self.indexAt(event.pos())
 
-        menu = QMenu("Menu")
+        menu = QMenu(t("Menu"))
 
-        edit_action = QAction("Edit")
+        edit_action = QAction(t("Edit"))
         edit_action.triggered.connect(lambda: self.edit_package(index))
         menu.addAction(edit_action)
 
-        delete_action = QAction(f"Delete")
+        delete_action = QAction(t("Delete"))
         delete_action.triggered.connect(lambda: self.delete_package(index))
         menu.addAction(delete_action)
 
         menu.exec_(event.globalPos())
-
-    def keyPressEvent(self, event: QKeyEvent) -> None:
-        # Delete/Supr cancels (deletes) the selected package, so several can be
-        # cleared in a row without reaching for the context menu each time.
-        if event.key() == Qt.Key.Key_Delete:
-            index = self.currentIndex()
-            if index.isValid():
-                row = index.row()
-                self.delete_package(index)
-                # Keep a package selected so repeated Delete clears consecutive
-                # packages: the same row now holds the next one (clamped to the
-                # new last row). If the package wasn't removed (its flights were
-                # only aborted, not cancelled), this re-selects it harmlessly.
-                remaining = self.model().rowCount()
-                if remaining:
-                    self.setCurrentIndex(self.model().index(min(row, remaining - 1), 0))
-                event.accept()
-                return
-        super().keyPressEvent(event)
 
 
 class QPackagePanel(QGroupBox):
@@ -409,7 +411,7 @@ class QPackagePanel(QGroupBox):
     """
 
     def __init__(self, game_model: GameModel, ato_model: AtoModel) -> None:
-        super().__init__("Packages")
+        super().__init__(t("Packages"))
         self.ato_model = ato_model
         self.ato_model.layoutChanged.connect(self.on_current_changed)
 
@@ -417,9 +419,8 @@ class QPackagePanel(QGroupBox):
         self.setLayout(self.vbox)
 
         self.tip = QLabel(
-            "To create a new package, right click the mission target on the "
-            "map. To target airbase objectives, use\n"
-            "the attack button in the airbase view."
+            "要创建新的任务编组，请在地图上右键点击任务目标。\n"
+            "如果要攻击空军基地目标，请使用空军基地视图中的攻击按钮。"
         )
         self.vbox.addWidget(self.tip)
 
@@ -429,16 +430,16 @@ class QPackagePanel(QGroupBox):
         self.button_row = QHBoxLayout()
         self.vbox.addLayout(self.button_row)
 
-        self.edit_button = QPushButton("Edit")
+        self.edit_button = QPushButton(t("Edit"))
         self.edit_button.clicked.connect(self.on_edit)
         self.button_row.addWidget(self.edit_button)
 
-        self.clone_button = QPushButton("Clone")
+        self.clone_button = QPushButton(t("Clone"))
         self.clone_button.setProperty("style", "btn-success")
         self.clone_button.clicked.connect(self.on_clone)
         self.button_row.addWidget(self.clone_button)
 
-        self.delete_button = QPushButton("Cancel/abort")
+        self.delete_button = QPushButton(t("Cancel/abort"))
         self.delete_button.setProperty("style", "btn-danger")
         self.delete_button.clicked.connect(self.on_delete)
         self.button_row.addWidget(self.delete_button)
@@ -521,10 +522,10 @@ class QAirTaskingOrderPanel(QSplitter):
         self.red_ato_checkbox = QCheckBox()
         self.red_ato_checkbox.toggled.connect(self.on_ato_changed)
         self.red_ato_labeled = QLabeledWidget(
-            "Show/Plan OPFOR's ATO: ", self.red_ato_checkbox
+            t("Show/Plan OPFOR's ATO: "), self.red_ato_checkbox
         )
 
-        self.ato_group_box = QGroupBox("ATO")
+        self.ato_group_box = QGroupBox(t("ATO"))
         self.ato_group_box.setLayout(self.red_ato_labeled)
         self.addWidget(self.ato_group_box)
 
@@ -534,35 +535,6 @@ class QAirTaskingOrderPanel(QSplitter):
 
         self.flight_panel = QFlightPanel(game_model)
         self.addWidget(self.flight_panel)
-
-    def select_flight_on_map(self, flight: Flight) -> None:
-        """Selects the package and flight owning the given flight.
-
-        Triggered when the player clicks a flight's route line on the web map.
-        """
-        # Make sure the panel is showing the ATO that owns this flight.
-        show_opfor = not flight.blue.is_blue
-        if self.red_ato_checkbox.isChecked() != show_opfor:
-            self.red_ato_checkbox.setChecked(show_opfor)
-
-        packages = list(self.ato_model.ato.packages)
-        if flight.package not in packages:
-            return
-        package_row = packages.index(flight.package)
-        self.package_panel.package_list.selectionModel().setCurrentIndex(
-            self.ato_model.index(package_row, 0),
-            QItemSelectionModel.SelectionFlag.ClearAndSelect,
-        )
-
-        # Selecting the package synchronously triggers on_package_change, which
-        # sets the flight panel's package model. Now select the flight row.
-        if flight not in flight.package.flights:
-            return
-        flight_row = flight.package.flights.index(flight)
-        self.flight_panel.flight_list.selectionModel().setCurrentIndex(
-            self.flight_panel.flight_list.model().index(flight_row, 0),
-            QItemSelectionModel.SelectionFlag.ClearAndSelect,
-        )
 
     def on_package_change(self) -> None:
         """Sets the newly selected flight for display in the bottom panel."""

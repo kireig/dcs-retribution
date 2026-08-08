@@ -28,6 +28,7 @@ from game.theater import NavalControlPoint, Player
 from game.theater.missiontarget import MissionTarget
 from game.transfers import PendingTransfers, TransferOrder
 from qt_ui.simcontroller import SimController
+from qt_ui.localization import t
 from qt_ui.uiconstants import AIRCRAFT_ICONS
 
 
@@ -145,7 +146,12 @@ class PackageModel(QAbstractListModel):
         """Returns the text that should be displayed for the flight."""
         origin = flight.departure.name
         startup = flight.flight_plan.startup_time()
-        return f"{flight} from {origin} at {startup}"
+        task = t(str(flight.flight_type))
+        start_type = t(flight.start_type.value)
+        flight_text = f"[{task}] {flight.count} x {flight.unit_type} - {start_type}"
+        if flight.custom_name:
+            flight_text = f"{flight.custom_name} - {flight_text}"
+        return f"{flight_text} {t('from')} {origin} {t('at')} {startup}"
 
     @staticmethod
     def icon_for_flight(flight: Flight) -> Optional[QIcon]:
@@ -262,7 +268,7 @@ class AtoModel(QAbstractListModel):
             return None
         package = self.ato.packages[index.row()]
         if role == Qt.ItemDataRole.DisplayRole:
-            return f"{package.package_description} {package.target.name}"
+            return f"{t(package.package_description)} {package.target.name}"
         elif role == AtoModel.PackageRole:
             return package
         return None
@@ -479,14 +485,12 @@ class SquadronModel(QAbstractListModel):
 
     PilotRole = Qt.ItemDataRole.UserRole
 
-    def __init__(self, squadron: Squadron, pilot_filter: str = "all") -> None:
+    def __init__(self, squadron: Squadron) -> None:
         super().__init__()
         self.squadron = squadron
-        #: Which pilots this model exposes: "all", "living", or "dead".
-        self.pilot_filter = pilot_filter
 
     def rowCount(self, parent: QModelIndex = QModelIndex()) -> int:
-        return len(self._filtered_pilots())
+        return self.squadron.number_of_pilots_including_inactive
 
     def data(self, index: QModelIndex, role: int = Qt.ItemDataRole.DisplayRole) -> Any:
         if not index.isValid():
@@ -510,22 +514,9 @@ class SquadronModel(QAbstractListModel):
         """Returns the icon that should be displayed for the pilot."""
         return None
 
-    def _filtered_pilots(self) -> list[Pilot]:
-        """Roster subset this model exposes, preserving roster order.
-
-        "living" excludes dead pilots, "dead" keeps only them, "all" lists
-        everyone with living pilots first (stable within each group).
-        """
-        roster = self.squadron.current_roster
-        if self.pilot_filter == "living":
-            return [p for p in roster if p.alive]
-        if self.pilot_filter == "dead":
-            return [p for p in roster if not p.alive]
-        return sorted(roster, key=lambda p: not p.alive)
-
     def pilot_at_index(self, index: QModelIndex) -> Pilot:
         """Returns the pilot located at the given index."""
-        return self._filtered_pilots()[index.row()]
+        return self.squadron.pilot_at_index(index.row())
 
     def toggle_ai_state(self, index: QModelIndex) -> None:
         pilot = self.pilot_at_index(index)

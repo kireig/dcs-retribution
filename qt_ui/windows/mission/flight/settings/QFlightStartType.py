@@ -9,6 +9,7 @@ from PySide6.QtWidgets import (
 from game.ato.flight import Flight
 from game.ato.starttype import StartType
 from game.theater import OffMapSpawn
+from qt_ui.localization import t
 from qt_ui.models import PackageModel
 
 
@@ -20,12 +21,12 @@ class QFlightStartType(QGroupBox):
 
         self.layout = QVBoxLayout()
         self.main_row = QHBoxLayout()
-        self.start_type_label = QLabel("Start type:")
+        self.start_type_label = QLabel(t("Start type:"))
         self.start_type = QComboBox()
 
         for start_type in StartType:
-            self.start_type.addItem(start_type.value, start_type)
-        self.start_type.setCurrentText(flight.start_type.value)
+            self.start_type.addItem(t(start_type.value), start_type)
+        self.start_type.setCurrentIndex(self.start_type.findData(flight.start_type))
 
         if isinstance(self.flight.departure, OffMapSpawn):
             self.start_type.setEnabled(False)
@@ -37,8 +38,10 @@ class QFlightStartType(QGroupBox):
         self.layout.addLayout(self.main_row)
         self.layout.addWidget(
             QLabel(
-                "Any option other than Cold will make this flight non-targetable "
-                + "by OCA/Aircraft missions. This will affect game balance."
+                t(
+                    "Any option other than Cold will make this flight non-targetable "
+                    + "by OCA/Aircraft missions. This will affect game balance."
+                )
             )
         )
         self.setLayout(self.layout)
@@ -60,7 +63,9 @@ class QFlightStartType(QGroupBox):
                 self.flight.coalition.game.settings.default_start_type
             )
 
-        self.start_type.setCurrentText(self.flight.start_type.value)
+        index = self.start_type.findData(self.flight.start_type)
+        if index >= 0:
+            self.start_type.setCurrentIndex(index)
 
         self.package_model.update_tot()
 

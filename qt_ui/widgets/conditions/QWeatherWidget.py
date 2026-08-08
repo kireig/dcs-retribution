@@ -6,6 +6,7 @@ from game.timeofday import TimeOfDay
 from game.utils import mps
 from game.weather.conditions import Conditions
 from qt_ui import uiconstants as CONST
+from qt_ui.localization import t, translate_html
 
 
 class QWeatherWidget(QGroupBox):
@@ -61,9 +62,9 @@ class QWeatherWidget(QGroupBox):
 
         windsLayout.addWidget(self.makeIcon(CONST.ICONS["Weather_winds"]), 0, 0, 3, 1)
 
-        windsLayout.addWidget(self.makeLabel("At GL"), 0, 1)
-        windsLayout.addWidget(self.makeLabel("At FL08"), 1, 1)
-        windsLayout.addWidget(self.makeLabel("At FL26"), 2, 1)
+        windsLayout.addWidget(self.makeLabel(t("At GL")), 0, 1)
+        windsLayout.addWidget(self.makeLabel(t("At FL08")), 1, 1)
+        windsLayout.addWidget(self.makeLabel(t("At FL26")), 2, 1)
 
         self.windGLSpeedLabel = self.makeLabel("0kts")
         self.windGLDirLabel = self.makeLabel("0º")
@@ -134,12 +135,12 @@ class QWeatherWidget(QGroupBox):
         self.windFL26DirLabel.setText(f"{windFL26Dir}º")
 
     def update_forecast_from_preset(self, preset: CloudPreset) -> None:
-        self.forecastFog.setText("No fog")
+        self.forecastFog.setText(t("No fog"))
         if "Rain" in preset.name:
-            self.forecastRain.setText("Rain")
+            self.forecastRain.setText(t("Rain"))
             self.update_forecast_icons("rain")
         else:
-            self.forecastRain.setText("No rain")
+            self.forecastRain.setText(t("No rain"))
             self.update_forecast_icons("partly-cloudy")
 
         # We get a description like the following for the cloud preset.
@@ -148,7 +149,9 @@ class QWeatherWidget(QGroupBox):
         #
         # The second line is probably interesting but doesn't fit into the widget
         # currently, so for now just extract the first line.
-        self.forecastClouds.setText(preset.description.splitlines()[0].split("##")[1])
+        self.forecastClouds.setText(
+            translate_html(preset.description.splitlines()[0].split("##")[1])
+        )
 
     def update_forecast(self):
         """Updates the Forecast Text and icon with the current conditions wind info."""
@@ -167,32 +170,32 @@ class QWeatherWidget(QGroupBox):
             precipitation = self.conditions.weather.clouds.precipitation
 
         if not cloud_density:
-            self.forecastClouds.setText("Clear")
+            self.forecastClouds.setText(t("Clear"))
             weather_type = "clear"
         elif cloud_density < 3:
-            self.forecastClouds.setText("Partly Cloudy")
+            self.forecastClouds.setText(t("Partly Cloudy"))
             weather_type = "partly-cloudy"
         elif cloud_density < 5:
-            self.forecastClouds.setText("Mostly Cloudy")
+            self.forecastClouds.setText(t("Mostly Cloudy"))
             weather_type = "partly-cloudy"
         else:
-            self.forecastClouds.setText("Totally Cloudy")
+            self.forecastClouds.setText(t("Totally Cloudy"))
             weather_type = "partly-cloudy"
 
         if precipitation == PydcsWeather.Preceptions.Rain:
-            self.forecastRain.setText("Rain")
+            self.forecastRain.setText(t("Rain"))
             weather_type = "rain"
         elif precipitation == PydcsWeather.Preceptions.Thunderstorm:
-            self.forecastRain.setText("Thunderstorm")
+            self.forecastRain.setText(t("Thunderstorm"))
             weather_type = "thunderstorm"
         else:
-            self.forecastRain.setText("No rain")
+            self.forecastRain.setText(t("No rain"))
 
         if not self.conditions.weather.fog is not None:
-            self.forecastFog.setText("No fog")
+            self.forecastFog.setText(t("No fog"))
         else:
             visibility = round(self.conditions.weather.fog.visibility.nautical_miles, 1)
-            self.forecastFog.setText(f"Fog vis: {visibility}nm")
+            self.forecastFog.setText(f"{t('Fog vis: ')}{visibility}nm")
             if cloud_density > 1:
                 weather_type = "cloudy-fog"
             else:

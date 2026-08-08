@@ -45,13 +45,14 @@ from qt_ui.widgets.QLabeledWidget import QLabeledWidget
 from qt_ui.widgets.spinsliders import FloatSpinSlider, TimeInputs
 from qt_ui.windows.GameUpdateSignal import GameUpdateSignal
 from qt_ui.windows.settings.plugins import PluginOptionsPage, PluginsPage
+from qt_ui.localization import t, translate_setting_text
 
 
 class CheatSettingsBox(QGroupBox):
     def __init__(
         self, sc: SettingsContainer, apply_settings: Callable[[], None]
     ) -> None:
-        super().__init__("Cheat Settings")
+        super().__init__(t("Cheat Settings"))
         self.main_layout = QVBoxLayout()
         self.setLayout(self.main_layout)
 
@@ -60,7 +61,7 @@ class CheatSettingsBox(QGroupBox):
         self.frontline_cheat_checkbox.setChecked(sc.settings.enable_frontline_cheats)
         self.frontline_cheat_checkbox.toggled.connect(apply_settings)
         self.frontline_cheat = QLabeledWidget(
-            "Enable Frontline Cheats:", self.frontline_cheat_checkbox
+            t("Enable Frontline Cheats:"), self.frontline_cheat_checkbox
         )
         self.main_layout.addLayout(self.frontline_cheat)
 
@@ -71,7 +72,7 @@ class CheatSettingsBox(QGroupBox):
         )
         self.base_capture_cheat_checkbox.toggled.connect(apply_settings)
         self.base_capture_cheat = QLabeledWidget(
-            "Enable Base Capture Cheat:", self.base_capture_cheat_checkbox
+            t("Enable Base Capture Cheat:"), self.base_capture_cheat_checkbox
         )
         self.main_layout.addLayout(self.base_capture_cheat)
 
@@ -83,7 +84,7 @@ class CheatSettingsBox(QGroupBox):
         self.base_runway_state_cheat_checkbox.toggled.connect(apply_settings)
         self.main_layout.addLayout(
             QLabeledWidget(
-                "Enable Runway State Cheat:", self.base_runway_state_cheat_checkbox
+                t("Enable Runway State Cheat:"), self.base_runway_state_cheat_checkbox
             )
         )
 
@@ -92,7 +93,7 @@ class CheatSettingsBox(QGroupBox):
         self.transfer_cheat_checkbox.setChecked(sc.settings.enable_transfer_cheat)
         self.transfer_cheat_checkbox.toggled.connect(apply_settings)
         self.transfer_cheat = QLabeledWidget(
-            "Enable Instant Squadron Transfer Cheat:", self.transfer_cheat_checkbox
+            t("Enable Instant Squadron Transfer Cheat:"), self.transfer_cheat_checkbox
         )
         self.main_layout.addLayout(self.transfer_cheat)
 
@@ -103,7 +104,7 @@ class CheatSettingsBox(QGroupBox):
         )
         self.air_wing_adjustments_checkbox.toggled.connect(apply_settings)
         self.air_wing_cheat = QLabeledWidget(
-            "Enable Air Wing adjustments:", self.air_wing_adjustments_checkbox
+            t("Enable Air Wing adjustments:"), self.air_wing_adjustments_checkbox
         )
         self.main_layout.addLayout(self.air_wing_cheat)
 
@@ -112,7 +113,7 @@ class CheatSettingsBox(QGroupBox):
         self.opfor_buysell_checkbox.setChecked(sc.settings.enable_enemy_buy_sell)
         self.opfor_buysell_checkbox.toggled.connect(apply_settings)
         self.redfor_buysell_cheat = QLabeledWidget(
-            "Enable OPFOR Buy/Sell actions Cheat:", self.opfor_buysell_checkbox
+            t("Enable OPFOR Buy/Sell actions Cheat:"), self.opfor_buysell_checkbox
         )
         self.main_layout.addLayout(self.redfor_buysell_cheat)
 
@@ -177,14 +178,16 @@ class AutoSettingsLayout(QGridLayout):
                 raise TypeError(f"Unhandled option type: {description}")
 
     def add_label(self, row: int, description: OptionDescription) -> None:
-        wrapped_title = "<br />".join(textwrap.wrap(description.text, width=55))
+        translated_title = translate_setting_text(description.text)
+        wrapped_title = "<br />".join(textwrap.wrap(translated_title, width=55))
         text = f"<strong>{wrapped_title}</strong>"
         if description.detail is not None:
-            wrapped = "<br />".join(textwrap.wrap(description.detail, width=55))
+            translated_detail = translate_setting_text(description.detail)
+            wrapped = "<br />".join(textwrap.wrap(translated_detail, width=55))
             text += f"<br />{wrapped}"
         label = QLabel(text)
         if description.tooltip is not None:
-            label.setToolTip(description.tooltip)
+            label.setToolTip(translate_setting_text(description.tooltip))
         label.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
         self.addWidget(label, row, 0)
 
@@ -212,9 +215,11 @@ class AutoSettingsLayout(QGridLayout):
             self.sc.settings.__dict__[name] = combobox.itemData(index)
 
         for text, value in description.choices.items():
-            combobox.addItem(text, value)
+            combobox.addItem(translate_setting_text(text), value)
         combobox.setCurrentText(
-            description.text_for_value(self.sc.settings.__dict__[name])
+            translate_setting_text(
+                description.text_for_value(self.sc.settings.__dict__[name])
+            )
         )
         combobox.currentIndexChanged.connect(on_changed)
         self.addWidget(combobox, row, 1, Qt.AlignmentFlag.AlignRight)
@@ -299,7 +304,7 @@ class AutoSettingsGroup(QGroupBox):
         sc: SettingsContainer,
         write_full_settings: Callable[[], None],
     ) -> None:
-        super().__init__(section)
+        super().__init__(translate_setting_text(section))
         self.layout = AutoSettingsLayout(page, section, sc, write_full_settings)
         self.setLayout(self.layout)
 
@@ -351,7 +356,7 @@ class QSettingsWindow(QDialog):
         self.setLayout(QSettingsWidget(game.settings, game).layout)
 
         self.setModal(True)
-        self.setWindowTitle("Settings")
+        self.setWindowTitle(t("Settings"))
         self.setWindowIcon(CONST.ICONS["Settings"])
         self.setMinimumSize(840, 480)
 
@@ -397,7 +402,7 @@ class QSettingsWidget(QtWidgets.QWizardPage, SettingsContainer):
         self.categoryList.setIconSize(QSize(32, 32))
 
         for name, page in self.pages.items():
-            page_item = QStandardItem(name)
+            page_item = QStandardItem(translate_setting_text(name))
             if name in CONST.ICONS:
                 page_item.setIcon(CONST.ICONS[name])
             else:
@@ -411,21 +416,21 @@ class QSettingsWidget(QtWidgets.QWizardPage, SettingsContainer):
             self.right_layout.addWidget(scroll)
 
         self.initCheatLayout()
-        cheat = QStandardItem("Cheat Menu")
+        cheat = QStandardItem(t("Cheat Menu"))
         cheat.setIcon(CONST.ICONS["Cheat"])
         cheat.setEditable(False)
         cheat.setSelectable(True)
         self.categoryModel.appendRow(cheat)
         self.right_layout.addWidget(self.cheatPage)
 
-        plugins = QStandardItem("LUA Plugins")
+        plugins = QStandardItem(t("LUA Plugins"))
         plugins.setIcon(CONST.ICONS["Plugins"])
         plugins.setEditable(False)
         plugins.setSelectable(True)
         self.categoryModel.appendRow(plugins)
         self.right_layout.addWidget(self.pluginsPage)
 
-        pluginsOptions = QStandardItem("LUA Plugins Options")
+        pluginsOptions = QStandardItem(t("LUA Plugins Options"))
         pluginsOptions.setIcon(CONST.ICONS["PluginsOptions"])
         pluginsOptions.setEditable(False)
         pluginsOptions.setSelectable(True)

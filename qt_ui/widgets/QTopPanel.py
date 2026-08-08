@@ -16,9 +16,9 @@ from game.ato.flightstate import Uninitialized
 from game.ato.package import Package
 from game.ato.traveltime import TotEstimator
 from game.profiling import logged_duration
-from game.settings.settings import FastForwardStopCondition
 from game.utils import meters
 from qt_ui.models import GameModel
+from qt_ui.localization import t
 from qt_ui.simcontroller import SimController
 from qt_ui.uiflags import UiFlags
 from qt_ui.widgets.QBudgetBox import QBudgetBox
@@ -47,9 +47,9 @@ class QTopPanel(QFrame):
         self.conditionsWidget = QConditionsWidget(sim_controller)
         self.budgetBox = QBudgetBox(self.game)
 
-        pass_turn_text = "Pass Turn"
+        pass_turn_text = t("Pass Turn")
         if not self.game or self.game.turn == 0:
-            pass_turn_text = "Begin Campaign"
+            pass_turn_text = t("Begin Campaign")
         self.passTurnButton = QPushButton(pass_turn_text)
         self.passTurnButton.setIcon(CONST.ICONS["PassTurn"])
         self.passTurnButton.setProperty("style", "btn-primary")
@@ -57,7 +57,7 @@ class QTopPanel(QFrame):
         if not self.game:
             self.passTurnButton.setEnabled(False)
 
-        self.proceedButton = QPushButton("Take off")
+        self.proceedButton = QPushButton(t("Take off"))
         self.proceedButton.setIcon(CONST.ICONS["Proceed"])
         self.proceedButton.setProperty("style", "start-button")
         self.proceedButton.clicked.connect(self.launch_mission)
@@ -66,19 +66,19 @@ class QTopPanel(QFrame):
 
         self.factionsInfos = QFactionsInfos(self.game)
 
-        self.air_wing = QPushButton("Air Wing")
+        self.air_wing = QPushButton(t("Air Wing"))
         self.air_wing.setDisabled(True)
         self.air_wing.setProperty("style", "btn-primary")
         self.air_wing.clicked.connect(self.open_air_wing)
 
-        self.transfers = QPushButton("Transfers")
+        self.transfers = QPushButton(t("Transfers"))
         self.transfers.setDisabled(True)
         self.transfers.setProperty("style", "btn-primary")
         self.transfers.clicked.connect(self.open_transfers)
 
         self.intel_box = QIntelBox(self.game)
 
-        self.buttonBox = QGroupBox("Misc")
+        self.buttonBox = QGroupBox(t("Misc"))
         self.buttonBoxLayout = QHBoxLayout()
         self.buttonBoxLayout.addWidget(self.air_wing)
         self.buttonBoxLayout.addWidget(self.transfers)
@@ -86,7 +86,7 @@ class QTopPanel(QFrame):
 
         self.simSpeedControls = SimSpeedControls(sim_controller)
 
-        self.proceedBox = QGroupBox("Proceed")
+        self.proceedBox = QGroupBox(t("Proceed"))
         self.proceedBoxLayout = QHBoxLayout()
         if ui_flags.show_sim_speed_controls:
             self.proceedBoxLayout.addLayout(self.simSpeedControls)
@@ -136,7 +136,9 @@ class QTopPanel(QFrame):
         if game.conditions.weather.clouds:
             base_m = game.conditions.weather.clouds.base
             base_ft = int(meters(base_m).feet)
-            self.conditionsWidget.setToolTip(f"Cloud Base: {base_m}m / {base_ft}ft")
+            self.conditionsWidget.setToolTip(
+                f"{t('Cloud Base')}: {base_m}m / {base_ft}ft"
+            )
         else:
             self.conditionsWidget.setToolTip("")
 
@@ -147,9 +149,9 @@ class QTopPanel(QFrame):
         self.setControls(True)
 
         if game.turn > 0:
-            self.passTurnButton.setText("Pass Turn")
+            self.passTurnButton.setText(t("Pass Turn"))
         elif game.turn == 0:
-            self.passTurnButton.setText("Begin Campaign")
+            self.passTurnButton.setText(t("Begin Campaign"))
             self.proceedButton.setEnabled(False)
             self.simSpeedControls.setEnabled(False)
         else:
@@ -191,6 +193,13 @@ class QTopPanel(QFrame):
         for package in packages:
             estimator = TotEstimator(package)
             package.time_over_target = estimator.earliest_tot()
+
+    def ato_has_clients(self) -> bool:
+        for package in self.game.blue.ato.packages:
+            for flight in package.flights:
+                if flight.client_count > 0:
+                    return True
+        return False
 
     def confirm_no_client_launch(self) -> bool:
         result = QMessageBox.question(
@@ -288,7 +297,7 @@ class QTopPanel(QFrame):
 
     def launch_mission(self):
         """Finishes planning and waits for mission completion."""
-        if not self.game.ato_has_clients() and not self.confirm_no_client_launch():
+        if not self.ato_has_clients() and not self.confirm_no_client_launch():
             return
 
         if self.check_no_missing_pilots():
@@ -301,10 +310,9 @@ class QTopPanel(QFrame):
             if not self.confirm_negative_start_time(negative_starts):
                 return
 
-        if self.game.settings.fast_forward_stop_condition not in [
-            FastForwardStopCondition.DISABLED,
-            FastForwardStopCondition.MANUAL,
-        ]:
+        if self.game.settings.fast_forward_to_first_contact:
+            if not self.check_for_contact():
+                return
             with logged_duration("Simulating to first contact"):
                 self.sim_controller.run_to_first_contact()
         self.sim_controller.generate_miz(

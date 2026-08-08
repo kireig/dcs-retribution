@@ -1,3 +1,4 @@
+from PySide6.QtCore import Qt
 from PySide6.QtGui import QStandardItem, QStandardItemModel
 
 from game import Game
@@ -35,12 +36,7 @@ class QPredefinedWaypointSelectionComboBox(QFilteredComboBox):
         self.find_possible_waypoints()
 
     def get_selected_waypoints(self, include_all_from_same_location=False):
-        n = self.currentText()
-        first_waypoint = None
-        for w in self.wpts:
-            if w.pretty_name == n:
-                first_waypoint = w
-                break
+        first_waypoint = self.currentData(Qt.ItemDataRole.UserRole)
         if first_waypoint is None:
             return []
         waypoints = [first_waypoint]
@@ -61,6 +57,8 @@ class QPredefinedWaypointSelectionComboBox(QFilteredComboBox):
 
         def add_model_item(i, model, name, wpt):
             item = QStandardItem(name)
+            # Keep the original waypoint object separate from its visible label.
+            item.setData(wpt, Qt.ItemDataRole.UserRole)
             model.setItem(i, 0, item)
             self.wpts.append(wpt)
             return i + 1
@@ -76,8 +74,8 @@ class QPredefinedWaypointSelectionComboBox(QFilteredComboBox):
                 )
 
                 wpt.alt_type = "RADIO"
-                wpt.pretty_name = wpt.name
-                wpt.description = "Frontline"
+                wpt.pretty_name = f"前线：{front_line.name}（{wptname}）"
+                wpt.description = "前线（Frontline）"
                 i = add_model_item(i, model, wpt.pretty_name, wpt)
 
         for tgo in self.game.theater.ground_objects:
@@ -90,14 +88,14 @@ class QPredefinedWaypointSelectionComboBox(QFilteredComboBox):
                     Distance.from_meters(0),
                 )
                 wpt.alt_type = "RADIO"
-                wpt.pretty_name = wptname
+                wpt.pretty_name = f"目标：[{tgo.obj_name}] {target.name} #{target_idx}（{wptname}）"
                 wpt.targets.append(target)
                 wpt.obj_name = tgo.obj_name
                 wpt.waypoint_type = FlightWaypointType.CUSTOM
                 if tgo.is_friendly(to_player=Player.BLUE):
-                    wpt.description = f"Friendly unit: {target.name}"
+                    wpt.description = f"友方单位：{target.name}（Friendly unit: {target.name}）"
                 else:
-                    wpt.description = f"Enemy unit: {target.name}"
+                    wpt.description = f"敌方单位：{target.name}（Enemy unit: {target.name}）"
                     wpt.waypoint_type = FlightWaypointType.TARGET_POINT
                 i = add_model_item(i, model, wpt.pretty_name, wpt)
 
@@ -115,17 +113,19 @@ class QPredefinedWaypointSelectionComboBox(QFilteredComboBox):
                     wpt.alt_type = "RADIO"
                     if cp.captured.is_blue:
                         wpt.description = (
-                            "Position of " + cp.name + " [Friendly Airbase]"
+                            "位置：" + cp.name + "（友方空军基地 / Friendly Airbase）"
                         )
                     else:
-                        wpt.description = "Position of " + cp.name + " [Enemy Airbase]"
+                        wpt.description = (
+                            "位置：" + cp.name + "（敌方空军基地 / Enemy Airbase）"
+                        )
 
                     if cp.cptype == ControlPointType.AIRCRAFT_CARRIER_GROUP:
-                        wpt.pretty_name = cp.name + " (Aircraft Carrier Group)"
+                        wpt.pretty_name = cp.name + "（航空母舰编队 / Aircraft Carrier Group）"
                     elif cp.cptype == ControlPointType.LHA_GROUP:
-                        wpt.pretty_name = cp.name + " (LHA Group)"
+                        wpt.pretty_name = cp.name + "（两栖攻击舰编队 / LHA Group）"
                     else:
-                        wpt.pretty_name = cp.name + " (Airbase)"
+                        wpt.pretty_name = cp.name + "（空军基地 / Airbase）"
 
                     i = add_model_item(i, model, wpt.pretty_name, wpt)
 

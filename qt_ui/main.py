@@ -2,10 +2,16 @@ import argparse
 import logging
 import ntpath
 import sys
-import tempfile
 from datetime import datetime
 from pathlib import Path
 from typing import Optional
+
+# When this file is launched directly (for example, ``python .\qt_ui\main.py``),
+# Python uses ``qt_ui`` as the first import directory. Add the repository root so
+# top-level packages such as ``game`` can be imported reliably.
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 
 import yaml
 from PySide6 import QtWidgets
@@ -34,13 +40,14 @@ from qt_ui import (
     uiconstants,
 )
 from qt_ui.uiflags import UiFlags
+from qt_ui.localization import install_chinese_translator, t, translate_html
 from qt_ui.windows.GameUpdateSignal import GameUpdateSignal
 from qt_ui.windows.QLiberationWindow import QLiberationWindow
 from qt_ui.windows.preferences.QLiberationFirstStartWindow import (
     QLiberationFirstStartWindow,
 )
 
-THIS_DIR = Path(__file__).parent
+THIS_DIR = Path(__file__).resolve().parent
 
 
 def inject_custom_payloads(user_path: Path) -> None:
@@ -73,6 +80,7 @@ def run_ui(game: Optional[Game], ui_flags: UiFlags) -> None:
     )
 
     app = QApplication(sys.argv)
+    install_chinese_translator(app)
 
     # init the theme and load the stylesheet based on the theme index
     liberation_theme.init()
@@ -114,23 +122,25 @@ def run_ui(game: Optional[Game], ui_flags: UiFlags) -> None:
             "DCS Installation directory is empty. MissionScripting file will not be replaced!"
         )
         if not liberation_install.ignore_empty_install_directory():
-            ignore_checkbox = QCheckBox("Do not show again")
+            ignore_checkbox = QCheckBox(t("Do not show again"))
             ignore_checkbox.stateChanged.connect(set_ignore_empty_install_directory)
             message_box = QtWidgets.QMessageBox(parent=splash)
             message_box.setIcon(QtWidgets.QMessageBox.Icon.Warning)
-            message_box.setWindowTitle("No DCS installation directory.")
+            message_box.setWindowTitle(t("No DCS installation directory."))
             message_box.setText(
-                "The DCS Installation directory is not set correctly. "
-                "This will prevent DCS Retribution from working properly, as the MissionScripting "
-                "file will not be modified."
-                "<br/><br/>To solve this problem, you can set the Installation directory "
-                "within the preferences menu. You can also manually edit or replace the "
-                "following file:"
-                "<br/><br/><strong>&lt;dcs_installation_directory&gt;/Scripts/MissionScripting.lua</strong>"
-                "<br/><br/>The easiest way to do it is to replace the original file with the file in dcs-retribution "
-                "distribution (&lt;dcs_retribution_installation&gt;/resources/scripts/MissionScripting.lua)."
-                "<br/><br/>You can find more information on how to manually change this file in the Retribution Wiki "
-                "(Page: Dedicated Server Guide) on GitHub.</p>"
+                translate_html(
+                    "The DCS Installation directory is not set correctly. "
+                    "This will prevent DCS Retribution from working properly, as the MissionScripting "
+                    "file will not be modified."
+                    "<br/><br/>To solve this problem, you can set the Installation directory "
+                    "within the preferences menu. You can also manually edit or replace the "
+                    "following file:"
+                    "<br/><br/><strong>&lt;dcs_installation_directory&gt;/Scripts/MissionScripting.lua</strong>"
+                    "<br/><br/>The easiest way to do it is to replace the original file with the file in dcs-retribution "
+                    "distribution (&lt;dcs_retribution_installation&gt;/resources/scripts/MissionScripting.lua)."
+                    "<br/><br/>You can find more information on how to manually change this file in the Retribution Wiki "
+                    "(Page: Dedicated Server Guide) on GitHub.</p>"
+                )
             )
             message_box.setDefaultButton(QtWidgets.QMessageBox.StandardButton.Ok)
             message_box.setCheckBox(ignore_checkbox)
@@ -141,10 +151,12 @@ def run_ui(game: Optional[Game], ui_flags: UiFlags) -> None:
     except Exception as e:
         logging.error(e)
         error_dialog = QtWidgets.QErrorMessage()
-        error_dialog.setWindowTitle("Wrong DCS installation directory.")
+        error_dialog.setWindowTitle(t("Wrong DCS installation directory."))
         error_dialog.showMessage(
-            "Unable to modify Mission Scripting file. Possible issues with rights. "
-            "Try running as admin, or please perform the modification of the MissionScripting file manually."
+            translate_html(
+                "Unable to modify Mission Scripting file. Possible issues with rights. "
+                "Try running as admin, or please perform the modification of the MissionScripting file manually."
+            )
         )
         error_dialog.exec()
 
@@ -344,7 +356,6 @@ def create_game(
             sk_60=False,
             su15_flagon=False,
             su30_flanker_h=False,
-            su35s_flanker_m=False,
             su57_felon=False,
             coldwarassets=False,
             frenchpack=False,
@@ -411,47 +422,8 @@ def dump_task_priorities() -> None:
         yaml.dump(data, output, sort_keys=False, allow_unicode=True)
 
 
-_single_instance_lock = None  # held lock-file handle; the OS frees it on exit
-
-
-def _acquire_single_instance_lock() -> bool:
-    """Become the only running instance; return False if another one holds the lock.
-
-    Uses an OS advisory lock on a temp file that the OS releases automatically when
-    this process exits, even on a crash. Without it, relaunching the executable
-    starts a second process that cannot bind the already-used web-server port, hangs
-    without ever showing a window, and is left orphaned when the first window closes.
-    """
-    global _single_instance_lock
-    lock_path = Path(tempfile.gettempdir()) / "dcs_retribution.lock"
-    try:
-        handle = open(lock_path, "w")
-    except OSError:
-        return True  # never block startup on a lock-file problem
-    try:
-        if sys.platform == "win32":
-            import msvcrt
-
-            msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
-        else:
-            import fcntl
-
-            fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
-    except OSError:
-        handle.close()
-        return False
-    _single_instance_lock = handle  # keep open for the lifetime of the process
-    return True
-
-
 def main():
     logging_config.init_logging(VERSION)
-
-    if not _acquire_single_instance_lock():
-        logging.warning(
-            "DCS Retribution is already running; exiting this duplicate instance."
-        )
-        sys.exit(0)
 
     logging.debug("Python version %s", sys.version)
 

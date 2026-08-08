@@ -15,7 +15,7 @@ class QLiberationFirstStartWindow(QDialog):
         super(QLiberationFirstStartWindow, self).__init__()
 
         self.setModal(True)
-        self.setWindowTitle("First start configuration")
+        self.setWindowTitle("首次启动配置")
         self.setMinimumSize(500, 200)
         self.setWindowIcon(QIcon("./resources/icon.png"))
         self.setWindowFlags(
@@ -27,53 +27,50 @@ class QLiberationFirstStartWindow(QDialog):
         self.preferences = QLiberationPreferences()
 
         WARN_TEXT = """
-        <strong>Welcome to DCS Retribution !</strong>
-        <br/><br>
-        <strong>Please take 30 seconds to read this :</strong>
-        
-        <p>DCS Retribution will modify this file in your DCS installation directory :</p>
-        <br/>
-        <strong>&lt;dcs_installation_directory&gt;/Scripts/MissionScripting.lua</strong><br/> 
-        
-        <p>
-        This will disable some security limits of the DCS World Lua scripting environment, in order to allow communication between DCS World and DCS Retribution.
-        However, the modification of this file could potentially grant access to your filesystem to malicious DCS mission files.
-        </p>
-        
-        <p>So, you should not join untrusted servers or open untrusted mission files within DCS world while DCS Retribution is running.</p>
-        
-        <p>
-        DCS Retribution will restore your original MissionScripting file when it closes.        
-        </p>
-        
-        <p>
-        However, should DCS Retribution encounter an unexpected crash (which should not happen), the MissionScripting file might not be restored.
-        If that occurs, you can use the backup file saved in the DCS Retribution directory there :
-        </p>
-        
-        <br/>
-        <strong>./resources/scripts/MissionScripting.original.lua</strong><br/>
-        
-        <p>Then copy it to your DCS installation directory to replace this file :</p>
-        
+        <strong>欢迎使用 DCS Retribution！</strong>
+        <br/><br/>
+        <strong>请花 30 秒阅读以下说明：</strong>
+
+        <p>DCS Retribution 将修改 DCS 安装目录中的以下文件：</p>
         <br/>
         <strong>&lt;dcs_installation_directory&gt;/Scripts/MissionScripting.lua</strong><br/>
-        
-        <p>As you click on the button below, the file will be replaced in your DCS installation directory.</p>
-        
-        <br/>
-        <p>If you leave the DCS Installation Directory empty, DCS Retribution can not automatically replace the MissionScripting.lua and will therefore not work correctly!
-        In this case, you need to edit the file yourself. The easiest way to do it is to replace the original file with the file in dcs-retribution distribution (&lt;dcs_retribution_installation&gt;/resources/scripts/MissionScripting.lua).
-        <br/><br/>You can find more information on how to manually change this file in the Retribution Wiki (Page: Dedicated Server Guide) on GitHub.</p>
 
-        
+        <p>
+        这会解除 DCS World Lua 脚本环境的一些安全限制，以便 DCS World 与 DCS Retribution 通信。
+        但是，这个文件被修改后，恶意任务文件可能获得访问本机文件系统的权限。
+        </p>
+
+        <p>因此，在 DCS Retribution 运行期间，请不要加入不可信的服务器，也不要打开不可信的任务文件。</p>
+
+        <p>DCS Retribution 关闭时会恢复原始的 MissionScripting 文件。</p>
+
+        <p>
+        如果 DCS Retribution 意外崩溃，原始文件可能无法自动恢复。
+        此时可以使用 DCS Retribution 目录中的备份文件：
+        </p>
+
+        <br/>
+        <strong>./resources/scripts/MissionScripting.original.lua</strong><br/>
+
+        <p>将它复制到 DCS 安装目录，以替换当前文件：</p>
+
+        <br/>
+        <strong>&lt;dcs_installation_directory&gt;/Scripts/MissionScripting.lua</strong><br/>
+
+        <p>点击下面的按钮后，程序会替换 DCS 安装目录中的文件。</p>
+
+        <br/>
+        <p>如果 DCS 安装目录留空，DCS Retribution 将无法自动替换 MissionScripting.lua，程序也无法正常工作！
+        在这种情况下，需要手动完成修改。最简单的方法是用 dcs-retribution 发行包中的文件替换原文件：
+        &lt;dcs_retribution_installation&gt;/resources/scripts/MissionScripting.lua。
+        <br/><br/>更多手动修改方法请参考 GitHub 上 Retribution Wiki 的 Dedicated Server Guide 页面。</p>
+
         <br/><br/>
-        
-        <strong>Thank you for reading !</strong>
+        <strong>感谢阅读！</strong>
         """
         self.warning_text = QTextEdit(WARN_TEXT)
         self.warning_text.setReadOnly(True)
-        self.apply_button = QPushButton("I have read everything and I Accept")
+        self.apply_button = QPushButton("我已阅读并接受")
         self.apply_button.clicked.connect(lambda: self.apply())
         self.initUI()
 

@@ -46,14 +46,16 @@ class NewGameWizard(QtWidgets.QWizard):
         )
         self.setWizardStyle(QtWidgets.QWizard.WizardStyle.ModernStyle)
 
-        self.setWindowTitle("New Game")
+        self.setWindowTitle("新建战役")
         self.generatedGame = None
 
     def accept(self):
         logging.info("New Game Wizard accept")
         logging.info("======================")
 
-        campaign = self.theater_page.campaignList.selected_campaign
+        campaign = self.field("selectedCampaign")
+        if campaign is None:
+            campaign = self.theater_page.campaignList.selected_campaign
         if campaign is None:
             campaign = self.campaigns[0]
 
@@ -116,7 +118,6 @@ class NewGameWizard(QtWidgets.QWizard):
             sk_60=self.field("sk_60"),
             su15_flagon=self.field("su15_flagon"),
             su30_flanker_h=self.field("su30_flanker_h"),
-            su35s_flanker_m=self.field("su35s_flanker_m"),
             su57_felon=self.field("su57_felon"),
             ov10a_bronco=self.field("ov10a_bronco"),
             frenchpack=self.field("frenchpack"),
@@ -129,7 +130,6 @@ class NewGameWizard(QtWidgets.QWizard):
             chinesemilitaryassetspack=self.field("chinesemilitaryassetspack"),
             russianmilitaryassetspack=self.field("russianmilitaryassetspack"),
             usamilitaryassetspack=self.field("usamilitaryassetspack"),
-            ukmilitaryassetspack=self.field("ukmilitaryassetspack"),
             ukrainemilitaryassetspack=self.field("ukrainemilitaryassetspack"),
             mig31bm_foxhound=self.field("mig31bm_foxhound"),
             mam=self.field("mam"),
@@ -186,15 +186,15 @@ class IntroPage(QtWidgets.QWizardPage):
     def __init__(self, parent=None):
         super(IntroPage, self).__init__(parent)
 
-        self.setTitle("Introduction")
+        self.setTitle("简介")
         self.setPixmap(
             QtWidgets.QWizard.WizardPixmap.WatermarkPixmap,
             QtGui.QPixmap("./resources/ui/wizard/watermark1.png"),
         )
 
         label = QtWidgets.QLabel(
-            "This wizard will help you setup a new game.\n\n"
-            "Please make sure you saved and backed up your previous game before going through."
+            "此向导将帮助你创建新的战役。\n\n"
+            "继续之前，请确认已经保存并备份了之前的战役。"
         )
         label.setWordWrap(True)
 
@@ -207,7 +207,7 @@ class ConclusionPage(QtWidgets.QWizardPage):
     def __init__(self, parent=None):
         super(ConclusionPage, self).__init__(parent)
 
-        self.setTitle("Conclusion")
+        self.setTitle("完成")
         self.setSubTitle("\n\n")
         self.setPixmap(
             QtWidgets.QWizard.WizardPixmap.WatermarkPixmap,
@@ -215,7 +215,7 @@ class ConclusionPage(QtWidgets.QWizardPage):
         )
 
         self.label = QtWidgets.QLabel(
-            "Click 'Finish' to generate and start the new game."
+            "点击“完成”生成并开始新的战役。"
         )
         self.label.setWordWrap(True)
 

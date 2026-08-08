@@ -2,6 +2,7 @@ from PySide6.QtGui import QIcon, QStandardItem
 
 from game.ato.flight import Flight
 from game.ato.package import Package
+from qt_ui.localization import t
 from qt_ui.uiconstants import AIRCRAFT_ICONS
 
 
@@ -19,4 +20,9 @@ class QFlightItem(QStandardItem):
             )
             self.setIcon(icon)
         self.setEditable(False)
-        self.setText(f"{flight} at {flight.flight_plan.startup_time()}")
+        task = t(str(flight.flight_type))
+        start_type = t(flight.start_type.value)
+        flight_text = f"[{task}] {flight.count} x {flight.unit_type} - {start_type}"
+        if flight.custom_name:
+            flight_text = f"{flight.custom_name} - {flight_text}"
+        self.setText(f"{flight_text} {t('at')} {flight.flight_plan.startup_time()}")

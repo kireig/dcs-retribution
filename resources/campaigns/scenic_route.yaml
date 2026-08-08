@@ -76,9 +76,9 @@ squadrons:
         - A-50
       size: 1
     - primary: BARCAP
-      secondary: air-to-air
+      secondary: any
       aircraft:
-        - F-14A Tomcat (Block 95-GR Export)
+        - F-14A Tomcat (Block 135-GR Late)
     - primary: Strike
       secondary: air-to-ground
       aircraft:

@@ -146,6 +146,38 @@ def format_intra_flight_channel(flight: FlightData) -> str:
     return f"{channel_name} ({frequency})"
 
 
+def format_flight_type(flight: FlightData) -> str:
+    """Return a Chinese display label while retaining the DCS task acronym."""
+    raw = str(flight.flight_type)
+    labels = {
+        "TARCAP": "区域战斗空中巡逻",
+        "BARCAP": "战斗空中巡逻",
+        "CAS": "近距空中支援",
+        "Intercept": "拦截",
+        "Strike": "打击",
+        "Anti-ship": "反舰",
+        "SEAD": "压制敌防空",
+        "DEAD": "摧毁敌防空",
+        "Escort": "护航",
+        "BAI": "战场空中遮断",
+        "Fighter sweep": "战斗机扫荡",
+        "OCA/Runway": "进攻性制空（跑道）",
+        "OCA/Aircraft": "进攻性制空（航空器）",
+        "AEW&C": "预警与指挥",
+        "Transport": "运输",
+        "SEAD Escort": "敌防空压制护航",
+        "Refueling": "空中加油",
+        "Ferry": "转场",
+        "Air Assault": "空中突击",
+        "SEAD Sweep": "敌防空扫荡",
+        "Cargo Transport": "货运运输",
+        "Armed Recon": "武装侦察",
+        "Recovery": "回收支援",
+    }
+    chinese = labels.get(raw)
+    return f"{chinese}（{raw}）" if chinese else raw
+
+
 class BriefingGenerator(MissionInfoGenerator):
     def __init__(self, mission: Mission, game: Game):
         super().__init__(mission, game)
@@ -162,7 +194,11 @@ class BriefingGenerator(MissionInfoGenerator):
         )
         env.filters["waypoint_timing"] = format_waypoint_time
         env.filters["intra_flight_channel"] = format_intra_flight_channel
-        self.template = env.get_template("briefingtemplate_EN.j2")
+        env.filters["flight_type_zh"] = format_flight_type
+        # The Qt UI is localized separately, but the generated briefing is mission
+        # content shown to the player in DCS.  Use the Chinese template here so the
+        # generated mission description matches the localized planning UI.
+        self.template = env.get_template("briefingtemplate_CN.j2")
 
     def generate(self) -> None:
         """Generate the mission briefing"""

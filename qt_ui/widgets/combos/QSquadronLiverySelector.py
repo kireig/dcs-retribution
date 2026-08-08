@@ -3,6 +3,7 @@ import logging
 from PySide6.QtWidgets import QComboBox
 
 from game.squadrons import Squadron
+from qt_ui.localization import t
 
 LIVERY_SET_TEXT = "Use livery-set from squadron's yaml"
 
@@ -46,9 +47,9 @@ class SquadronLiverySelector(QComboBox):
             # => attempt to use the unit's default-livery as a fallback
             selected_livery = None
         if squadron.livery_set:
-            self.addItem(LIVERY_SET_TEXT, userData=None)
+            self.addItem(t(LIVERY_SET_TEXT), userData=None)
         if len(overrides) > 0:
-            self.addItem("Use livery overrides", userData=None)
+            self.addItem(t("Use livery overrides"), userData=None)
         if (
             selected_livery is None
             and not squadron.livery_set
@@ -61,16 +62,16 @@ class SquadronLiverySelector(QComboBox):
                 if selected_livery.lower() == livery.id:
                     self.setCurrentText(livery.name)
         if len(liveries) == 0:
-            self.addItem("No available liveries (using DCS default)")
+            self.addItem(t("No available liveries (using DCS default)"))
             self.setEnabled(False)
 
     @property
     def using_livery_set(self) -> bool:
-        return self.currentText() == LIVERY_SET_TEXT
+        return self.currentText() == t(LIVERY_SET_TEXT)
 
     def on_change(self, text: str) -> None:
         self.squadron.livery = self.currentData()
-        if text == LIVERY_SET_TEXT:
+        if text == t(LIVERY_SET_TEXT):
             self.squadron.use_livery_set = True
         else:
             self.squadron.use_livery_set = False

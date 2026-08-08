@@ -47,6 +47,7 @@ from game.squadrons import AirWing, Pilot, Squadron
 from game.squadrons.squadrondef import SquadronDef
 from game.theater import ControlPoint, ParkingType, Airfield
 from qt_ui.uiconstants import AIRCRAFT_ICONS, ICONS
+from qt_ui.localization import translate_html
 from qt_ui.widgets.combos.QSquadronLiverySelector import SquadronLiverySelector
 from qt_ui.widgets.combos.primarytaskselector import PrimaryTaskSelector
 
@@ -350,9 +351,11 @@ class SquadronConfigurationBox(QGroupBox):
         if ap := self.squadron.location.dcs_airport:
             slots = len(ap.free_parking_slots(self.squadron.aircraft.dcs_unit_type))
         self.parking_label.setText(
-            f"{required_slots_string}"
-            f"Total parking slots available: {total_slots}<br/>"
-            f"Number of parking slots for {self.squadron.aircraft.dcs_id} that fit: {slots}"
+            translate_html(
+                f"{required_slots_string}"
+                f"Total parking slots available: {total_slots}<br/>"
+                f"Number of parking slots for {self.squadron.aircraft.dcs_id} that fit: {slots}"
+            )
         )
 
     def update_max_size(self) -> None:

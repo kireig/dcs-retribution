@@ -3,6 +3,7 @@ import { useAppSelector } from "../../app/hooks";
 import { HoldZonesLayer } from "./HoldZones";
 import { JoinZonesLayer } from "./JoinZones";
 import { LayersControl } from "react-leaflet";
+import { t } from "../../locales/zh_CN";
 
 const ENABLE_EXPENSIVE_DEBUG_TOOLS = false;
 
@@ -15,10 +16,10 @@ export function WaypointDebugZonesControls() {
 
   return (
     <>
-      <LayersControl.Overlay name="Join zones">
+      <LayersControl.Overlay name={t("Join zones")}>
         <JoinZonesLayer flightId={selectedFlightId} />
       </LayersControl.Overlay>
-      <LayersControl.Overlay name="Hold zones">
+      <LayersControl.Overlay name={t("Hold zones")}>
         <HoldZonesLayer flightId={selectedFlightId} />
       </LayersControl.Overlay>
     </>

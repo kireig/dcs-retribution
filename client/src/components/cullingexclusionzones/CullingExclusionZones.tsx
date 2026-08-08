@@ -2,6 +2,7 @@ import { UnculledZone } from "../../api/liberationApi";
 import { selectUnculledZones } from "../../api/unculledZonesSlice";
 import { useAppSelector } from "../../app/hooks";
 import { LayerGroup, LayersControl, Circle } from "react-leaflet";
+import { t } from "../../locales/zh_CN";
 
 interface CullingExclusionCirclesProps {
   zones: UnculledZone[];
@@ -32,7 +33,7 @@ export default function CullingExclusionZones() {
   const data = useAppSelector(selectUnculledZones).zones;
 
   return (
-    <LayersControl.Overlay name="Culling exclusion zones">
+    <LayersControl.Overlay name={t("Culling exclusion zones")}>
       <CullingExclusionCircles zones={data}></CullingExclusionCircles>
     </LayersControl.Overlay>
   );

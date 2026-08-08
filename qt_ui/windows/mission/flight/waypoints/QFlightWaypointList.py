@@ -16,9 +16,10 @@ from game.ato.flightwaypoint import FlightWaypoint
 from game.ato.flightwaypointtype import FlightWaypointType
 from game.ato.package import Package
 from game.utils import Distance
+from qt_ui.localization import t
 from qt_ui.windows.mission.flight.waypoints.QFlightWaypointItem import QWaypointItem
 
-HEADER_LABELS = ["Name", "Alt (ft)", "Alt Type", "TOT/DEPART"]
+HEADER_LABELS = [t("Name"), t("Alt (ft)"), t("Alt Type"), t("TOT/DEPART")]
 
 
 class AltitudeEditorDelegate(QStyledItemDelegate):
@@ -28,8 +29,6 @@ class AltitudeEditorDelegate(QStyledItemDelegate):
         editor = QDoubleSpinBox(parent)
         editor.setMinimum(0)
         editor.setMaximum(40000)
-        editor.setDecimals(0)
-        editor.setSingleStep(1000)
         return editor
 
 
@@ -114,12 +113,11 @@ class QFlightWaypointList(QTableView):
 
     def on_changed(self) -> None:
         for i in range(self.model.rowCount()):
-            # waypoints materializes a fresh list each access; resolve once per row so the
-            # altitude and name edits land on the same waypoint object.
-            waypoint = self.flight.flight_plan.waypoints[i]
-            altitude_feet = float(self.model.item(i, 1).text())
-            waypoint.alt = Distance.from_feet(altitude_feet)
-            waypoint.apply_name_edit(self.model.item(i, 0).text())
+            altitude = self.model.item(i, 1).text()
+            altitude_feet = float(altitude)
+            self.flight.flight_plan.waypoints[i].alt = Distance.from_feet(altitude_feet)
+            name = self.model.item(i, 0).text()
+            self.flight.flight_plan.waypoints[i].pretty_name = name
 
     def tot_text(
         self,
@@ -133,7 +131,7 @@ class QFlightWaypointList(QTableView):
         prefix = ""
         time = flight.flight_plan.tot_for_waypoint(waypoint)
         if time is None:
-            prefix = "Depart "
+            prefix = t("Depart ")
             time = flight.flight_plan.depart_time_for_waypoint(waypoint)
         if time is None and self._last_waypoint is not None:
             prefix = ""

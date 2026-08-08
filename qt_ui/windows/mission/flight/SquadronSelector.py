@@ -7,6 +7,7 @@ from PySide6.QtWidgets import QComboBox
 from game.ato.flighttype import FlightType
 from game.dcs.aircrafttype import AircraftType
 from game.squadrons.airwing import AirWing
+from qt_ui.localization import t
 
 
 class SquadronSelector(QComboBox):
@@ -42,10 +43,10 @@ class SquadronSelector(QComboBox):
         finally:
             self.blockSignals(False)
         if task is None:
-            self.addItem("No task selected", None)
+            self.addItem(t("No task selected"), None)
             return
         if aircraft is None:
-            self.addItem("No aircraft selected", None)
+            self.addItem(t("No aircraft selected"), None)
             return
 
         for squadron in self.air_wing.squadrons_for(aircraft):
@@ -55,7 +56,7 @@ class SquadronSelector(QComboBox):
                 self.addItem(f"{squadron.location}: {squadron}", squadron)
 
         if self.count() == 0:
-            self.addItem("No capable aircraft available", None)
+            self.addItem(t("No capable aircraft available"), None)
             return
 
         if current_squadron is not None:

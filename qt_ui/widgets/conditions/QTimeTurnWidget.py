@@ -6,6 +6,7 @@ from game.sim import GameUpdateEvents
 from game.timeofday import TimeOfDay
 from game.weather.conditions import Conditions
 from qt_ui import uiconstants as CONST
+from qt_ui.localization import t
 from qt_ui.simcontroller import SimController
 
 
@@ -63,7 +64,7 @@ class QTimeTurnWidget(QGroupBox):
         """
         self.daytime_icon.setPixmap(self.icons[conditions.time_of_day])
         self.set_date_and_time(conditions.start_time)
-        self.setTitle(f"Turn {turn}")
+        self.setTitle(f"{t('Turn')} {turn}")
 
     def set_date_and_time(self, time: datetime) -> None:
         self.date_display.setText(time.strftime("%d %b %Y"))

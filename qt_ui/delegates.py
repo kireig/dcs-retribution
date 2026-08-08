@@ -96,12 +96,10 @@ class TwoColumnRowDelegate(QStyledItemDelegate):
     @staticmethod
     def icon_size(option: QStyleOptionViewItem) -> QSize:
         icon_size: Optional[QSize] = option.decorationSize
-        # Under PySide6 6.4.x the option passed to sizeHint() can carry a
-        # decorationSize that isn't a QSize (e.g. a QWidgetItem); treat
-        # anything unexpected as "no icon" instead of crashing on .width().
-        if not isinstance(icon_size, QSize):
+        if icon_size is None:
             return QSize(0, 0)
-        return icon_size
+        else:
+            return icon_size
 
     def sizeHint(self, option: QStyleOptionViewItem, index: QModelIndex) -> QSize:
         metrics = QFontMetrics(self.get_font(option))

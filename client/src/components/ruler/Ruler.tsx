@@ -4,6 +4,7 @@ import { useMap } from "react-leaflet";
 import L from "leaflet";
 import "leaflet-ruler";
 import "./Ruler.css"
+import { t } from "../../locales/zh_CN";
 
 export default function LeafletRuler() {
   const map = useMap();
@@ -25,7 +26,7 @@ export default function LeafletRuler() {
             factor: 0.539956803,    //  from km to nm
             display: 'NM',
             decimal: 2,
-            label: "Distance",
+            label: t("Distance"),
           }
         };
     if( L.control.hasOwnProperty('ruler') )

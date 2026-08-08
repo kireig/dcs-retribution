@@ -9,6 +9,7 @@ import icon from "leaflet/dist/images/marker-icon.png";
 import iconShadow from "leaflet/dist/images/marker-shadow.png";
 import { MutableRefObject, useCallback, useEffect, useRef } from "react";
 import { Marker, Tooltip, useMap, useMapEvent } from "react-leaflet";
+import { t } from "../../locales/zh_CN";
 
 const WAYPOINT_ICON = new Icon({
   iconUrl: icon,
@@ -75,7 +76,7 @@ const WaypointMarker = (props: WaypointMarkerProps) => {
       eventHandlers={{
         dragstart: (e) => {
           const m: LMarker = e.target;
-          m.setTooltipContent("Waiting to recompute TOT...");
+          m.setTooltipContent(t("Waiting to recompute TOT..."));
         },
         dragend: async (e) => {
           const m: LMarker = e.target;
@@ -87,7 +88,7 @@ const WaypointMarker = (props: WaypointMarkerProps) => {
               leafletPoint: { lat: destination.lat, lng: destination.lng },
             });
           } catch (e) {
-            console.error("Failed to set waypoint position", e);
+            console.error(t("Failed to set waypoint position"), e);
           }
         },
       }}

@@ -2,6 +2,7 @@ from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QTabWidget
 
 from game.ato.flight import Flight
+from qt_ui.localization import t
 from qt_ui.models import PackageModel, GameModel
 from qt_ui.windows.mission.flight.payload.QFlightPayloadTab import QFlightPayloadTab
 from qt_ui.windows.mission.flight.settings.QGeneralFlightSettingsTab import (
@@ -32,7 +33,7 @@ class QFlightPlanner(QTabWidget):
             self.payload_tab.resize_for_flight
         )
         self.general_settings_tab.squadron_changed.connect(self.squadron_changed)
-        self.addTab(self.general_settings_tab, "General Flight settings")
-        self.addTab(self.payload_tab, "Payload")
-        self.addTab(self.waypoint_tab, "Waypoints")
+        self.addTab(self.general_settings_tab, t("General Flight settings"))
+        self.addTab(self.payload_tab, t("Payload"))
+        self.addTab(self.waypoint_tab, t("Waypoints"))
         self.setCurrentIndex(0)

@@ -1,11 +1,12 @@
 from PySide6.QtWidgets import QLabel, QGroupBox, QGridLayout
 
 from qt_ui.uiconstants import AIRCRAFT_ICONS
+from qt_ui.localization import t
 
 
 class QFlightTypeTaskInfo(QGroupBox):
     def __init__(self, flight):
-        super(QFlightTypeTaskInfo, self).__init__("Flight")
+        super(QFlightTypeTaskInfo, self).__init__(t("Flight"))
         self.flight = flight
 
         layout = QGridLayout()
@@ -17,8 +18,8 @@ class QFlightTypeTaskInfo(QGroupBox):
                 AIRCRAFT_ICONS[self.flight.unit_type.dcs_id.replace("/", "_")]
             )
 
-        self.task = QLabel("Task:")
-        self.task_type = QLabel(str(flight.flight_type))
+        self.task = QLabel(t("Task:"))
+        self.task_type = QLabel(t(str(flight.flight_type)))
         self.task_type.setProperty("style", flight.flight_type.name)
 
         layout.addWidget(self.aircraft_icon, 0, 0)

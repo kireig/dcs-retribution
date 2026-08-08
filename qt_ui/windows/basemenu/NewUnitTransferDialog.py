@@ -29,6 +29,7 @@ from game.theater import ControlPoint, Player
 from game.transfers import TransferOrder
 from qt_ui.models import GameModel
 from qt_ui.widgets.QLabeledWidget import QLabeledWidget
+from qt_ui.localization import t
 
 
 class TransferDestinationComboBox(QComboBox):
@@ -285,7 +286,7 @@ class NewUnitTransferDialog(QDialog):
     ) -> None:
         super().__init__(parent)
         self.origin = origin
-        self.setWindowTitle(f"New unit transfer from {origin.name}")
+        self.setWindowTitle(f"{t('New unit transfer from ')}{origin.name}")
 
         self.game_model = game_model
 

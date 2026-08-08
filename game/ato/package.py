@@ -209,11 +209,35 @@ class Package(RadioFrequencyContainer):
         """Generates a package description based on flight composition."""
         task = self.primary_task
         if task is None:
-            return "No mission"
+            return "无任务（No mission）"
         oca_strike_types = {FlightType.OCA_AIRCRAFT, FlightType.OCA_RUNWAY}
         if task in oca_strike_types:
-            return "OCA Strike"
-        return str(task)
+            return "进攻性制空打击（OCA Strike）"
+        labels = {
+            FlightType.TARCAP: "区域战斗空中巡逻",
+            FlightType.BARCAP: "战斗空中巡逻",
+            FlightType.CAS: "近距空中支援",
+            FlightType.INTERCEPTION: "拦截",
+            FlightType.STRIKE: "打击",
+            FlightType.ANTISHIP: "反舰",
+            FlightType.SEAD: "压制敌防空",
+            FlightType.DEAD: "摧毁敌防空",
+            FlightType.ESCORT: "护航",
+            FlightType.BAI: "战场空中遮断",
+            FlightType.SWEEP: "战斗机扫荡",
+            FlightType.AEWC: "预警与指挥",
+            FlightType.TRANSPORT: "运输",
+            FlightType.SEAD_ESCORT: "敌防空压制护航",
+            FlightType.REFUELING: "空中加油",
+            FlightType.FERRY: "转场",
+            FlightType.AIR_ASSAULT: "空中突击",
+            FlightType.SEAD_SWEEP: "敌防空扫荡",
+            FlightType.PRETENSE_CARGO: "货运运输",
+            FlightType.ARMED_RECON: "武装侦察",
+            FlightType.RECOVERY: "回收支援",
+        }
+        label = labels.get(task)
+        return f"{label}（{task.value}）" if label else str(task)
 
     def departure_closest_to_target(self) -> ControlPoint:
         # We'll always have a package, but if this is being planned via the UI

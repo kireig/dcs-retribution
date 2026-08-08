@@ -127,18 +127,21 @@ class Builder(IBuilder[CasFlightPlan, CasLayout]):
 
         patrol_start_waypoint = builder.cas(patrol_start, ingress_egress_altitude)
         patrol_start_waypoint.name = "FLOT START"
-        patrol_start_waypoint.pretty_name = "FLOT start"
-        patrol_start_waypoint.description = "FLOT boundary"
+        patrol_start_waypoint.pretty_name = "前线起点（FLOT start）"
+        patrol_start_waypoint.description = "前线边界（FLOT boundary）"
 
         patrol_end_waypoint = builder.cas(patrol_end, ingress_egress_altitude)
         patrol_end_waypoint.name = "FLOT END"
-        patrol_end_waypoint.pretty_name = "FLOT end"
-        patrol_end_waypoint.description = "FLOT boundary"
+        patrol_end_waypoint.pretty_name = "前线终点（FLOT end）"
+        patrol_end_waypoint.description = "前线边界（FLOT boundary）"
 
         ingress = builder.ingress(
             FlightWaypointType.INGRESS_CAS, ingress_point, location
         )
-        ingress.description = f"Ingress to provide CAS at {location}"
+        ingress.description = (
+            f"进入目标区执行近距空中支援：{location} "
+            f"（Ingress to provide CAS at {location}）"
+        )
 
         return CasLayout(
             departure=builder.takeoff(self.flight.departure),

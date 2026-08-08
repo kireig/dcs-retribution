@@ -17,6 +17,7 @@ from game.ato.flight import Flight
 from game.ato.flightmember import FlightMember
 from game.ato.loadouts import Loadout
 from qt_ui.widgets.QLabeledWidget import QLabeledWidget
+from qt_ui.localization import t
 from qt_ui.widgets.combos.QSquadronLiverySelector import SquadronLiverySelector
 from .QLoadoutEditor import QLoadoutEditor
 from .ownlasercodeinfo import OwnLaserCodeInfo
@@ -57,7 +58,7 @@ class DcsFuelSelector(QHBoxLayout):
         self.flight = flight
         self.unit_changing = False
 
-        self.label = QLabel("Internal Fuel Quantity: ")
+        self.label = QLabel(t("Internal Fuel Quantity: "))
         self.addWidget(self.label)
 
         self.max_fuel = int(flight.unit_type.dcs_unit_type.fuel_max)
@@ -127,9 +128,9 @@ class QFlightPayloadTab(QFrame):
 
         self.member_selector = FlightMemberSelector(self.flight, self)
         self.member_selector.valueChanged.connect(self.rebind_to_selected_member)
-        layout.addLayout(QLabeledWidget("Flight member:", self.member_selector))
+        layout.addLayout(QLabeledWidget(t("Flight member:"), self.member_selector))
         self.same_loadout_for_all_checkbox = QCheckBox(
-            "Use same loadout for all flight members"
+            t("Use same loadout for all flight members")
         )
         self.same_loadout_for_all_checkbox.setChecked(
             self.flight.use_same_loadout_for_all_members
@@ -138,13 +139,13 @@ class QFlightPayloadTab(QFrame):
         layout.addWidget(self.same_loadout_for_all_checkbox)
         layout.addWidget(
             QLabel(
-                "<strong>Warning: AI flights should use the same loadout for all members.</strong>"
+                f"<strong>{t('Warning: AI flights should use the same loadout for all members.')}</strong>"
             )
         )
 
         hbox = QHBoxLayout()
         self.same_livery_for_all_checkbox = QCheckBox(
-            "Use same livery for all flight members"
+            t("Use same livery for all flight members")
         )
         self.same_livery_for_all_checkbox.setChecked(
             self.flight.use_same_livery_for_all_members
@@ -181,24 +182,26 @@ class QFlightPayloadTab(QFrame):
         )
         scrolling_layout.addLayout(
             QLabeledWidget(
-                "Preset laser code for weapons:", self.weapon_laser_code_selector
+                t("Preset laser code for weapons:"), self.weapon_laser_code_selector
             )
         )
         scrolling_layout.addWidget(
             QLabel(
-                "Equipped weapons will be pre-configured to the selected laser code at "
-                "mission start."
+                t(
+                    "Equipped weapons will be pre-configured to the selected laser code at "
+                    "mission start."
+                )
             )
         )
 
         self.property_editor = PropertyEditor(
-            self.flight, self.member_selector.selected_member, game
+            self.flight, self.member_selector.selected_member
         )
         scrolling_layout.addLayout(self.property_editor)
 
         # Docs Link
         docsText = QLabel(
-            '<a href="https://github.com/dcs-retribution/dcs-retribution/wiki/Custom-Loadouts"><span style="color:#FFFFFF;">How to create your own default loadout</span></a>'
+            f'<a href="https://github.com/dcs-retribution/dcs-retribution/wiki/Custom-Loadouts"><span style="color:#FFFFFF;">{t("How to create your own default loadout")}</span></a>'
         )
         docsText.setAlignment(Qt.AlignmentFlag.AlignCenter)
         docsText.setOpenExternalLinks(True)

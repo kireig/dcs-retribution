@@ -4,6 +4,7 @@ import datetime
 import logging
 from collections.abc import Iterator
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 from typing import Any, Dict, Tuple, Optional
 
@@ -29,6 +30,23 @@ PERF_MEDIUM = 1
 PERF_HARD = 2
 PERF_NASA = 3
 DEFAULT_BUDGET = 2000
+CAMPAIGN_DESCRIPTION_TRANSLATIONS = (
+    Path(__file__).resolve().parents[2] / "resources/locales/campaign_descriptions_zh.yaml"
+)
+
+
+@lru_cache(maxsize=1)
+def campaign_description_translations() -> Dict[str, str]:
+    """Load Chinese prose for bundled campaigns without changing save schemas."""
+    if not CAMPAIGN_DESCRIPTION_TRANSLATIONS.exists():
+        return {}
+    with CAMPAIGN_DESCRIPTION_TRANSLATIONS.open(encoding="utf-8") as translation_file:
+        data = yaml.safe_load(translation_file) or {}
+    return {
+        str(filename): str(description)
+        for filename, description in data.items()
+        if description
+    }
 
 
 @dataclass(frozen=True)
@@ -64,6 +82,12 @@ class Campaign:
     def from_file(cls, path: Path) -> Campaign:
         with path.open(encoding="utf-8") as campaign_file:
             data = yaml.safe_load(campaign_file)
+
+        localized_description = campaign_description_translations().get(path.name)
+        if localized_description is not None:
+            # Keep the campaign format and all structured campaign fields intact,
+            # while replacing only the player-facing prose with its Chinese version.
+            data["description"] = localized_description
 
         sanitized_theater = data["theater"].replace(" ", "")
         version_field = data.get("version", "0")

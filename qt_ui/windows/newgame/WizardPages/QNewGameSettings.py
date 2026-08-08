@@ -11,9 +11,9 @@ class NewGameSettings(QtWidgets.QWizardPage):
     def __init__(self, campaign: Campaign, parent=None) -> None:
         super().__init__(parent)
 
-        self.setTitle("Campaign options")
+        self.setTitle("战役选项")
         self.setSubTitle(
-            "\nAll other options unrelated to campaign generation. Defaults can be changed by overwriting Default.zip"
+            "\n以下是与战役生成相关的选项。默认值可以通过覆盖 Default.zip 进行修改。"
         )
         self.setPixmap(
             QtWidgets.QWizard.WizardPixmap.LogoPixmap,
